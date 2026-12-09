@@ -1,0 +1,55 @@
+{
+  "id": "christmas",
+  "name": "Christmas",
+  "description": "Refined executive holiday theme with evergreen pine, subtle crimson accents, falling snow, twinkling stars, and soft string lights.",
+  "badge": "Season's Greetings",
+  "colors": {
+    "primary": "#14532D",
+    "primaryHover": "#166534",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#991B1B",
+    "secondaryForeground": "#FFFFFF",
+    "accent": "#D4AF37",
+    "accentSoft": "#F0FDF4",
+    "background": "#FCFDFC",
+    "surface": "#F4F8F5",
+    "surfaceMuted": "#ECF3EE",
+    "text": "#0F1F17",
+    "textMuted": "#455A4F",
+    "border": "#D6E4DA",
+    "headerBg": "rgba(252, 253, 252, 0.92)",
+    "headerText": "#0F1F17",
+    "footerBg": "#0A2217",
+    "footerText": "#E5F0EA",
+    "heroGradientFrom": "#0A2217",
+    "heroGradientVia": "#123524",
+    "heroGradientTo": "#2A1215"
+  },
+  "typography": {
+    "headingFont": "var(--font-jakarta), system-ui, sans-serif",
+    "bodyFont": "var(--font-inter), system-ui, sans-serif",
+    "headingWeight": "700",
+    "letterSpacing": "-0.02em"
+  },
+  "styles": {
+    "buttonRadius": "0.625rem",
+    "cardRadius": "1rem",
+    "borderStyle": "1px solid var(--theme-border)",
+    "shadowStyle": "0 12px 32px -12px rgba(20, 83, 45, 0.14)",
+    "backgroundPattern": "festive-stars"
+  },
+  "decorations": {
+    "type": "christmas",
+    "bannerText": "Warm holiday wishes from Calpine Tech — powering digital excellence into the festive season.",
+    "badgeIcon": "snowflake",
+    "intensity": "subtle",
+    "effects": {
+      "snowflakes": true,
+      "stars": true,
+      "glowingLights": true
+    },
+    "assets": {
+      "accentColor": "#D4AF37"
+    }
+  }
+}

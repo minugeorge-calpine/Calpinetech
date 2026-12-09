@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" fill="none">
+  <rect width="420" height="260" rx="16" fill="#F5EFE6"/>
+  <!-- Studio Architectural Backdrop -->
+  <rect x="28" y="24" width="160" height="145" rx="8" fill="#E8DFD1"/>
+  <rect x="44" y="40" width="56" height="110" rx="4" fill="#FFFDF9" fill-opacity="0.7"/>
+  <rect x="112" y="40" width="56" height="110" rx="4" fill="#FFFDF9" fill-opacity="0.7"/>
+  <!-- Warm Studio Pendant Lights -->
+  <line x1="250" y1="0" x2="250" y2="54" stroke="#8C7B65" stroke-width="2"/>
+  <path d="M232 54H268L260 70H240L232 54Z" fill="#D4A373"/>
+  <line x1="330" y1="0" x2="330" y2="54" stroke="#8C7B65" stroke-width="2"/>
+  <path d="M312 54H348L340 70H320L312 54Z" fill="#D4A373"/>
+  <!-- Collaboration Table -->
+  <rect x="74" y="168" width="272" height="14" rx="7" fill="#9C6644"/>
+  <rect x="100" y="182" width="12" height="58" rx="4" fill="#7F5539"/>
+  <rect x="308" y="182" width="12" height="58" rx="4" fill="#7F5539"/>
+  <!-- Team Silhouettes Collaborating -->
+  <circle cx="144" cy="118" r="16" fill="#2D6A4F"/>
+  <path d="M118 168C118 148 130 138 144 138C158 138 170 148 170 168H118Z" fill="#40916C"/>
+  <circle cx="212" cy="112" r="17" fill="#1B4332"/>
+  <path d="M184 168C184 146 196 134 212 134C228 134 240 146 240 168H184Z" fill="#2D6A4F"/>
+  <circle cx="282" cy="118" r="16" fill="#52796F"/>
+  <path d="M256 168C256 148 268 138 282 138C296 138 308 148 308 168H256Z" fill="#74C69D"/>
+  <!-- Laptops on Table -->
+  <rect x="148" y="156" width="32" height="12" rx="3" fill="#CBD5E1"/>
+  <rect x="234" y="156" width="32" height="12" rx="3" fill="#CBD5E1"/>
+  <!-- Indoor Plant -->
+  <rect x="356" y="186" width="34" height="44" rx="6" fill="#C9ADA7"/>
+  <circle cx="373" cy="166" r="22" fill="#52B788"/>
+  <circle cx="362" cy="154" r="14" fill="#40916C"/>
+</svg>

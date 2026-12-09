@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" fill="none">
+  <rect width="600" height="420" rx="20" fill="#0F172A"/>
+  <rect x="28" y="28" width="544" height="364" rx="14" fill="#1E293B" stroke="#334155"/>
+  <rect x="52" y="56" width="236" height="148" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="72" y="90" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DELIVERY PODS</text>
+  <text x="72" y="120" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Principal-Led</text>
+  <text x="72" y="148" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Architects, Staff Engineers &amp; UX</text>
+  <rect x="72" y="168" width="196" height="10" rx="5" fill="#1E293B"/>
+  <rect x="72" y="168" width="164" height="10" rx="5" fill="#38BDF8"/>
+
+  <rect x="312" y="56" width="236" height="148" rx="12" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="332" y="90" fill="#A5B4FC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">GLOBAL FOOTPRINT</text>
+  <text x="332" y="120" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">4 Delivery Hubs</text>
+  <text x="332" y="148" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Kochi · Bengaluru · Austin · London</text>
+  <circle cx="348" cy="176" r="6" fill="#34D399"/>
+  <circle cx="372" cy="176" r="6" fill="#38BDF8"/>
+  <circle cx="396" cy="176" r="6" fill="#818CF8"/>
+  <circle cx="420" cy="176" r="6" fill="#FBBF24"/>
+
+  <rect x="52" y="226" width="496" height="140" rx="12" fill="#0F172A" stroke="#334155"/>
+  <text x="76" y="260" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Architecture Governance &amp; Automated Quality Gates</text>
+  <rect x="76" y="282" width="136" height="58" rx="8" fill="#1E293B"/>
+  <text x="92" y="308" fill="#34D399" font-family="system-ui, sans-serif" font-size="16" font-weight="700">SAST / DAST</text>
+  <text x="92" y="326" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Automated CI Checks</text>
+
+  <rect x="232" y="282" width="136" height="58" rx="8" fill="#1E293B"/>
+  <text x="248" y="308" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">ISO 27001</text>
+  <text x="248" y="326" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Audited Controls</text>
+
+  <rect x="388" y="282" width="136" height="58" rx="8" fill="#1E293B"/>
+  <text x="404" y="308" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="16" font-weight="700">99.98% SLA</text>
+  <text x="404" y="326" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">24/7 SRE Coverage</text>
+</svg>

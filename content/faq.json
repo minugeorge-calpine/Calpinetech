@@ -1,0 +1,89 @@
+{
+  "slug": "faq",
+  "seo": {
+    "title": "Frequently Asked Questions | Calpine Tech",
+    "description": "Answers to common questions about Calpine Tech's consulting practices, enterprise products (Infrata, HR Tray, Pineglance, Luna glance), compliance standards, and engagement models.",
+    "keywords": ["Calpine Tech FAQ", "Infrata", "HR Tray", "21 CFR Part 11", "ISO 27001", "AI Consulting"]
+  },
+  "sections": [
+    {
+      "id": "faq-hero",
+      "type": "light-hero",
+      "eyebrow": "KNOWLEDGE BASE",
+      "titleLine1": "Frequently Asked",
+      "titleHighlight": "Questions",
+      "subtitle": "Clear answers about our consulting practices, enterprise products, security & compliance standards, and how we work."
+    },
+    {
+      "id": "faq-list",
+      "type": "faq",
+      "eyebrow": "Answers & Details",
+      "title": "A Little Clarity Before We Begin",
+      "subtitle": "Filter by topic or ask Calpine AI in the chat assistant for detailed answers.",
+      "showCategoryFilter": true,
+      "items": [
+        {
+          "id": "faq-services",
+          "category": "Consulting",
+          "question": "What core consulting services does Calpine Tech provide?",
+          "answer": "Calpine Tech offers four core consulting practices: AI Consulting (AI Strategy & Readiness, Use Case Discovery, Generative AI & LLMs, AI Agents, RAG & Enterprise Knowledge Systems, AI Integration, and AI Governance), Product Engineering Consulting, Design & Brand Consulting, and Digital Marketing Consulting."
+        },
+        {
+          "id": "faq-products",
+          "category": "Products",
+          "question": "What enterprise products has Calpine Tech built?",
+          "answer": "Our production products include Infrata (a drop-in 21 CFR Part 11 & Annex 11 lab compliance platform module), HR Tray (AI-powered recruitment screening and candidate ranking SaaS), Pineglance (on-premise physical security & facial recognition vision system), and Luna glance (scalable computer vision intelligence platform)."
+        },
+        {
+          "id": "faq-security",
+          "category": "Compliance",
+          "question": "What security and compliance standards does Calpine Tech follow?",
+          "answer": "Every engagement follows regulated-lab discipline aligned with 21 CFR Part 11, HIPAA-aware engineering, GDPR, India's DPDP Act, OWASP Top 10 & ZAP automated security scanning, and ISO/IEC 27001 information security practices."
+        },
+        {
+          "id": "faq-ai",
+          "category": "AI & RAG",
+          "question": "How does Calpine Tech prevent AI hallucinations in enterprise RAG systems?",
+          "answer": "We build grounded retrieval-augmented generation (RAG) pipelines using vector embeddings, hybrid retrieval, similarity thresholds, mandatory source citations, and server-side LLM endpoints. When verified information is unavailable in approved documents, the assistant explicitly states so instead of guessing."
+        },
+        {
+          "id": "faq-engagement",
+          "category": "Engagement",
+          "question": "How do engagements start and how fast can a team onboard?",
+          "answer": "Engagements start with a focused Discover & Prioritize phase to clarify business goals, data readiness, and technical architecture. Dedicated engineering pods can onboard within 2 weeks, and AI or product pilots typically deliver proof of value in 4 to 6 weeks."
+        },
+        {
+          "id": "faq-privacy",
+          "category": "Compliance",
+          "question": "Who owns the intellectual property (IP) and how is client data protected?",
+          "answer": "Clients retain 100% ownership of all custom source code, architecture artifacts, and models built during the engagement. All work is protected under mutual NDAs, least-privilege access governance, and isolated client environments."
+        },
+        {
+          "id": "faq-contact",
+          "category": "Company",
+          "question": "Where is Calpine Tech located and how can we reach your team?",
+          "answer": "Our headquarters is at Calpine I&T Solutions Pvt. Ltd., 1st Floor, Thapasya Building, Infopark Kochi, Kerala, India. You can reach us by phone at 0484-406-0306 or by email at hello@calpinetech.com."
+        }
+      ],
+      "cta": {
+        "label": "Still have questions? Let's connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    },
+    {
+      "id": "faq-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build Something",
+      "titleLine2": "",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let’s connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}

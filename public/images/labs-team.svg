@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" fill="none">
+  <rect width="520" height="200" rx="14" fill="url(#labs-bg)"/>
+  <!-- Glass Whiteboard / Holographic Display -->
+  <rect x="52" y="24" width="416" height="152" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#A7F3D0" stroke-opacity="0.45"/>
+  <!-- Research Charts on Glass -->
+  <path d="M84 128L130 96L176 112L222 72L268 88" stroke="#6BE5C8" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="308" y="48" width="128" height="18" rx="6" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="308" y="76" width="96" height="12" rx="6" fill="#6BE5C8" fill-opacity="0.45"/>
+  <rect x="308" y="98" width="112" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.22"/>
+  <!-- Two Researchers Collaborating -->
+  <circle cx="192" cy="84" r="22" fill="#1E293B"/>
+  <path d="M152 176C152 138 168 118 192 118C216 118 232 138 232 176H152Z" fill="#334155"/>
+  <circle cx="318" cy="88" r="20" fill="#0F172A"/>
+  <path d="M282 176C282 142 296 122 318 122C340 122 354 142 354 176H282Z" fill="#1E3A34"/>
+  <defs>
+    <linearGradient id="labs-bg" x1="0" y1="0" x2="520" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E2B3A"/>
+      <stop offset="0.55" stop-color="#27434B"/>
+      <stop offset="1" stop-color="#1A332B"/>
+    </linearGradient>
+  </defs>
+</svg>

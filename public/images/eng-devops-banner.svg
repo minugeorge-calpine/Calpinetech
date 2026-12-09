@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" fill="none">
+  <ellipse cx="180" cy="116" rx="110" ry="14" fill="#10B981" fill-opacity="0.16"/>
+  <!-- Server Stack -->
+  <rect x="78" y="54" width="54" height="52" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="88" y="64" width="34" height="7" rx="3.5" fill="#10B981"/>
+  <rect x="88" y="77" width="34" height="7" rx="3.5" fill="#34D399"/>
+  <rect x="88" y="90" width="24" height="7" rx="3.5" fill="#6EE7B7"/>
+  <!-- Infinity Cloud -->
+  <path d="M162 46C162 34 172 25 184 25C194 25 202 32 204 41C211 42 216 48 216 55C216 62 210 68 202 68H164C156 68 150 62 150 55C150 49 155 45 162 46Z" fill="#34D399" stroke="#059669" stroke-width="1.5"/>
+  <text x="171" y="55" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">∞</text>
+  <!-- Monitoring Screen -->
+  <rect x="228" y="56" width="66" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8"/>
+  <path d="M238 92V82M248 92V74M258 92V68" stroke="#0E7A4B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="277" cy="78" r="9" fill="#22C55E"/>
+  <path d="M273 78L276 81L282 75" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <!-- Flow Arrows -->
+  <path d="M134 80H224" stroke="#0E7A4B" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

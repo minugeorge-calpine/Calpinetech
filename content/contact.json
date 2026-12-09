@@ -1,0 +1,83 @@
+{
+  "slug": "contact",
+  "seo": {
+    "title": "Contact Us | Calpine Tech",
+    "description": "Get in touch with Calpine Tech's solution architects and global offices in Kochi, Bengaluru, Austin, and London.",
+    "keywords": ["Contact Calpine Tech", "Enterprise Consulting", "Kochi Office", "Austin Office"]
+  },
+  "sections": [
+    {
+      "id": "contact-hero",
+      "type": "hero",
+      "variant": "page",
+      "badge": "Get In Touch",
+      "title": "Start a Conversation With",
+      "highlightedText": "Our Architects",
+      "subtitle": "Whether you are planning a cloud migration, building an AI-powered platform, or scaling an engineering roadmap, we are ready to help."
+    },
+    {
+      "id": "contact-main",
+      "type": "contact",
+      "eyebrow": "Contact Calpine Tech",
+      "title": "Tell Us About Your Project",
+      "subtitle": "Complete the form below and a principal solution architect will respond within one business day.",
+      "form": {
+        "nameLabel": "Full Name",
+        "emailLabel": "Work Email",
+        "companyLabel": "Company / Organization",
+        "serviceLabel": "Primary Area of Interest",
+        "serviceOptions": [
+          "Cloud & DevOps Engineering",
+          "Applied AI & RAG Search",
+          "Custom Product Engineering",
+          "Enterprise Modernization",
+          "Cybersecurity & Quality Engineering",
+          "Architecture Advisory"
+        ],
+        "messageLabel": "Project Goals & Timeline",
+        "submitLabel": "Send Inquiry",
+        "successTitle": "Thank you — your inquiry has been received.",
+        "successMessage": "A Calpine Tech solution architect will review your details and reach out within 1 business day."
+      },
+      "directContact": {
+        "email": "hello@calpinetech.com",
+        "phone": "+91 484 401 9200",
+        "responseTime": "Within 1 business day (Mon–Fri, 9:00 AM – 6:30 PM IST / EST / GMT)"
+      },
+      "offices": [
+        {
+          "city": "Kochi (Global HQ)",
+          "country": "India",
+          "address": "Tower B, 5th Floor, Infopark Phase II, Kakkanad, Kochi, Kerala 682042",
+          "phone": "+91 484 401 9200",
+          "email": "kochi@calpinetech.com",
+          "hours": "Mon–Fri, 9:00 AM – 6:30 PM IST"
+        },
+        {
+          "city": "Bengaluru",
+          "country": "India",
+          "address": "Prestige Tech Park, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560103",
+          "phone": "+91 80 4128 7400",
+          "email": "bengaluru@calpinetech.com",
+          "hours": "Mon–Fri, 9:30 AM – 6:30 PM IST"
+        },
+        {
+          "city": "Austin",
+          "country": "United States",
+          "address": "401 Congress Ave, Suite 1540, Austin, TX 78701",
+          "phone": "+1 (512) 555-0194",
+          "email": "us@calpinetech.com",
+          "hours": "Mon–Fri, 8:30 AM – 5:30 PM CST"
+        },
+        {
+          "city": "London",
+          "country": "United Kingdom",
+          "address": "30 St Mary Axe, Level 14, London EC3A 8BF",
+          "phone": "+44 20 7946 0821",
+          "email": "uk@calpinetech.com",
+          "hours": "Mon–Fri, 9:00 AM – 5:30 PM GMT"
+        }
+      ]
+    }
+  ]
+}

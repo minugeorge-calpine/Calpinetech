@@ -1,0 +1,271 @@
+{
+  "slug": "products",
+  "seo": {
+    "title": "Products Built to Solve Real Challenges | Calpine Tech",
+    "description": "From intelligent hiring with HRTray to multi-cloud telemetry with Infrate and automated compliance with RegSentry, explore Calpine Tech's enterprise products.",
+    "keywords": ["HRTray", "Infrate", "RegSentry", "Calpine Products", "Enterprise AI SaaS"]
+  },
+  "sections": [
+    {
+      "id": "prod-hero",
+      "type": "light-hero",
+      "titleLine1": "Products Built to",
+      "titleLine2Highlight": "Solve Real Challenges",
+      "subtitle": "From intelligent hiring to enterprise compliance, our products turn complex business challenges into simple, scalable solutions.",
+      "primaryCta": {
+        "label": "Explore Our Products",
+        "href": "#innovation-purpose",
+        "variant": "primary"
+      },
+      "secondaryCta": {
+        "label": "Talk to Our Team",
+        "href": "/contact",
+        "variant": "outline"
+      }
+    },
+    {
+      "id": "innovation-purpose",
+      "type": "product-deep-dive",
+      "titleHighlight": "Innovation",
+      "titleRest": "With Purpose.",
+      "subtitle": "We build focused products that combine AI, engineering and thoughtful design to solve meaningful problems that matter most.",
+      "items": [
+        {
+          "id": "hrtray",
+          "number": "01",
+          "name": "HRTray",
+          "eyebrow": "INTELLIGENT HIRING · AI-POWERED WORKFLOW",
+          "summary": "Screen applications against job descriptions, surface top candidates, and guide recruiters through every step of the hire.",
+          "tags": ["SaaS", "AI", "HR"],
+          "image": "/images/product-hrtray.svg",
+          "alt": "HRTray AI candidate screening dashboard",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "Overview",
+              "heading": "What HRTray does",
+              "body": "HRTray turns recruitment into a faster, more structured workflow. It screens applications against job descriptions, ranks relevant candidates, and helps recruiters make hiring decisions with clarity and speed."
+            },
+            {
+              "id": "features",
+              "label": "Features",
+              "heading": "Built for modern talent teams",
+              "body": "Automated resume parsing, semantic role-fit scoring, structured interview scorecards, bias-aware shortlisting, and one-click ATS integrations."
+            },
+            {
+              "id": "use-cases",
+              "label": "Use Cases",
+              "heading": "Where teams use HRTray",
+              "body": "High-volume campus hiring, specialized engineering recruitment, enterprise talent pools, and distributed global hiring pipelines."
+            },
+            {
+              "id": "results",
+              "label": "Results",
+              "heading": "Measurable hiring velocity",
+              "body": "Recruiting teams cut manual screening hours by over two-thirds while improving interview-to-offer conversion rates across technical roles."
+            }
+          ],
+          "metrics": [
+            { "value": "68%", "label": "Less manual screening" },
+            { "value": "94%", "label": "Screening accuracy" },
+            { "value": "75%", "label": "Faster shortlisting velocity" }
+          ]
+        },
+        {
+          "id": "infrate",
+          "number": "02",
+          "name": "Infrate",
+          "eyebrow": "CLOUD & INFRASTRUCTURE PLATFORM",
+          "summary": "Unified multi-cloud observability, Kubernetes telemetry, and automated FinOps governance for distributed enterprise workloads.",
+          "tags": ["Cloud", "DevOps", "Telemetry"],
+          "image": "/images/product-infrate.svg",
+          "alt": "Infrate cloud telemetry platform",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "Overview",
+              "heading": "What Infrate does",
+              "body": "Infrate consolidates multi-region cluster health, deployment velocity, and cloud spend into one executive-ready command center."
+            },
+            {
+              "id": "features",
+              "label": "Features",
+              "heading": "Core platform capabilities",
+              "body": "Live OpenTelemetry tracing, automated drift detection, anomaly alerting, and Kubernetes cost attribution across AWS, Azure, and GCP."
+            },
+            {
+              "id": "use-cases",
+              "label": "Use Cases",
+              "heading": "Enterprise infrastructure teams",
+              "body": "Platform engineering groups managing 100+ microservices, regulated FinTech clusters, and high-availability SaaS operations."
+            },
+            {
+              "id": "results",
+              "label": "Results",
+              "heading": "Proven operational impact",
+              "body": "Teams achieve 99.98% uptime SLAs while trimming wasted cloud compute spend by an average of 38%."
+            }
+          ],
+          "metrics": [
+            { "value": "99.98%", "label": "Production uptime SLA" },
+            { "value": "38%", "label": "Average cloud cost saved" },
+            { "value": "3.2x", "label": "Faster incident resolution" }
+          ]
+        },
+        {
+          "id": "regsentry",
+          "number": "03",
+          "name": "RegSentry",
+          "eyebrow": "COMPLIANCE & GOVERNANCE AUTOMATION",
+          "summary": "Continuous ISO 27001, SOC 2, and GDPR evidence monitoring embedded directly into enterprise engineering workflows.",
+          "tags": ["Compliance", "Security", "AI"],
+          "image": "/images/gallery-ai.svg",
+          "alt": "RegSentry automated compliance platform",
+          "tabs": [
+            {
+              "id": "overview",
+              "label": "Overview",
+              "heading": "What RegSentry does",
+              "body": "RegSentry automates control checks, policy mapping, and audit evidence collection so security teams stay continuously audit-ready."
+            },
+            {
+              "id": "features",
+              "label": "Features",
+              "heading": "Continuous assurance",
+              "body": "Automated cloud posture scans, CI/CD policy enforcement, real-time control dashboards, and grounded AI compliance Q&A."
+            },
+            {
+              "id": "use-cases",
+              "label": "Use Cases",
+              "heading": "Regulated industries",
+              "body": "Financial services, healthcare networks, and B2B SaaS vendors preparing for ISO 27001 or SOC 2 Type II audits."
+            },
+            {
+              "id": "results",
+              "label": "Results",
+              "heading": "Faster audit readiness",
+              "body": "Cuts manual audit evidence preparation by 70% with zero-gap traceability."
+            }
+          ],
+          "metrics": [
+            { "value": "70%", "label": "Faster audit preparation" },
+            { "value": "100%", "label": "Automated control checks" },
+            { "value": "24/7", "label": "Continuous posture monitoring" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prod-approach",
+      "type": "dark-cards",
+      "eyebrow": "OUR APPROACH",
+      "titlePrefix": "We Don't Build Technology",
+      "titleLine2": "For Technology's Sake.",
+      "subtitle": "We start with the problem, understand the people behind it, and build focused products that make complex work simpler.",
+      "align": "left",
+      "cards": [
+        {
+          "id": "app-1",
+          "number": "01",
+          "title": "Solve the Problem",
+          "description": "Start with a real business challenge — not a feature checklist or trend. Every product begins with a deep understanding of what's broken."
+        },
+        {
+          "id": "app-2",
+          "number": "02",
+          "title": "Build with Intelligence",
+          "description": "Use AI and automation where they create meaningful value. We apply machine learning and generative AI to compress effort and surface insight."
+        },
+        {
+          "id": "app-3",
+          "number": "03",
+          "title": "Design for Reality",
+          "description": "Create products that fit naturally into existing workflows. We design for adoption, not admiration."
+        }
+      ]
+    },
+    {
+      "id": "prod-intelligence",
+      "type": "tech-expertise",
+      "titlePrefix": "",
+      "titleHighlight": "Intelligence Behind Every Product.",
+      "subtitle": "Machine Intelligence Architecture powering Calpine's enterprise product suite.",
+      "categories": [
+        {
+          "id": "prod-ai-ml",
+          "label": "AI / ML",
+          "technologies": [
+            { "name": "PyTorch / TF", "shortCode": "PT", "accentColor": "#7C3AED" },
+            { "name": "Vector Search", "shortCode": "VS", "accentColor": "#0284C7" },
+            { "name": "LangChain", "shortCode": "LC", "accentColor": "#D97706" },
+            { "name": "ONNX Runtime", "shortCode": "OX", "accentColor": "#0E7A4B" },
+            { "name": "Python AI", "shortCode": "PY", "accentColor": "#4F46E5" },
+            { "name": "AutoGPT / CrewAI", "shortCode": "AG", "accentColor": "#DB2777" }
+          ]
+        },
+        {
+          "id": "prod-genai",
+          "label": "Generative AI",
+          "technologies": [
+            { "name": "OpenAI GPT", "shortCode": "GPT", "accentColor": "#0E7A4B" },
+            { "name": "Google Gemini", "shortCode": "GEM", "accentColor": "#2563EB" },
+            { "name": "Enterprise RAG", "shortCode": "RAG", "accentColor": "#7C3AED" },
+            { "name": "Guardrails", "shortCode": "GRD", "accentColor": "#EA580C" },
+            { "name": "Eval Suites", "shortCode": "EVL", "accentColor": "#0284C7" },
+            { "name": "Fine-Tuning", "shortCode": "FT", "accentColor": "#DB2777" }
+          ]
+        },
+        {
+          "id": "prod-nlp",
+          "label": "NLP",
+          "technologies": [
+            { "name": "Transformers", "shortCode": "TR", "accentColor": "#D97706" },
+            { "name": "spaCy", "shortCode": "SP", "accentColor": "#0284C7" },
+            { "name": "Entity Extraction", "shortCode": "NER", "accentColor": "#0E7A4B" },
+            { "name": "Semantic Rank", "shortCode": "SR", "accentColor": "#7C3AED" },
+            { "name": "OCR & Parsing", "shortCode": "OCR", "accentColor": "#EA580C" },
+            { "name": "Multilingual", "shortCode": "ML", "accentColor": "#2563EB" }
+          ]
+        },
+        {
+          "id": "prod-vectors",
+          "label": "Databases & Vector DBs",
+          "technologies": [
+            { "name": "pgvector", "shortCode": "PGV", "accentColor": "#0E7A4B" },
+            { "name": "Pinecone", "shortCode": "PC", "accentColor": "#111827" },
+            { "name": "PostgreSQL", "shortCode": "PG", "accentColor": "#336791" },
+            { "name": "Redis", "shortCode": "RD", "accentColor": "#DC2626" },
+            { "name": "Qdrant", "shortCode": "QD", "accentColor": "#7C3AED" },
+            { "name": "ClickHouse", "shortCode": "CH", "accentColor": "#D97706" }
+          ]
+        },
+        {
+          "id": "prod-cloud",
+          "label": "Cloud Infrastructure",
+          "technologies": [
+            { "name": "AWS", "shortCode": "AWS", "accentColor": "#EA580C" },
+            { "name": "Kubernetes", "shortCode": "K8S", "accentColor": "#2563EB" },
+            { "name": "Terraform", "shortCode": "TF", "accentColor": "#7C3AED" },
+            { "name": "Docker", "shortCode": "DCK", "accentColor": "#0284C7" },
+            { "name": "OpenTelemetry", "shortCode": "OTL", "accentColor": "#0E7A4B" },
+            { "name": "Zero Trust", "shortCode": "ZT", "accentColor": "#111827" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prod-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build",
+      "titleLine2": "Something",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let's connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}

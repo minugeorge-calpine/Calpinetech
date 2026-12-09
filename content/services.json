@@ -1,0 +1,150 @@
+{
+  "slug": "services",
+  "seo": {
+    "title": "Services & Capabilities | Calpine Tech",
+    "description": "Explore Calpine Tech's enterprise services: Cloud & DevOps, Applied AI & RAG, Custom Product Engineering, Modernization, and Cyber Resilience.",
+    "keywords": ["Cloud Services", "AI Consulting", "RAG Search", "Custom Software Development", "DevOps"]
+  },
+  "sections": [
+    {
+      "id": "services-hero",
+      "type": "hero",
+      "variant": "page",
+      "badge": "Services & Capabilities",
+      "title": "Full-Lifecycle Digital",
+      "highlightedText": "Engineering Services",
+      "subtitle": "Modular, senior-led engineering teams delivering cloud platforms, applied AI systems, and high-craft enterprise applications."
+    },
+    {
+      "id": "services-catalog",
+      "type": "services",
+      "eyebrow": "Core Practices",
+      "title": "Specialized Practices Built for Enterprise Scale",
+      "subtitle": "Each practice combines proven reference architectures with tailored execution for your domain.",
+      "layout": "detailed",
+      "items": [
+        {
+          "id": "cloud-devops",
+          "title": "Cloud & DevOps Engineering",
+          "description": "Design, migrate, and operate highly available cloud platforms across AWS, Microsoft Azure, and Google Cloud. We standardize infrastructure with Terraform, Kubernetes, and GitOps.",
+          "icon": "cloud",
+          "capabilities": [
+            "Multi-cloud & Hybrid Landing Zones",
+            "Kubernetes Platform Engineering",
+            "CI/CD & GitOps Automation",
+            "FinOps Cost Optimization & 24/7 SRE"
+          ]
+        },
+        {
+          "id": "applied-ai",
+          "title": "Applied AI & Data Platforms",
+          "description": "Move beyond prototypes to secure, grounded enterprise AI. We build RAG search engines, domain-specific copilots, predictive ML models, and real-time analytics pipelines.",
+          "icon": "cpu",
+          "capabilities": [
+            "Enterprise RAG & Semantic Search",
+            "LLM Evaluation & Guardrails",
+            "Data Lakehouse & Streaming Pipelines",
+            "MLOps Model Monitoring"
+          ]
+        },
+        {
+          "id": "product-engineering",
+          "title": "Custom Product Engineering",
+          "description": "Launch fast, accessible, and maintainable web and mobile products. Our full-stack pods specialize in Next.js, React, TypeScript, Node.js, Python, and Go.",
+          "icon": "layers",
+          "capabilities": [
+            "Next.js & React Enterprise Web Apps",
+            "Cross-Platform Mobile Applications",
+            "Component Libraries & Design Systems",
+            "High-Throughput GraphQL & REST APIs"
+          ]
+        },
+        {
+          "id": "modernization",
+          "title": "Enterprise Modernization",
+          "description": "Incrementally modernize legacy ERP, mainframe, and monolithic web applications without disrupting daily business operations.",
+          "icon": "refresh",
+          "capabilities": [
+            "Strangler-Fig Microservices Migration",
+            "Database Re-platforming",
+            "API Enablement & Event-Driven Integration",
+            "Automated Regression Test Suites"
+          ]
+        },
+        {
+          "id": "security-qa",
+          "title": "Cybersecurity & Quality Engineering",
+          "description": "Embed security and automated quality assurance across every stage of the software delivery lifecycle.",
+          "icon": "shield",
+          "capabilities": [
+            "DevSecOps & Threat Modeling",
+            "ISO 27001 / SOC 2 Readiness Engineering",
+            "End-to-End & Performance Load Testing",
+            "Zero-Trust Identity & Access Architecture"
+          ]
+        },
+        {
+          "id": "ux-strategy",
+          "title": "Product Strategy & UX Design",
+          "description": "Align stakeholders around clear user journeys, interactive prototypes, and WCAG-accessible interface systems.",
+          "icon": "compass",
+          "capabilities": [
+            "Discovery Workshops & Technical Audits",
+            "Enterprise UX Research & Prototyping",
+            "Accessible Design Systems (WCAG 2.1 AA)",
+            "Product Analytics & Conversion Optimization"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engagement-models",
+      "type": "features",
+      "eyebrow": "Engagement Models",
+      "title": "Flexible Collaboration Tailored to Your Stage",
+      "subtitle": "Choose the operating model that fits your internal engineering capacity and timeline.",
+      "items": [
+        {
+          "id": "eng-1",
+          "title": "Dedicated Engineering Pods",
+          "description": "Cross-functional teams (Architect, Engineers, QA, Designer) embedded directly into your product roadmap.",
+          "icon": "users",
+          "metric": "Ongoing Velocity"
+        },
+        {
+          "id": "eng-2",
+          "title": "Fixed-Scope Delivery",
+          "description": "Milestone-driven delivery for well-defined launches, MVPs, cloud migrations, and AI accelerators.",
+          "icon": "target",
+          "metric": "Predictable Budget"
+        },
+        {
+          "id": "eng-3",
+          "title": "Architecture & AI Advisory",
+          "description": "2-to-4 week deep-dive assessments covering system scalability, cloud cost, and AI readiness.",
+          "icon": "bar-chart",
+          "metric": "Rapid Clarity"
+        },
+        {
+          "id": "eng-4",
+          "title": "Managed SRE & Support",
+          "description": "24/7 production monitoring, incident response, and SLA-backed platform reliability.",
+          "icon": "lock",
+          "metric": "99.98% SLA"
+        }
+      ]
+    },
+    {
+      "id": "services-cta",
+      "type": "cta",
+      "eyebrow": "Start a Conversation",
+      "title": "Need a Tailored Technical Proposal?",
+      "subtitle": "Share your objectives and our principal architects will prepare a clear roadmap and timeline within 48 hours.",
+      "primaryCta": {
+        "label": "Request a Proposal",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}

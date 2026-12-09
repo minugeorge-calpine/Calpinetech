@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: "Hedvig Letters Serif", Georgia, serif;
+  --font-jakarta: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-inter: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --theme-primary: #0e7a4b;
+  --theme-primary-hover: #0a5f3a;
+  --theme-primary-fg: #ffffff;
+  --theme-secondary: #063b23;
+  --theme-secondary-fg: #f0fdf4;
+  --theme-accent: #6be5c8;
+  --theme-accent-soft: #e8f8f0;
+  --theme-bg: #f5faf6;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #ebf4ee;
+  --theme-text: #0c2218;
+  --theme-text-muted: #4b6358;
+  --theme-border: #d8eae0;
+  --theme-header-bg: rgba(255, 255, 255, 0.96);
+  --theme-header-text: #111827;
+  --theme-footer-bg: #052e1c;
+  --theme-footer-text: #dcfce7;
+  --theme-hero-from: #054a2b;
+  --theme-hero-via: #188250;
+  --theme-hero-to: #ddf4e6;
+  --theme-heading-font: var(--font-serif), Georgia, serif;
+  --theme-body-font: var(--font-inter), system-ui, sans-serif;
+  --theme-heading-weight: 500;
+  --theme-letter-spacing: -0.015em;
+  --theme-btn-radius: 9999px;
+  --theme-card-radius: 1.25rem;
+  --theme-shadow: 0 12px 34px -14px rgba(6, 78, 46, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-body-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+/* Lightweight GPU-accelerated festival keyframes */
+@keyframes festive-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes festive-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes festive-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes festive-flame {
+  0%,
+  100% {
+    transform: scaleY(0.92) scaleX(0.95);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(1.04);
+    opacity: 1;
+  }
+}
+
+.festive-fall {
+  animation-name: festive-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.festive-twinkle {
+  animation: festive-twinkle 3.2s ease-in-out infinite;
+}
+
+.festive-pulse {
+  animation: festive-pulse 5s ease-in-out infinite;
+}
+
+.festive-flame {
+  animation: festive-flame 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .festive-fall,
+  .festive-twinkle,
+  .festive-pulse,
+  .festive-flame {
+    animation: none !important;
+  }
+}

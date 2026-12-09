@@ -1,0 +1,107 @@
+{
+  "slug": "about",
+  "seo": {
+    "title": "About Us | Calpine Tech",
+    "description": "Discover Calpine Tech's story, engineering philosophy, global offices, and commitment to durable enterprise technology.",
+    "keywords": ["About Calpine Tech", "Software Engineering Company", "Kochi Tech Hub", "Enterprise Architects"]
+  },
+  "sections": [
+    {
+      "id": "about-hero",
+      "type": "hero",
+      "variant": "page",
+      "badge": "Our Story & Mission",
+      "title": "Engineering Trust Through",
+      "highlightedText": "Craft & Precision",
+      "subtitle": "Since 2014, Calpine Tech has helped forward-thinking enterprises turn complex engineering challenges into resilient, measurable competitive advantages."
+    },
+    {
+      "id": "about-story",
+      "type": "about",
+      "eyebrow": "Who We Are",
+      "title": "A Global Engineering Studio Rooted in Technical Excellence",
+      "description": "Headquartered in Kochi's Infopark with engineering and advisory teams in Bengaluru, Austin, and London, Calpine Tech brings together principal architects, AI researchers, cloud specialists, and product designers.",
+      "paragraphs": [
+        "We started with a simple conviction: enterprise software should be as refined, fast, and maintainable as the world's best consumer products—without ever compromising on security or governance.",
+        "Today, our teams power high-throughput financial platforms, healthcare data networks, logistics optimization engines, and AI-enabled customer experiences across 14 countries."
+      ],
+      "image": {
+        "src": "/images/about-engineering.svg",
+        "alt": "Calpine Tech global engineering studio"
+      },
+      "pillars": [
+        {
+          "title": "Our Mission",
+          "description": "Empower organizations with modular, cloud-native, and AI-ready platforms that compound in value over time.",
+          "icon": "target"
+        },
+        {
+          "title": "Our Vision",
+          "description": "Be the most trusted digital engineering partner for enterprises navigating cloud and AI transformation.",
+          "icon": "compass"
+        }
+      ]
+    },
+    {
+      "id": "about-stats",
+      "type": "statistics",
+      "eyebrow": "By The Numbers",
+      "items": [
+        { "id": "a-1", "value": "2014", "label": "Year Founded", "detail": "Over a decade of sustained organic growth" },
+        { "id": "a-2", "value": "220+", "label": "Engineers & Designers", "detail": "Across Kochi, Bengaluru, Austin & London" },
+        { "id": "a-3", "value": "14", "label": "Countries Served", "detail": "North America, Europe, Middle East & APAC" },
+        { "id": "a-4", "value": "ISO 27001", "label": "Certified Operations", "detail": "Audited information security management" }
+      ]
+    },
+    {
+      "id": "about-values",
+      "type": "features",
+      "eyebrow": "Our Principles",
+      "title": "How We Think and Build",
+      "subtitle": "Four non-negotiable standards that guide every line of code and every client conversation.",
+      "items": [
+        {
+          "id": "val-1",
+          "title": "Clarity Over Complexity",
+          "description": "We favor clean, well-documented, modular architectures over over-engineered abstractions.",
+          "icon": "layers"
+        },
+        {
+          "id": "val-2",
+          "title": "Ownership & Accountability",
+          "description": "We measure success by business outcomes and production reliability, not ticket counts.",
+          "icon": "shield"
+        },
+        {
+          "id": "val-3",
+          "title": "Continuous Innovation",
+          "description": "Our dedicated R&D labs evaluate emerging AI, cloud, and security patterns before recommending them.",
+          "icon": "cpu"
+        },
+        {
+          "id": "val-4",
+          "title": "People-First Culture",
+          "description": "High engineer retention means your product retains deep domain context year after year.",
+          "icon": "users"
+        }
+      ]
+    },
+    {
+      "id": "about-cta",
+      "type": "cta",
+      "eyebrow": "Partner With Us",
+      "title": "Let's Build Your Next Platform Together",
+      "subtitle": "Meet the architects and delivery leads who will champion your roadmap.",
+      "primaryCta": {
+        "label": "Contact Our Team",
+        "href": "/contact",
+        "variant": "primary"
+      },
+      "secondaryCta": {
+        "label": "Explore Services",
+        "href": "/services",
+        "variant": "outline"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "brand": {
+    "name": "CALPINE",
+    "tagline": "Powering a sustainable future.",
+    "logoPath": "/assets/image/Logo.svg",
+    "logoAlt": "Calpine"
+  },
+  "headerLinks": [
+    { "label": "Consulting", "href": "/consulting" },
+    { "label": "Products", "href": "/products" },
+    { "label": "Labs", "href": "/labs" },
+    { "label": "Engineering", "href": "/engineering" }
+  ],
+  "headerCta": {
+    "label": "Let's Talk",
+    "href": "/contact",
+    "variant": "primary"
+  },
+  "footer": {
+    "headlinePrefix": "Powering a",
+    "headlineHighlight": "sustainable future.",
+    "description": "We empower businesses with innovative, sustainable technology and engineering excellence for a greener future.",
+    "primaryCta": {
+      "label": "Lets talk",
+      "href": "/contact",
+      "variant": "primary"
+    },
+    "secondaryCta": {
+      "label": "View Case study",
+      "href": "/products",
+      "variant": "outline"
+    },
+    "badge": {
+      "number": "20+",
+      "title": "Years of excellence",
+      "subtitle": "Technology for a better tomorrow.",
+      "imagePath": "/assets/image/badge.png"
+    },
+    "columns": [
+      {
+        "title": "SERVICES",
+        "links": [
+          { "label": "Consulting", "href": "/consulting" },
+          { "label": "Product Engineering", "href": "/consulting?tab=product-engineering" },
+          { "label": "Design & Branding", "href": "/consulting?tab=design-brand" },
+          { "label": "Digital Transformation", "href": "/services" },
+          { "label": "Hardware Consulting", "href": "/engineering" },
+          { "label": "Digital Marketing", "href": "/consulting?tab=digital-marketing" }
+        ]
+      },
+      {
+        "title": "QUICK LINKS",
+        "links": [
+          { "label": "Consulting", "href": "/consulting" },
+          { "label": "Products", "href": "/products" },
+          { "label": "Labs", "href": "/labs" },
+          { "label": "Capabilities", "href": "/engineering" },
+          { "label": "Compliance", "href": "/faq#security" },
+          { "label": "Process", "href": "/about" },
+          { "label": "Case Studies", "href": "/products" },
+          { "label": "Insights", "href": "/faq" },
+          { "label": "About", "href": "/about" }
+        ]
+      },
+      {
+        "title": "CONTACT",
+        "links": [
+          { "label": "Calpine I&T Solutions Pvt.Ltd\n1st floor, Thapasya Building\nInfopark Kochi, Kerala", "href": "/contact#offices" },
+          { "label": "0484-406-0306", "href": "tel:04844060306" },
+          { "label": "hello@calpinetech.com", "href": "mailto:hello@calpinetech.com" }
+        ]
+      }
+    ],
+    "socials": [
+      { "platform": "linkedin", "href": "https://www.linkedin.com/company/calpine-technologies", "label": "LinkedIn" },
+      { "platform": "youtube", "href": "https://www.youtube.com", "label": "YouTube" },
+      { "platform": "x", "href": "https://x.com", "label": "X" }
+    ],
+    "copyright": "© 2026 Calpine. All rights reserved.",
+    "legalLinks": [
+      { "label": "Privacy Policy", "href": "/faq#privacy" },
+      { "label": "Terms of Service", "href": "/faq#security" }
+    ]
+  },
+  "aiAssistant": {
+    "buttonLabel": "Ask Calpine AI",
+    "title": "Calpine AI Assistant",
+    "subtitle": "Ask anything about our consulting, engineering, AI labs, compliance, or offices.",
+    "placeholder": "Ask anything to calpine AI",
+    "suggestedQuestions": [
+      "What services does the company provide?",
+      "Tell me about Infrata and HR Tray",
+      "What security and compliance standards do you follow?",
+      "How can I contact the company?"
+    ],
+    "disclaimer": "Answers are strictly grounded in official Calpine Tech website content and approved corporate documents."
+  }
+}

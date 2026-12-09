@@ -1,0 +1,185 @@
+{
+  "slug": "labs",
+  "seo": {
+    "title": "Calpine Labs · Engineering Innovation Into Real-World Solutions",
+    "description": "Calpine Labs turns emerging technologies into practical software, AI-powered solutions, hardware innovation, and intelligent systems.",
+    "keywords": ["Calpine Labs", "R&D", "AI Innovation", "Hardware Innovation", "Prototyping"]
+  },
+  "sections": [
+    {
+      "id": "labs-hero",
+      "type": "light-hero",
+      "eyebrow": "CALPINE LABS",
+      "titleLine1": "Engineering innovation",
+      "titleLine2Highlight": "into real-world solutions",
+      "subtitle": "We turn emerging technologies into practical software, AI-powered solutions and intelligent systems."
+    },
+    {
+      "id": "labs-banner",
+      "type": "labs-banner",
+      "title": "Where Innovation Meets Engineering.",
+      "description": "Exploring intelligent technologies and developing solutions for a changing world.",
+      "brandPrefix": "CALPINE",
+      "tileLetters": [
+        { "letter": "L", "bg": "#E53935" },
+        { "letter": "A", "bg": "#1E88E5" },
+        { "letter": "B", "bg": "#43A047" },
+        { "letter": "S", "bg": "#FBC02D" }
+      ]
+    },
+    {
+      "id": "labs-overview",
+      "type": "capability-overview",
+      "headingLine1": "Built In The Lab",
+      "headingHighlight": "Innovation Overview",
+      "items": [
+        {
+          "id": "lab-ai",
+          "label": "AI & Machine Learning",
+          "title": "Research. Prototype. Realise.",
+          "description": "From early-stage exploration to usable products, we combine research, engineering and experimentation to turn complex ideas into meaningful solutions.",
+          "image": "/images/labs-team.svg",
+          "imageAlt": "Calpine Labs researchers collaborating on AI prototypes",
+          "technologies": [
+            { "label": "AI / ML", "tint": "blue" },
+            { "label": "Product R&D", "tint": "peach" },
+            { "label": "Software", "tint": "lavender" },
+            { "label": "Hardware", "tint": "pink" }
+          ]
+        },
+        {
+          "id": "lab-software",
+          "label": "Software Product Engineering",
+          "title": "Rapid accelerators & vertical SaaS",
+          "description": "Incubate internal platforms and reusable enterprise frameworks that cut delivery timelines in half.",
+          "image": "/images/labs-team.svg",
+          "imageAlt": "Software product R&D",
+          "technologies": [
+            { "label": "Next.js", "tint": "blue" },
+            { "label": "TypeScript", "tint": "sky" },
+            { "label": "Microservices", "tint": "green" }
+          ]
+        },
+        {
+          "id": "lab-hardware",
+          "label": "Hardware Innovation",
+          "title": "Connected devices & edge intelligence",
+          "description": "Design custom IoT sensors, embedded firmware, and industrial edge gateways integrated with real-time cloud telemetry.",
+          "image": "/images/labs-team.svg",
+          "imageAlt": "Hardware innovation lab",
+          "technologies": [
+            { "label": "Embedded C/Rust", "tint": "apricot" },
+            { "label": "Edge AI", "tint": "lavender" },
+            { "label": "MQTT / IoT", "tint": "green" }
+          ]
+        },
+        {
+          "id": "lab-automation",
+          "label": "Automation & Intelligent Systems",
+          "title": "Agentic workflows & autonomous pipelines",
+          "description": "Build multi-step AI agents with strict evaluation suites and human-in-the-loop governance.",
+          "image": "/images/labs-team.svg",
+          "imageAlt": "Intelligent automation systems",
+          "technologies": [
+            { "label": "Agentic AI", "tint": "lavender" },
+            { "label": "RAG", "tint": "blue" },
+            { "label": "Evaluations", "tint": "green" }
+          ]
+        },
+        {
+          "id": "lab-research",
+          "label": "Applied Research",
+          "title": "Benchmarking emerging models & architectures",
+          "description": "Test new foundation models, vector databases, and edge runtimes before recommending them to enterprise clients.",
+          "image": "/images/labs-team.svg",
+          "imageAlt": "Applied technology research",
+          "technologies": [
+            { "label": "Benchmarks", "tint": "sky" },
+            { "label": "Vector DBs", "tint": "green" },
+            { "label": "Open Weights", "tint": "peach" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labs-inside",
+      "type": "pastel-pillars",
+      "titlePrefix": "Inside",
+      "titleHighlight": "Calpine Labs",
+      "subtitle": "Consulting that starts with the problem not the technology.",
+      "items": [
+        {
+          "id": "in-1",
+          "title": "Research & Experimentation",
+          "description": "Exploring new ideas, technologies, and possibilities.",
+          "icon": "compass",
+          "tint": "peach"
+        },
+        {
+          "id": "in-2",
+          "title": "Innovation & Prototyping",
+          "description": "Turning concepts into functional prototypes and solutions.",
+          "icon": "sparkles",
+          "tint": "blue"
+        },
+        {
+          "id": "in-3",
+          "title": "Technology Development",
+          "description": "Building intelligent software, hardware, and connected systems.",
+          "icon": "cpu",
+          "tint": "green"
+        },
+        {
+          "id": "in-4",
+          "title": "Testing & Validation",
+          "description": "Refining solutions through experimentation, testing, & continuous improvement.",
+          "icon": "shield",
+          "tint": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "labs-faq",
+      "type": "split-faq",
+      "titleLine1": "A Little Clarity",
+      "titleHighlight": "Before We Begin.",
+      "subtitle": "Have a specific challenge? Let's talk.",
+      "items": [
+        {
+          "id": "lf-1",
+          "question": "What does Calpine Labs build?",
+          "answer": "Calpine Labs incubates applied AI systems, vertical enterprise SaaS products, hardware/IoT prototypes, and reusable engineering accelerators."
+        },
+        {
+          "id": "lf-2",
+          "question": "Do you develop both software and hardware?",
+          "answer": "Yes. Our multidisciplinary lab combines cloud/AI engineers with embedded systems and IoT hardware specialists."
+        },
+        {
+          "id": "lf-3",
+          "question": "How do you approach research and prototyping?",
+          "answer": "We run focused 2-to-4 week proof-of-value sprints with clear hypotheses, measurable benchmarks, and working demos."
+        },
+        {
+          "id": "lf-4",
+          "question": "Can we collaborate on a new product idea?",
+          "answer": "Yes! Enterprise partners frequently co-innovate with Calpine Labs to validate new AI or connected-product concepts before full rollout."
+        }
+      ]
+    },
+    {
+      "id": "labs-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build",
+      "titleLine2": "Something",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let's connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}

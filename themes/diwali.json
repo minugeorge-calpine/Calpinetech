@@ -1,0 +1,55 @@
+{
+  "id": "diwali",
+  "name": "Diwali",
+  "description": "Elegant Festival of Lights palette with royal amber, luminous gold, warm ivory surfaces, glowing diyas, and subtle golden sparkles.",
+  "badge": "Festival of Lights",
+  "colors": {
+    "primary": "#B45309",
+    "primaryHover": "#92400E",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#3B0764",
+    "secondaryForeground": "#FEF3C7",
+    "accent": "#F59E0B",
+    "accentSoft": "#FFFBEB",
+    "background": "#FFFDF9",
+    "surface": "#FDF8EE",
+    "surfaceMuted": "#F8EFE0",
+    "text": "#1C140D",
+    "textMuted": "#5C4D3C",
+    "border": "#EADBC4",
+    "headerBg": "rgba(255, 253, 249, 0.92)",
+    "headerText": "#1C140D",
+    "footerBg": "#1F0E2E",
+    "footerText": "#FDEFD9",
+    "heroGradientFrom": "#1E0B2E",
+    "heroGradientVia": "#3B154A",
+    "heroGradientTo": "#78350F"
+  },
+  "typography": {
+    "headingFont": "var(--font-jakarta), system-ui, sans-serif",
+    "bodyFont": "var(--font-inter), system-ui, sans-serif",
+    "headingWeight": "700",
+    "letterSpacing": "-0.02em"
+  },
+  "styles": {
+    "buttonRadius": "0.625rem",
+    "cardRadius": "1rem",
+    "borderStyle": "1px solid var(--theme-border)",
+    "shadowStyle": "0 12px 32px -12px rgba(180, 83, 9, 0.16)",
+    "backgroundPattern": "radial"
+  },
+  "decorations": {
+    "type": "diwali",
+    "bannerText": "Wishing our clients, partners, and teams a bright and prosperous Diwali.",
+    "badgeIcon": "flame",
+    "intensity": "subtle",
+    "effects": {
+      "diyas": true,
+      "sparkles": true,
+      "fireworks": true
+    },
+    "assets": {
+      "accentColor": "#F59E0B"
+    }
+  }
+}

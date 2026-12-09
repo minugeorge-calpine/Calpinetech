@@ -1,0 +1,46 @@
+{
+  "id": "default",
+  "name": "Calpine Emerald",
+  "description": "Calpine Tech signature emerald-to-mint editorial corporate aesthetic with floating pill navigation, serif display typography, and integrated AI search.",
+  "badge": "Brand Standard",
+  "colors": {
+    "primary": "#0E7A4B",
+    "primaryHover": "#0A5F3A",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#063B23",
+    "secondaryForeground": "#F0FDF4",
+    "accent": "#6BE5C8",
+    "accentSoft": "#E8F8F0",
+    "background": "#F7FCF1",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#EBF4EE",
+    "text": "#0C2218",
+    "textMuted": "#4B6358",
+    "border": "#D8EAE0",
+    "headerBg": "rgba(255, 255, 255, 0.96)",
+    "headerText": "#111827",
+    "footerBg": "#052E1C",
+    "footerText": "#DCFCE7",
+    "heroGradientFrom": "#054A2B",
+    "heroGradientVia": "#188250",
+    "heroGradientTo": "#DDF4E6"
+  },
+  "typography": {
+    "headingFont": "var(--font-serif), Georgia, serif",
+    "bodyFont": "var(--font-inter), system-ui, sans-serif",
+    "headingWeight": "500",
+    "letterSpacing": "-0.015em"
+  },
+  "styles": {
+    "buttonRadius": "9999px",
+    "cardRadius": "1.25rem",
+    "borderStyle": "1px solid var(--theme-border)",
+    "shadowStyle": "0 12px 34px -14px rgba(6, 78, 46, 0.14)",
+    "backgroundPattern": "grid"
+  },
+  "decorations": {
+    "type": "none",
+    "intensity": "subtle",
+    "effects": {}
+  }
+}

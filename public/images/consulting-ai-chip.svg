@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190" fill="none">
+  <rect width="520" height="190" rx="14" fill="url(#ai-bg)"/>
+  <path d="M90 95H200M320 95H430M260 28V62M260 128V162" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Center Glowing AI Chip -->
+  <ellipse cx="260" cy="128" rx="72" ry="16" fill="#22C55E" fill-opacity="0.22"/>
+  <rect x="208" y="58" width="104" height="72" rx="14" fill="#FFFFFF" fill-opacity="0.88" stroke="#10B981" stroke-width="2.2"/>
+  <rect x="222" y="70" width="76" height="48" rx="8" fill="#ECFDF5" stroke="#34D399"/>
+  <text x="242" y="102" fill="#0E7A4B" font-family="system-ui, sans-serif" font-size="24" font-weight="800">AI</text>
+  <!-- Surrounding Floating Analytics Panels -->
+  <rect x="64" y="54" width="66" height="54" rx="10" fill="#FFFFFF" fill-opacity="0.82" stroke="#A7F3D0"/>
+  <path d="M78 92L92 78L104 86L118 68" stroke="#0E7A4B" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="390" y="54" width="66" height="54" rx="10" fill="#FFFFFF" fill-opacity="0.82" stroke="#A7F3D0"/>
+  <circle cx="423" cy="81" r="14" stroke="#10B981" stroke-width="4" stroke-dasharray="54 24"/>
+  <defs>
+    <linearGradient id="ai-bg" x1="0" y1="0" x2="520" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6F1EA"/>
+      <stop offset="0.5" stop-color="#E7F6EC"/>
+      <stop offset="1" stop-color="#F2F4F8"/>
+    </linearGradient>
+  </defs>
+</svg>

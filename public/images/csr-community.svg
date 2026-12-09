@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" width="560" height="190" fill="none">
+  <rect width="560" height="190" rx="14" fill="#F1F6F3"/>
+  <!-- Community Hall / Education Backdrop -->
+  <rect x="24" y="18" width="512" height="154" rx="10" fill="#E3EFE8"/>
+  <rect x="44" y="34" width="120" height="68" rx="6" fill="#FFFFFF" stroke="#C5DFCF"/>
+  <rect x="396" y="34" width="120" height="68" rx="6" fill="#FFFFFF" stroke="#C5DFCF"/>
+  <!-- Banner -->
+  <rect x="192" y="32" width="176" height="36" rx="8" fill="#0E7A4B"/>
+  <text x="218" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CALPINE CARES · STEM</text>
+  <!-- Group of Volunteers & Students -->
+  <g>
+    <circle cx="100" cy="110" r="13" fill="#1B4332"/><path d="M82 154C82 138 90 128 100 128C110 128 118 138 118 154H82Z" fill="#40916C"/>
+    <circle cx="152" cy="106" r="14" fill="#0E7A4B"/><path d="M132 154C132 136 141 126 152 126C163 126 172 136 172 154H132Z" fill="#52B788"/>
+    <circle cx="206" cy="108" r="13" fill="#2D6A4F"/><path d="M188 154C188 138 196 128 206 128C216 128 224 138 224 154H188Z" fill="#74C69D"/>
+    <circle cx="262" cy="104" r="14" fill="#1B4332"/><path d="M242 154C242 136 251 124 262 124C273 124 282 136 282 154H242Z" fill="#0E7A4B"/>
+    <circle cx="318" cy="108" r="13" fill="#34B7B2"/><path d="M300 154C300 138 308 128 318 128C328 128 336 138 336 154H300Z" fill="#52B788"/>
+    <circle cx="372" cy="106" r="14" fill="#2D6A4F"/><path d="M352 154C352 136 361 126 372 126C383 126 392 136 392 154H352Z" fill="#40916C"/>
+    <circle cx="426" cy="110" r="13" fill="#0E7A4B"/><path d="M408 154C408 138 416 128 426 128C436 128 444 138 444 154H408Z" fill="#74C69D"/>
+    <circle cx="474" cy="112" r="12" fill="#1B4332"/><path d="M458 154C458 140 465 130 474 130C483 130 490 140 490 154H458Z" fill="#52B788"/>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+{
+  "id": "newyear",
+  "name": "New Year",
+  "description": "Sleek midnight indigo and champagne gold celebration theme with lightweight confetti, sparkling accents, and a configurable countdown.",
+  "badge": "New Year Edition",
+  "colors": {
+    "primary": "#4338CA",
+    "primaryHover": "#3730A3",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#1E1B4B",
+    "secondaryForeground": "#F8FAFC",
+    "accent": "#EAB308",
+    "accentSoft": "#EEF2FF",
+    "background": "#FCFCFF",
+    "surface": "#F4F5FC",
+    "surfaceMuted": "#EAEBF7",
+    "text": "#0F102B",
+    "textMuted": "#4A4C6E",
+    "border": "#D9DCF0",
+    "headerBg": "rgba(252, 252, 255, 0.92)",
+    "headerText": "#0F102B",
+    "footerBg": "#0E0D26",
+    "footerText": "#E5E7FB",
+    "heroGradientFrom": "#0E0D26",
+    "heroGradientVia": "#1E1B4B",
+    "heroGradientTo": "#312E81"
+  },
+  "typography": {
+    "headingFont": "var(--font-jakarta), system-ui, sans-serif",
+    "bodyFont": "var(--font-inter), system-ui, sans-serif",
+    "headingWeight": "700",
+    "letterSpacing": "-0.02em"
+  },
+  "styles": {
+    "buttonRadius": "0.625rem",
+    "cardRadius": "1rem",
+    "borderStyle": "1px solid var(--theme-border)",
+    "shadowStyle": "0 12px 32px -12px rgba(67, 56, 202, 0.15)",
+    "backgroundPattern": "dots"
+  },
+  "decorations": {
+    "type": "newyear",
+    "bannerText": "Stepping into 2027 with next-generation cloud, AI, and digital engineering.",
+    "badgeIcon": "sparkles",
+    "intensity": "subtle",
+    "effects": {
+      "confetti": true,
+      "sparkles": true,
+      "countdown": {
+        "enabled": true,
+        "targetDate": "2027-01-01T00:00:00",
+        "label": "Countdown to 2027"
+      }
+    },
+    "assets": {
+      "accentColor": "#EAB308"
+    }
+  }
+}

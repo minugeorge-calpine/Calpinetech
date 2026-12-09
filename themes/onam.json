@@ -1,0 +1,54 @@
+{
+  "id": "onam",
+  "name": "Onam",
+  "description": "Inspired by Kerala's harvest festival with Kasavu gold, banana-leaf emerald, marigold accents, and subtle geometric pookalam motifs.",
+  "badge": "Happy Onam",
+  "colors": {
+    "primary": "#15803D",
+    "primaryHover": "#166534",
+    "primaryForeground": "#FFFFFF",
+    "secondary": "#C69214",
+    "secondaryForeground": "#1A160B",
+    "accent": "#EA580C",
+    "accentSoft": "#FEF9EB",
+    "background": "#FFFDF7",
+    "surface": "#FAF6EB",
+    "surfaceMuted": "#F3ECD9",
+    "text": "#1C1A12",
+    "textMuted": "#575240",
+    "border": "#E5D8B5",
+    "headerBg": "rgba(255, 253, 247, 0.93)",
+    "headerText": "#1C1A12",
+    "footerBg": "#122B1D",
+    "footerText": "#F7F1DF",
+    "heroGradientFrom": "#0F291A",
+    "heroGradientVia": "#184229",
+    "heroGradientTo": "#5C4308"
+  },
+  "typography": {
+    "headingFont": "var(--font-jakarta), system-ui, sans-serif",
+    "bodyFont": "var(--font-inter), system-ui, sans-serif",
+    "headingWeight": "700",
+    "letterSpacing": "-0.02em"
+  },
+  "styles": {
+    "buttonRadius": "0.625rem",
+    "cardRadius": "1rem",
+    "borderStyle": "1px solid var(--theme-border)",
+    "shadowStyle": "0 12px 32px -12px rgba(198, 146, 20, 0.16)",
+    "backgroundPattern": "pookalam"
+  },
+  "decorations": {
+    "type": "onam",
+    "bannerText": "Celebrating harmony, heritage, and innovation — Happy Onam from Calpine Tech.",
+    "badgeIcon": "flower",
+    "intensity": "subtle",
+    "effects": {
+      "floralPetals": true,
+      "pookalamPattern": true
+    },
+    "assets": {
+      "accentColor": "#C69214"
+    }
+  }
+}

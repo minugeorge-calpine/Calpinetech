@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" fill="none">
+  <rect width="560" height="360" rx="16" fill="#1E1B4B"/>
+  <rect x="24" y="24" width="512" height="312" rx="12" fill="#272463" stroke="#4338CA"/>
+  <text x="48" y="64" fill="#A5B4FC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ENTERPRISE RAG ENGINE</text>
+  <text x="48" y="92" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Semantic Retrieval &amp; Citations</text>
+  <rect x="48" y="122" width="464" height="44" rx="10" fill="#1E1B4B" stroke="#6366F1"/>
+  <text x="68" y="149" fill="#E0E7FF" font-family="system-ui, sans-serif" font-size="13">"What security standards does Calpine Tech follow?"</text>
+  <rect x="48" y="184" width="464" height="122" rx="10" fill="#181642" stroke="#4F46E5"/>
+  <text x="68" y="214" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GROUNDED RESPONSE · 3 SOURCES MATCHED</text>
+  <text x="68" y="242" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">ISO/IEC 27001 certified, SOC 2 Type II aligned controls,</text>
+  <text x="68" y="264" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">automated SAST/DAST scanning &amp; zero-trust defaults.</text>
+  <rect x="68" y="278" width="110" height="18" rx="9" fill="#312E81"/>
+  <text x="80" y="291" fill="#C7D2FE" font-family="system-ui, sans-serif" font-size="10">FAQ · Security</text>
+</svg>

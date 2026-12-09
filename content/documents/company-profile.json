@@ -1,0 +1,20 @@
+{
+  "id": "company-profile",
+  "title": "Calpine Tech Corporate Profile & Delivery Handbook",
+  "category": "Corporate Documentation",
+  "sourcePath": "/about",
+  "sections": [
+    {
+      "heading": "Company Overview & Leadership",
+      "content": "Calpine Tech Pvt. Ltd. was founded in 2014 in Kochi, Kerala, India. Over the past 12+ years, Calpine Tech has grown to 220+ engineers, architects, data scientists, and UX designers across four global hubs: Kochi (Global HQ at Infopark Phase II), Bengaluru, Austin (Texas, USA), and London (UK). The company serves 140+ enterprise clients across financial services, healthcare, logistics, SaaS, and retail."
+    },
+    {
+      "heading": "Technology Stack & Engineering Capabilities",
+      "content": "Calpine Tech's primary technology stack includes Next.js, React, TypeScript, Tailwind CSS, Node.js, Python, Go, Java, PostgreSQL, Redis, Kafka, Docker, Kubernetes, Terraform, AWS, Microsoft Azure, and Google Cloud Platform. For Applied AI, the team builds production RAG pipelines, semantic vector search systems, multi-provider LLM integrations (OpenAI, Google Gemini, Anthropic, and self-hosted open-weight models), and automated MLOps evaluation frameworks."
+    },
+    {
+      "heading": "Quality, SLAs & Security Governance",
+      "content": "Calpine Tech is ISO/IEC 27001 certified and aligns with SOC 2 Type II, GDPR, and HIPAA compliance requirements. Production platforms delivered by Calpine Tech target 99.98% uptime SLAs with OpenTelemetry observability, automated CI/CD quality gates, and zero-trust security controls. General inquiries can be sent to hello@calpinetech.com or by calling +91 484 401 9200."
+    }
+  ]
+}

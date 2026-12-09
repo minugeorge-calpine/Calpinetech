@@ -1,0 +1,512 @@
+{
+  "slug": "home",
+  "seo": {
+    "title": "Calpine Tech | We Solve Complex Challenges for the Enterprise",
+    "description": "Consulting, Engineering, AI, and Design — Turning Ideas into Real Products.",
+    "keywords": [
+      "Calpine Tech",
+      "Enterprise Consulting",
+      "AI Consulting",
+      "Product Engineering",
+      "Infrata",
+      "HR Tray",
+      "Security and Compliance"
+    ]
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "variant": "home",
+      "title": "We Solve Complex",
+      "highlightedText": "Challenges",
+      "titleLine2": "for the Enterprise",
+      "subtitle": "Consulting, Engineering, AI, and Design — Turning Ideas into Real Products.",
+      "aiSearch": {
+        "enabled": true,
+        "placeholder": "Ask anything to Calpine AI...",
+        "exploreLabel": "Send",
+        "quickActions": [
+          {
+            "label": "Why should I choose Calpine as my technology partner?",
+            "query": "Why should I choose Calpine Tech as my technology partner?"
+          },
+          {
+            "label": "What are the latest advancements in product engineering?",
+            "query": "What are Calpine Tech's product engineering consulting services and capabilities?"
+          },
+          {
+            "label": "How can Calpine help with digital transformations?",
+            "query": "How can Calpine Tech help with digital transformation, AI consulting, and cloud modernization?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core-offerings",
+      "type": "core-offerings",
+      "introLine1": "We Turn Your Ideas Into",
+      "introLine2": "Real-World",
+      "introHighlight": "Solutions.",
+      "introSubtitle": "Expert consulting, thoughtful design and reliable engineering",
+      "headingLine1": "Our",
+      "headingHighlight": "Core Offering",
+      "headingSubtitle": "Consulting that starts with the problem\nnot the technology.",
+      "introArtImage": "/assets/image/offering.png",
+      "items": [
+        {
+          "id": "ai-consulting",
+          "title": "AI",
+          "titleLine2": "Consulting",
+          "description": "Turn AI opportunities into intelligent business solutions through Generative AI, LLM integration and automation that improve efficiency and accelerate innovation.",
+          "icon": "cpu",
+          "iconImage": "/assets/image/ai-consulting.png",
+          "decorationImage": "/assets/image/ai-consult-bg.svg",
+          "decorationClass": "ai-decoration",
+          "cardClass": "card-ai",
+          "tint": "blue",
+          "href": "/consulting?tab=ai-consulting"
+        },
+        {
+          "id": "product-engineering",
+          "title": "Product Engineering",
+          "titleLine2": "Consulting",
+          "description": "Transform ideas into scalable digital products through product strategy, software architecture, full-stack development and continuous product innovation.",
+          "icon": "layers",
+          "iconImage": "/assets/image/product-engineering.png",
+          "decorationImage": "/assets/image/product-bg.svg",
+          "decorationClass": "product-decoration",
+          "cardClass": "card-product",
+          "tint": "peach",
+          "href": "/consulting?tab=product-engineering"
+        },
+        {
+          "id": "design-brand",
+          "title": "Design & Brand",
+          "titleLine2": "Consulting",
+          "description": "Create meaningful digital experiences and distinctive brand identities through strategic design, user experience and consistent visual communication.",
+          "icon": "sparkles",
+          "iconImage": "/assets/image/design-branding.png",
+          "decorationImage": "/assets/image/design-brand.svg",
+          "decorationClass": "design-decoration",
+          "cardClass": "card-design",
+          "tint": "lavender",
+          "href": "/consulting?tab=design-brand"
+        },
+        {
+          "id": "digital-marketing",
+          "title": "Digital Marketing",
+          "titleLine2": "Consulting",
+          "description": "Grow your digital presence and reach the right audiences through SEO, performance marketing, content strategy and data-driven digital campaigns.",
+          "icon": "bar-chart",
+          "iconImage": "/assets/image/digital-marketing.png",
+          "decorationImage": "/assets/image/digital-marketing-bg.svg",
+          "decorationClass": "marketing-decoration",
+          "cardClass": "card-marketing",
+          "tint": "pink",
+          "href": "/consulting?tab=digital-marketing"
+        }
+      ]
+    },
+    {
+      "id": "what-we-built",
+      "type": "product-showcase",
+      "titlePrefix": "What We Have",
+      "titleHighlight": "Built",
+      "subtitle": "Explore our products—scalable platforms built for enterprise growth.",
+      "items": [
+        {
+          "id": "flybuilds",
+          "name": "Flybuilds",
+          "eyebrow": "LIVE · IN PRODUCTION",
+          "subtitle": "Lab Compliance · Platform Module",
+          "description": "A drop-in 21 CFR Part 11 layer with audit trails, e-signatures, and access control—no software rewrite needed.",
+          "tags": [
+            "21 CFR Part 11",
+            "Annex 11"
+          ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "/products",
+          "image": "/assets/image/fly-builds.svg",
+          "alt": "Flybuilds"
+        },
+        {
+          "id": "pineglance",
+          "name": "Pineglance",
+          "eyebrow": "LIVE · IN PRODUCTION",
+          "subtitle": "Vision System · Physical Security",
+          "description": "Intrusion detection and a searchable event gallery with configurable face matching, for campuses, plants, and gated facilities. Processing stays on your hardware.",
+          "tags": [
+            "Facial Recognition",
+            "Intrusion Detection"
+          ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "/products",
+          "image": "/assets/image/pine-glanz.png",
+          "alt": "Pineglance"
+        },
+        {
+          "id": "hr-tray",
+          "name": "HR Tray",
+          "eyebrow": "LIVE · IN PRODUCTION",
+          "subtitle": "HR Tech · SaaS",
+          "description": "Screens applications against job descriptions, ranks what is worth reading, and guides recruiters through the hiring journey.",
+          "tags": [
+            "Gen AI",
+            "ML",
+            "NLP"
+          ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "/products",
+          "image": "/assets/image/hr-tray.png",
+          "alt": "HR Tray"
+        }
+      ]
+    },
+    {
+      "id": "tech-expertise",
+      "type": "tech-expertise",
+      "titlePrefix": "Our Technology",
+      "titleHighlight": "Expertise",
+      "subtitle": "Engineered using dependable, modern foundational frameworks across\ncloud, frontend, and AI backends.",
+      "categories": [
+        {
+          "id": "ai-ml",
+          "label": "AI / ML",
+          "panelTitle": "Machine Intelligence Architecture",
+          "technologies": [
+            {
+              "name": "PyTorch / JAX",
+              "shortCode": "Neural Networks",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Vector Search",
+              "shortCode": "Pinecone & Milvus",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "LangChain",
+              "shortCode": "Orchestration & RAG",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "ONNX Runtime",
+              "shortCode": "Edge Optimization",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Python AI",
+              "shortCode": "FastAPI & Ray",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "AutoGPT / CrewAI",
+              "shortCode": "Agent Workflows",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "generative-ai",
+          "label": "Generative AI",
+          "panelTitle": "Generative AI Solutions",
+          "technologies": [
+            {
+              "name": "GPT Models",
+              "shortCode": "Text Generation",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Claude",
+              "shortCode": "Reasoning & Analysis",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "Gemini",
+              "shortCode": "Multimodal AI",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Stable Diffusion",
+              "shortCode": "Image Generation",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Hugging Face",
+              "shortCode": "Open Models",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "RAG Systems",
+              "shortCode": "Knowledge Retrieval",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "nlp",
+          "label": "NLP",
+          "panelTitle": "Natural Language Processing",
+          "technologies": [
+            {
+              "name": "Transformers",
+              "shortCode": "Language Models",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Text Analytics",
+              "shortCode": "Text Understanding",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "NER",
+              "shortCode": "Entity Recognition",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Sentiment AI",
+              "shortCode": "Opinion Analysis",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Embeddings",
+              "shortCode": "Semantic Search",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Speech AI",
+              "shortCode": "Speech Processing",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "datastores",
+          "label": "Datastores & Vector DBs",
+          "panelTitle": "Data & Vector Infrastructure",
+          "technologies": [
+            {
+              "name": "PostgreSQL",
+              "shortCode": "Relational Data",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Pinecone",
+              "shortCode": "Vector Search",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "MongoDB",
+              "shortCode": "Document Database",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Redis",
+              "shortCode": "In-Memory Cache",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Weaviate",
+              "shortCode": "Vector Database",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Elasticsearch",
+              "shortCode": "Search & Analytics",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "automation",
+          "label": "Automation & Agents",
+          "panelTitle": "Intelligent Automation & Agents",
+          "technologies": [
+            {
+              "name": "LangGraph",
+              "shortCode": "Agent Orchestration",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "CrewAI",
+              "shortCode": "Multi-Agent Systems",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "n8n",
+              "shortCode": "Workflow Automation",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "AutoGen",
+              "shortCode": "Agent Collaboration",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Tool Calling",
+              "shortCode": "Task Execution",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "RPA",
+              "shortCode": "Process Automation",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud & Infrastructure",
+          "panelTitle": "Cloud & Infrastructure",
+          "technologies": [
+            {
+              "name": "AWS",
+              "shortCode": "Cloud Services",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Azure",
+              "shortCode": "Cloud Platform",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "Docker",
+              "shortCode": "Containerization",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Kubernetes",
+              "shortCode": "Orchestration",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Terraform",
+              "shortCode": "Infrastructure as Code",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "CI / CD",
+              "shortCode": "Deployment Pipelines",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "engineering",
+          "label": "Product Engineering",
+          "panelTitle": "Product Engineering Ecosystem",
+          "technologies": [
+            {
+              "name": "React",
+              "shortCode": "Frontend Development",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Node.js",
+              "shortCode": "Backend Services",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": ".NET",
+              "shortCode": "Application Services",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Python",
+              "shortCode": "Backend & AI",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "REST APIs",
+              "shortCode": "System Integration",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Microservices",
+              "shortCode": "Scalable Systems",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "ux",
+          "label": "UX & Design Systems",
+          "panelTitle": "UX & Design Systems",
+          "technologies": [
+            {
+              "name": "Figma",
+              "shortCode": "Interface Design",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Design Tokens",
+              "shortCode": "Visual Consistency",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "UI Components",
+              "shortCode": "Reusable Patterns",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Accessibility",
+              "shortCode": "Inclusive Design",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Prototyping",
+              "shortCode": "Interactive Flows",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Design Systems",
+              "shortCode": "Scalable UI",
+              "accentColor": "#E11D48"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "culture-bento",
+      "type": "culture-bento",
+      "workCulture": {
+        "title": "Work Culture",
+        "description": "Build weeks, open engineering talks, and a delivery team that ships together — this is what a visit here actually looks like.",
+        "image": "/assets/image/culture-image.png",
+        "alt": "Team working together",
+        "href": "/about"
+      },
+      "csr": {
+        "title": "CSR Activities",
+        "description": "Prathyarpana, our group's ongoing CSR programme — sports coaching, digital literacy, and school support around Ernakulam.",
+        "image": "/assets/image/csr-activity.png",
+        "alt": "CSR activities with students",
+        "href": "/about#about-values"
+      },
+      "rooted": {
+        "title": "Rooted in Kerala.",
+        "titleLine2": "Building for the world.",
+        "description": "We build resilient platforms that drive enterprise transformation.",
+        "linkLabel": "Explore our solutions",
+        "linkHref": "/services",
+        "mapImage": "/assets/image/map.png"
+      }
+    },
+    {
+      "id": "split-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build Something",
+      "titleLine2": "",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let’s connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}

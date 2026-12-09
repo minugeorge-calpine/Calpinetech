@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" fill="none">
+  <rect width="640" height="440" rx="20" fill="#0B132B"/>
+  <rect x="1" y="1" width="638" height="438" rx="19" stroke="#334155" stroke-opacity="0.6"/>
+  <g opacity="0.22">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640M0 400H640" stroke="#64748B" stroke-dasharray="4 6"/>
+    <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440" stroke="#64748B" stroke-dasharray="4 6"/>
+  </g>
+  <circle cx="480" cy="110" r="140" fill="url(#glow1)" opacity="0.45"/>
+  <circle cx="150" cy="340" r="120" fill="url(#glow2)" opacity="0.35"/>
+  <!-- Top Window Bar -->
+  <rect x="32" y="28" width="576" height="44" rx="10" fill="#13203E" stroke="#334155"/>
+  <circle cx="56" cy="50" r="5" fill="#F87171"/>
+  <circle cx="74" cy="50" r="5" fill="#FBBF24"/>
+  <circle cx="92" cy="50" r="5" fill="#34D399"/>
+  <rect x="120" y="42" width="180" height="16" rx="4" fill="#1E293B"/>
+  <text x="132" y="54" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">calpine-cloud-mesh.prod</text>
+  <rect x="516" y="40" width="76" height="20" rx="10" fill="#065F46"/>
+  <text x="530" y="54" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="10" font-weight="700">99.98% OK</text>
+  <!-- Architecture Nodes -->
+  <rect x="44" y="102" width="166" height="106" rx="12" fill="#13203E" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="62" y="130" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EDGE &amp; API GATEWAY</text>
+  <text x="62" y="154" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="700">42ms p99</text>
+  <rect x="62" y="172" width="130" height="8" rx="4" fill="#1E293B"/>
+  <rect x="62" y="172" width="104" height="8" rx="4" fill="#38BDF8"/>
+
+  <rect x="238" y="102" width="166" height="106" rx="12" fill="#13203E" stroke="#60A5FA" stroke-opacity="0.5"/>
+  <text x="256" y="130" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700">APPLIED AI / RAG</text>
+  <text x="256" y="154" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Vector Engine</text>
+  <rect x="256" y="172" width="130" height="8" rx="4" fill="#1E293B"/>
+  <rect x="256" y="172" width="116" height="8" rx="4" fill="#60A5FA"/>
+
+  <rect x="432" y="102" width="166" height="106" rx="12" fill="#13203E" stroke="#34D399" stroke-opacity="0.5"/>
+  <text x="450" y="130" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ZERO-TRUST VAULT</text>
+  <text x="450" y="154" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="700">ISO 27001</text>
+  <rect x="450" y="172" width="130" height="8" rx="4" fill="#1E293B"/>
+  <rect x="450" y="172" width="124" height="8" rx="4" fill="#34D399"/>
+
+  <!-- Connectors -->
+  <path d="M210 155H238M404 155H432" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M320 208V244" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Bottom Telemetry Panel -->
+  <rect x="44" y="244" width="554" height="156" rx="14" fill="#111C36" stroke="#334155"/>
+  <text x="68" y="274" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Multi-Region Throughput &amp; Release Velocity</text>
+  <text x="450" y="274" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Live Telemetry</text>
+  <path d="M68 364L128 344L188 352L248 318L308 326L368 298L428 308L488 286L568 294" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 364L128 344L188 352L248 318L308 326L368 298L428 308L488 286L568 294V380H68V364Z" fill="url(#chartFill)"/>
+  <defs>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480 110) rotate(90) scale(140)">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 340) rotate(90) scale(120)">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chartFill" x1="318" y1="286" x2="318" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

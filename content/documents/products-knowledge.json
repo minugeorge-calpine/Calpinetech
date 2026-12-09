@@ -1,0 +1,36 @@
+{
+  "id": "products-knowledge",
+  "title": "Calpine Tech Products Knowledge Base",
+  "category": "Products",
+  "sourcePath": "/products",
+  "sections": [
+    {
+      "heading": "Flybuilds — Overview & Lab Compliance Platform",
+      "content": "Flybuilds is Calpine Tech's live, production-ready drop-in 21 CFR Part 11 and EU Annex 11 compliance layer for laboratory and instrument software. It adds immutable audit trails, compliant electronic signatures, and granular role-based access control without requiring a rewrite of existing software."
+    },
+    {
+      "heading": "Flybuilds — Security, Audit Trails & Deployment",
+      "content": "Flybuilds supports on-premise and private cloud deployments for regulated life sciences and analytical labs. It provides tamper-evident audit logs, dual e-signature verification, automated session governance, and audit-ready validation documentation."
+    },
+    {
+      "heading": "Pineglance — Overview & Physical Security Vision System",
+      "content": "Pineglance is Calpine Tech's live AI vision platform for physical security across campuses, manufacturing plants, and gated facilities. It delivers real-time intrusion detection, configurable facial recognition, and a searchable security event gallery."
+    },
+    {
+      "heading": "Pineglance — Privacy & On-Premise Hardware Processing",
+      "content": "All Pineglance video and facial recognition processing runs directly on the client's local on-premise hardware — ensuring zero external cloud video transmission, low-latency alerts, and strict data privacy compliance."
+    },
+    {
+      "heading": "HR Tray — Overview & Intelligent Recruitment SaaS",
+      "content": "HR Tray is Calpine Tech's live HR Tech SaaS platform powered by Generative AI, Machine Learning, and NLP. It automatically screens incoming applications against job descriptions, ranks the most relevant candidates, and guides recruiters through the hiring journey."
+    },
+    {
+      "heading": "HR Tray — Measurable Hiring Impact & Workflows",
+      "content": "Recruiting teams using HR Tray achieve up to 68% less manual resume screening effort, 94% screening accuracy, and 75% faster candidate shortlisting velocity with structured evaluation summaries and transparent ranking."
+    },
+    {
+      "heading": "Calpine Tech Headquarters & Contact Details",
+      "content": "Calpine I&T Solutions Pvt. Ltd. is headquartered at 1st Floor, Thapasya Building, Infopark Kochi, Kerala, India. Visitors can call 0484-406-0306 or email hello@calpinetech.com. Business hours are Monday to Friday, 9:00 AM to 6:30 PM IST."
+    }
+  ]
+}

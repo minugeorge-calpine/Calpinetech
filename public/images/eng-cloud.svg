@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190" fill="none">
+  <rect width="520" height="190" rx="14" fill="url(#cloud-bg)"/>
+  <!-- Perspective grid lines -->
+  <path d="M40 160L260 95L480 160M110 175L260 115L410 175" stroke="#A7F3D0" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Side Glass Nodes -->
+  <rect x="66" y="42" width="76" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.72" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="80" y="56" width="48" height="7" rx="3.5" fill="#34D399" fill-opacity="0.5"/>
+  <rect x="80" y="70" width="34" height="7" rx="3.5" fill="#10B981" fill-opacity="0.4"/>
+
+  <rect x="378" y="42" width="76" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.72" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="392" y="56" width="48" height="7" rx="3.5" fill="#34D399" fill-opacity="0.5"/>
+  <rect x="392" y="70" width="34" height="7" rx="3.5" fill="#10B981" fill-opacity="0.4"/>
+
+  <!-- Connectors -->
+  <path d="M142 74L210 104M378 74L310 104" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Center Glassmorphic Cloud Platform -->
+  <ellipse cx="260" cy="144" rx="84" ry="20" fill="#10B981" fill-opacity="0.22"/>
+  <path d="M204 114L260 88L316 114L260 140L204 114Z" fill="#34D399" fill-opacity="0.35" stroke="#059669" stroke-width="1.5"/>
+  <path d="M234 94C234 78 247 66 262 66C275 66 286 75 289 87C298 88 305 95 305 104C305 113 298 120 288 120H236C226 120 218 112 218 103C218 96 225 91 234 94Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#10B981" stroke-width="2"/>
+  <defs>
+    <linearGradient id="cloud-bg" x1="0" y1="0" x2="520" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F5F2"/>
+      <stop offset="0.5" stop-color="#E7F6EC"/>
+      <stop offset="1" stop-color="#F6F3EC"/>
+    </linearGradient>
+  </defs>
+</svg>

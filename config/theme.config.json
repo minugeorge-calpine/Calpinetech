@@ -1,0 +1,32 @@
+{
+  "activeTheme": "default",
+  "enableAnimations": true,
+  "enableDecorations": true,
+  "autoScheduleEnabled": false,
+  "schedule": [
+    {
+      "themeId": "onam",
+      "name": "Onam Celebration",
+      "startMonthDay": "08-25",
+      "endMonthDay": "09-15"
+    },
+    {
+      "themeId": "diwali",
+      "name": "Diwali Festival of Lights",
+      "startMonthDay": "10-20",
+      "endMonthDay": "11-10"
+    },
+    {
+      "themeId": "christmas",
+      "name": "Christmas Season",
+      "startMonthDay": "12-15",
+      "endMonthDay": "12-26"
+    },
+    {
+      "themeId": "newyear",
+      "name": "New Year Celebration",
+      "startMonthDay": "12-27",
+      "endMonthDay": "01-05"
+    }
+  ]
+}

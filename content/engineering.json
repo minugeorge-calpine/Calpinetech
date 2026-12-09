@@ -1,0 +1,203 @@
+{
+  "slug": "engineering",
+  "seo": {
+    "title": "Engineering · Cloud & DevOps | Calpine Tech",
+    "description": "Build a stronger foundation for what comes next. Explore Calpine Tech's Cloud & DevOps, App Development, Data Engineering, Data Science, AI/ML, and Agentic AI practices.",
+    "keywords": ["Cloud & DevOps", "Engineering", "Kubernetes", "CI/CD", "Infrastructure As Code"]
+  },
+  "sections": [
+    {
+      "id": "eng-hero",
+      "type": "light-hero",
+      "subTabs": [
+        { "id": "cloud-devops", "label": "Cloud & DevOps", "active": true },
+        { "id": "app-dev", "label": "App Development" },
+        { "id": "data-eng", "label": "Data Engineering" },
+        { "id": "data-sci", "label": "Data Science" },
+        { "id": "ai-ml", "label": "AI / ML / DL" },
+        { "id": "agentic-ai", "label": "Generative & Agentic AI" }
+      ],
+      "titleLine1": "Cloud & DevOps",
+      "subtitle": "Build a stronger foundation for what comes next."
+    },
+    {
+      "id": "eng-capability",
+      "type": "capability-overview",
+      "headingLine1": "Capability",
+      "headingHighlight": "Overview",
+      "items": [
+        {
+          "id": "cloud-arch",
+          "label": "Cloud Architecture & Migration",
+          "title": "Built for reliable growth",
+          "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "Cloud architecture and migration glassmorphic platform",
+          "steps": [
+            { "label": "Understand", "title": "Built for reliable growth", "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems." },
+            { "label": "Assess", "title": "Audit workloads & readiness", "description": "Evaluate existing infrastructure, latency bottlenecks, compliance boundaries, and FinOps cost drivers before touching production." },
+            { "label": "Plan", "title": "Zero-downtime migration blueprint", "description": "Execute phased landing zones, automated IaC rollouts, and observable cutovers with verified rollback safety." }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
+          "technologies": [
+            { "label": "AWS", "tint": "blue" },
+            { "label": "Azure", "tint": "peach" },
+            { "label": "GCP", "tint": "lavender" },
+            { "label": "Docker", "tint": "pink" },
+            { "label": "Kubernetes", "tint": "apricot" },
+            { "label": "CI/CD", "tint": "sky" }
+          ]
+        },
+        {
+          "id": "cicd-automation",
+          "label": "CI/CD Automation",
+          "title": "Ship faster with automated quality gates",
+          "description": "Eliminate manual deployment friction with repeatable build, test, security scanning, and progressive rollout pipelines.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "CI/CD automation pipeline",
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
+          "technologies": [
+            { "label": "GitHub Actions", "tint": "blue" },
+            { "label": "ArgoCD", "tint": "green" },
+            { "label": "GitLab CI", "tint": "apricot" },
+            { "label": "Docker", "tint": "sky" }
+          ]
+        },
+        {
+          "id": "container-orch",
+          "label": "Container Orchestration",
+          "title": "Resilient multi-region Kubernetes platforms",
+          "description": "Run mission-critical microservices with autoscaling, service meshes, policy-as-code, and zero-downtime rolling upgrades.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "Container orchestration",
+          "technologies": [
+            { "label": "Kubernetes", "tint": "blue" },
+            { "label": "Helm", "tint": "lavender" },
+            { "label": "Istio", "tint": "sky" },
+            { "label": "EKS / GKE", "tint": "green" }
+          ]
+        },
+        {
+          "id": "iac",
+          "label": "Infrastructure As Code",
+          "title": "Repeatable, version-controlled environments",
+          "description": "Codify every network, cluster, and IAM boundary so staging and production stay 100% consistent and auditable.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "Infrastructure as Code",
+          "technologies": [
+            { "label": "Terraform", "tint": "lavender" },
+            { "label": "Pulumi", "tint": "pink" },
+            { "label": "Ansible", "tint": "peach" }
+          ]
+        },
+        {
+          "id": "monitoring",
+          "label": "Monitoring & Reliability",
+          "title": "Full-stack observability & 99.98% uptime",
+          "description": "Unify metrics, logs, distributed traces, and SLO alerting so engineering teams catch anomalies before customers do.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "Monitoring and reliability",
+          "technologies": [
+            { "label": "OpenTelemetry", "tint": "sky" },
+            { "label": "Prometheus", "tint": "apricot" },
+            { "label": "Grafana", "tint": "peach" },
+            { "label": "Datadog", "tint": "lavender" }
+          ]
+        },
+        {
+          "id": "cost-opt",
+          "label": "Cost Optimisation",
+          "title": "FinOps clarity without sacrificing performance",
+          "description": "Right-size compute clusters, automate non-prod schedules, and track unit economics across every cloud workload.",
+          "image": "/images/eng-cloud.svg",
+          "imageAlt": "Cloud FinOps cost optimization",
+          "technologies": [
+            { "label": "AWS Cost Explorer", "tint": "apricot" },
+            { "label": "Kubecost", "tint": "green" },
+            { "label": "FinOps", "tint": "blue" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng-carousel",
+      "type": "feature-carousel",
+      "slides": [
+        {
+          "id": "slide-1",
+          "titleLine1": "Simpler Releases",
+          "titleLine2": "Stronger Systems",
+          "description": "Connect your infrastructure, delivery pipelines and monitoring.",
+          "image": "/images/eng-devops-banner.svg",
+          "alt": "Connected infrastructure, delivery pipelines and monitoring"
+        },
+        {
+          "id": "slide-2",
+          "titleLine1": "Automated Scale",
+          "titleLine2": "Predictable Costs",
+          "description": "Elastic Kubernetes clusters tuned with FinOps visibility from day one.",
+          "image": "/images/eng-devops-banner.svg",
+          "alt": "Elastic Kubernetes scaling"
+        },
+        {
+          "id": "slide-3",
+          "titleLine1": "Security Baked In",
+          "titleLine2": "Zero Surprises",
+          "description": "Every commit passes automated SAST, DAST, and policy-as-code gates.",
+          "image": "/images/eng-devops-banner.svg",
+          "alt": "DevSecOps compliance automation"
+        }
+      ]
+    },
+    {
+      "id": "eng-faq",
+      "type": "split-faq",
+      "titleLine1": "A Little Clarity",
+      "titleHighlight": "Before We Begin.",
+      "subtitle": "Have a specific challenge? Let's talk.",
+      "items": [
+        {
+          "id": "ef-1",
+          "question": "Can you modernise our existing infrastructure?",
+          "answer": "Yes. We assess your current cloud or on-premise footprint and execute incremental, zero-downtime modernization using Infrastructure as Code and containerized workloads."
+        },
+        {
+          "id": "ef-2",
+          "question": "Which cloud platforms do you support?",
+          "answer": "Our certified architects deliver across AWS, Microsoft Azure, Google Cloud Platform (GCP), and hybrid Kubernetes environments."
+        },
+        {
+          "id": "ef-3",
+          "question": "Can you work with our internal team?",
+          "answer": "Absolutely. We embed directly alongside your engineering and SRE teams, transferring full ownership, runbooks, and IaC repositories."
+        },
+        {
+          "id": "ef-4",
+          "question": "How do you approach cloud migration?",
+          "answer": "We follow a phased Understand → Assess → Plan → Migrate methodology with automated regression testing and verified cutover rollbacks."
+        },
+        {
+          "id": "ef-5",
+          "question": "What happens after deployment?",
+          "answer": "We offer optional 24/7 Managed SRE, observability dashboards, continuous FinOps tuning, and SLA-backed incident response."
+        }
+      ]
+    },
+    {
+      "id": "eng-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build",
+      "titleLine2": "Something",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let's connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
+    }
+  ]
+}
