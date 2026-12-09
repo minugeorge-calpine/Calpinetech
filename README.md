@@ -134,6 +134,7 @@ NODE_ENV=production npm run start
 
 ## Documentation
 
+- [Full Setup & Requirements Guide (Node, Gemini, Qdrant, Redis)](SETUP.md)
 - [Content Management Guide](docs/CONTENT_GUIDE.md)
 - [Theme Engine & Festival Guide](docs/THEME_GUIDE.md)
 - [AI RAG Search Architecture](docs/RAG_ARCHITECTURE.md)

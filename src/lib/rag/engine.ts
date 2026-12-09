@@ -1,12 +1,43 @@
+import fs from "fs";
+import path from "path";
 import type {
+  EmbeddingProvider,
   IndexedChunk,
+  KnowledgeChunk,
   RAGChatMessage,
   RAGQueryResponse,
   SourceReference,
 } from "@/types/rag";
 import { buildKnowledgeChunks } from "./indexer";
-import { cosineSimilarity, createEmbeddingProvider } from "./embeddings";
-import { createLLMProvider } from "./llm";
+import {
+  cosineSimilarity,
+  createEmbeddingProvider,
+  LocalSemanticEmbeddingProvider,
+} from "./embeddings";
+import {
+  createLLMProvider,
+  LocalGroundedLLMProvider,
+  SYSTEM_PROMPT,
+} from "./llm";
+import {
+  cacheGet,
+  cacheSet,
+  getCacheStatus,
+  hashCacheKey,
+  normalizeQueryText,
+} from "./cache";
+import {
+  createQdrantVectorStore,
+  type VectorStoreStatus,
+} from "./vector-store";
+
+const ANSWER_CACHE_TTL_SECONDS = Number(
+  process.env.RAG_ANSWER_CACHE_TTL || 21600
+); // 6 hours
+const QUERY_VEC_CACHE_TTL_SECONDS = Number(
+  process.env.RAG_QUERY_VEC_CACHE_TTL || 86400
+); // 24 hours
+const INDEX_CACHE_TTL_SECONDS = 604800; // 7 days
 
 const FOLLOW_UP_MAP: Record<string, string[]> = {
   Services: [
@@ -41,6 +72,37 @@ const FOLLOW_UP_MAP: Record<string, string[]> = {
   ],
 };
 
+const CONVERSATIONAL_SUGGESTIONS = [
+  "What services does Calpine Tech provide?",
+  "Tell me about Infrata and HR Tray",
+  "How can I contact Calpine Tech?",
+];
+
+const NO_MATCH_ANSWER =
+  "I could not find verified information about that in Calpine Tech's official website content or approved corporate documents. To avoid guessing, please contact our team directly at hello@calpinetech.com or use our Contact page.";
+
+function isRefusalResponse(text: string): boolean {
+  const trimmed = text.trim();
+  return (
+    !trimmed ||
+    /^NOT_AVAILABLE\b/i.test(trimmed) ||
+    /not available in calpine tech'?s official published content|could not find verified information/i.test(
+      trimmed
+    )
+  );
+}
+
+function stripChatPrefix(text: string): { isChatOnly: boolean; cleanText: string } {
+  const trimmed = text.trim();
+  if (/^\[CHAT\]\s*/i.test(trimmed)) {
+    return {
+      isChatOnly: true,
+      cleanText: trimmed.replace(/^\[CHAT\]\s*/i, "").trim(),
+    };
+  }
+  return { isChatOnly: false, cleanText: trimmed };
+}
+
 function buildFollowUpSuggestions(
   topCategory: string,
   askedQueries: string[]
@@ -60,10 +122,82 @@ function buildFollowUpSuggestions(
     .slice(0, 3);
 }
 
-let cachedIndex: {
+interface CachedRagIndex {
   providerName: string;
+  fingerprint: string;
   chunks: IndexedChunk[];
-} | null = null;
+}
+
+const DISK_CACHE_PATH = path.join(
+  process.cwd(),
+  ".next",
+  "cache",
+  "rag-index.json"
+);
+
+let cachedIndex: CachedRagIndex | null = null;
+let inflightIndexPromise: Promise<CachedRagIndex> | null = null;
+let syncedQdrantMarker: string | null = null;
+let syncedQdrantCount = 0;
+let inflightQdrantSync: Promise<number> | null = null;
+
+function readDiskCache(
+  providerName: string,
+  fingerprint: string
+): CachedRagIndex | null {
+  try {
+    if (!fs.existsSync(DISK_CACHE_PATH)) return null;
+    const raw = fs.readFileSync(DISK_CACHE_PATH, "utf-8");
+    const parsed = JSON.parse(raw) as Partial<CachedRagIndex>;
+    if (
+      parsed.providerName === providerName &&
+      parsed.fingerprint === fingerprint &&
+      Array.isArray(parsed.chunks) &&
+      parsed.chunks.length > 0 &&
+      Array.isArray(parsed.chunks[0]?.embedding) &&
+      parsed.chunks[0].embedding.length > 0
+    ) {
+      return parsed as CachedRagIndex;
+    }
+  } catch {
+    // Ignore corrupt/stale disk cache
+  }
+  return null;
+}
+
+function writeDiskCache(index: CachedRagIndex): void {
+  try {
+    fs.mkdirSync(path.dirname(DISK_CACHE_PATH), { recursive: true });
+    fs.writeFileSync(DISK_CACHE_PATH, JSON.stringify(index), "utf-8");
+  } catch {
+    // Read-only filesystems silently skip disk persistence
+  }
+}
+
+function getContentFingerprint(): string {
+  const dirs = [
+    path.join(process.cwd(), "content"),
+    path.join(process.cwd(), "content", "documents"),
+  ];
+  const entries: string[] = [];
+
+  for (const dir of dirs) {
+    try {
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir).sort()) {
+        if (!/\.(json|md|txt)$/i.test(file)) continue;
+        const stat = fs.statSync(path.join(dir, file));
+        if (stat.isFile()) {
+          entries.push(`${file}:${stat.size}:${Math.trunc(stat.mtimeMs)}`);
+        }
+      }
+    } catch {
+      // Ignore transient filesystem errors during fingerprinting
+    }
+  }
+
+  return entries.join("|");
+}
 
 const QUERY_STOP_WORDS = new Set([
   "the", "is", "are", "was", "were", "a", "an", "and", "or", "of", "to",
@@ -73,7 +207,7 @@ const QUERY_STOP_WORDS = new Set([
   "that", "more", "please",
 ]);
 
-function computeHybridBoost(query: string, chunk: IndexedChunk): number {
+function computeHybridBoost(query: string, chunk: KnowledgeChunk): number {
   const queryTerms = query
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
@@ -101,23 +235,18 @@ function computeHybridBoost(query: string, chunk: IndexedChunk): number {
   return titleRatio * 0.42 + contentRatio * 0.28;
 }
 
-async function getIndexedChunks(): Promise<{
-  providerName: string;
-  chunks: IndexedChunk[];
-}> {
-  const embeddingProvider = createEmbeddingProvider();
-  const isProd = process.env.NODE_ENV === "production";
-  if (
-    isProd &&
-    cachedIndex &&
-    cachedIndex.providerName === embeddingProvider.name
-  ) {
-    return cachedIndex;
-  }
+function indexRedisKey(providerName: string, fingerprint: string): string {
+  return `index:${hashCacheKey(`${providerName}|${fingerprint}`)}`;
+}
 
+async function buildAndCacheIndex(
+  provider: EmbeddingProvider,
+  fingerprint: string
+): Promise<CachedRagIndex> {
   const rawChunks = buildKnowledgeChunks();
-  const vectors = await embeddingProvider.embed(
-    rawChunks.map((c) => `${c.title}. ${c.content}`)
+  const vectors = await provider.embed(
+    rawChunks.map((c) => `${c.title}. ${c.content}`),
+    { taskType: "RETRIEVAL_DOCUMENT" }
   );
 
   const indexed: IndexedChunk[] = rawChunks.map((chunk, i) => ({
@@ -125,65 +254,418 @@ async function getIndexedChunks(): Promise<{
     embedding: vectors[i] ?? [],
   }));
 
-  cachedIndex = {
-    providerName: embeddingProvider.name,
+  const nextCache: CachedRagIndex = {
+    providerName: provider.name,
+    fingerprint,
     chunks: indexed,
   };
-  return cachedIndex;
+  cachedIndex = nextCache;
+  writeDiskCache(nextCache);
+  await cacheSet(
+    indexRedisKey(provider.name, fingerprint),
+    nextCache,
+    INDEX_CACHE_TTL_SECONDS
+  );
+  return nextCache;
+}
+
+async function getMemoryIndexedChunks(
+  embeddingProvider: EmbeddingProvider
+): Promise<{ index: CachedRagIndex; fallbackUsed: boolean }> {
+  const fingerprint = getContentFingerprint();
+  if (
+    cachedIndex &&
+    cachedIndex.providerName === embeddingProvider.name &&
+    cachedIndex.fingerprint === fingerprint
+  ) {
+    return { index: cachedIndex, fallbackUsed: false };
+  }
+
+  const redisIndexHit = await cacheGet<CachedRagIndex>(
+    indexRedisKey(embeddingProvider.name, fingerprint),
+    { l1TtlSeconds: INDEX_CACHE_TTL_SECONDS }
+  );
+  if (
+    redisIndexHit &&
+    redisIndexHit.value.providerName === embeddingProvider.name &&
+    redisIndexHit.value.fingerprint === fingerprint &&
+    Array.isArray(redisIndexHit.value.chunks) &&
+    redisIndexHit.value.chunks.length > 0
+  ) {
+    cachedIndex = redisIndexHit.value;
+    writeDiskCache(redisIndexHit.value);
+    return { index: redisIndexHit.value, fallbackUsed: false };
+  }
+
+  const diskHit = readDiskCache(embeddingProvider.name, fingerprint);
+  if (diskHit) {
+    cachedIndex = diskHit;
+    await cacheSet(
+      indexRedisKey(embeddingProvider.name, fingerprint),
+      diskHit,
+      INDEX_CACHE_TTL_SECONDS
+    );
+    return { index: diskHit, fallbackUsed: false };
+  }
+
+  if (!inflightIndexPromise) {
+    inflightIndexPromise = buildAndCacheIndex(
+      embeddingProvider,
+      fingerprint
+    ).finally(() => {
+      inflightIndexPromise = null;
+    });
+  }
+
+  try {
+    const built = await inflightIndexPromise;
+    return { index: built, fallbackUsed: false };
+  } catch (err) {
+    if (embeddingProvider instanceof LocalSemanticEmbeddingProvider) {
+      throw err;
+    }
+    console.warn(
+      `[rag] Embedding provider "${embeddingProvider.name}" failed; falling back to local embeddings:`,
+      err instanceof Error ? err.message : err
+    );
+    const localProvider = new LocalSemanticEmbeddingProvider();
+    const localBuilt = await buildAndCacheIndex(localProvider, fingerprint);
+    return { index: localBuilt, fallbackUsed: true };
+  }
+}
+
+async function ensureQdrantSynced(
+  embeddingProvider: EmbeddingProvider,
+  fingerprint: string
+): Promise<{
+  syncedCount: number;
+  activeEmbeddingProvider: EmbeddingProvider;
+  fallbackUsed: boolean;
+}> {
+  const qdrant = createQdrantVectorStore();
+  if (!qdrant) {
+    throw new Error("Qdrant is not configured.");
+  }
+
+  const marker = `${embeddingProvider.name}|${fingerprint}`;
+  const markerKey = `qsync:${hashCacheKey(marker)}`;
+  if (syncedQdrantMarker === marker && syncedQdrantCount > 0) {
+    return {
+      syncedCount: syncedQdrantCount,
+      activeEmbeddingProvider: embeddingProvider,
+      fallbackUsed: false,
+    };
+  }
+
+  const redisMarker = await cacheGet<{ count: number }>(markerKey);
+  if (redisMarker && redisMarker.value.count > 0) {
+    const st = await qdrant.getStatus();
+    if (st.connected && (st.pointsCount ?? 0) > 0) {
+      syncedQdrantMarker = marker;
+      syncedQdrantCount = st.pointsCount ?? redisMarker.value.count;
+      return {
+        syncedCount: syncedQdrantCount,
+        activeEmbeddingProvider: embeddingProvider,
+        fallbackUsed: false,
+      };
+    }
+  }
+
+  if (!inflightQdrantSync) {
+    const chunks = buildKnowledgeChunks();
+    inflightQdrantSync = qdrant
+      .syncChunks(chunks, embeddingProvider)
+      .then(async ({ indexedCount }) => {
+        syncedQdrantMarker = marker;
+        syncedQdrantCount = indexedCount;
+        await cacheSet(markerKey, { count: indexedCount }, INDEX_CACHE_TTL_SECONDS);
+        return indexedCount;
+      })
+      .finally(() => {
+        inflightQdrantSync = null;
+      });
+  }
+
+  try {
+    const syncedCount = await inflightQdrantSync;
+    return {
+      syncedCount,
+      activeEmbeddingProvider: embeddingProvider,
+      fallbackUsed: false,
+    };
+  } catch (err) {
+    if (embeddingProvider instanceof LocalSemanticEmbeddingProvider) {
+      throw err;
+    }
+    // If Gemini embeddings fail during sync, fall back to local embeddings in Qdrant
+    console.warn(
+      `[rag] Qdrant sync with "${embeddingProvider.name}" failed; falling back to local embeddings:`,
+      err instanceof Error ? err.message : err
+    );
+    const localProvider = new LocalSemanticEmbeddingProvider();
+    const chunks = buildKnowledgeChunks();
+    const { indexedCount } = await qdrant.syncChunks(chunks, localProvider);
+    const localMarker = `${localProvider.name}|${fingerprint}`;
+    syncedQdrantMarker = localMarker;
+    syncedQdrantCount = indexedCount;
+    await cacheSet(
+      `qsync:${hashCacheKey(localMarker)}`,
+      { count: indexedCount },
+      INDEX_CACHE_TTL_SECONDS
+    );
+    return {
+      syncedCount: indexedCount,
+      activeEmbeddingProvider: localProvider,
+      fallbackUsed: true,
+    };
+  }
 }
 
 export async function getRagHealth() {
-  const index = await getIndexedChunks();
+  const embeddingProvider = createEmbeddingProvider();
   const llm = createLLMProvider();
+  const qdrant = createQdrantVectorStore();
+  const fingerprint = getContentFingerprint();
+
+  let indexedChunks = 0;
+  let activeEmbeddingName = embeddingProvider.name;
+  let fallbackUsed = false;
+  let vectorStore: VectorStoreStatus = {
+    backend: "memory",
+    connected: true,
+  };
+
+  if (qdrant) {
+    try {
+      const synced = await ensureQdrantSynced(embeddingProvider, fingerprint);
+      indexedChunks = synced.syncedCount;
+      activeEmbeddingName = synced.activeEmbeddingProvider.name;
+      fallbackUsed = synced.fallbackUsed;
+      vectorStore = await qdrant.getStatus();
+    } catch (err) {
+      console.warn(
+        "[rag] Qdrant unavailable in health check; falling back to memory store:",
+        err instanceof Error ? err.message : err
+      );
+      const mem = await getMemoryIndexedChunks(embeddingProvider);
+      indexedChunks = mem.index.chunks.length;
+      activeEmbeddingName = mem.index.providerName;
+      fallbackUsed = mem.fallbackUsed;
+      vectorStore = { backend: "memory", connected: false };
+    }
+  } else {
+    const mem = await getMemoryIndexedChunks(embeddingProvider);
+    indexedChunks = mem.index.chunks.length;
+    activeEmbeddingName = mem.index.providerName;
+    fallbackUsed = mem.fallbackUsed;
+  }
+
+  const cache = await getCacheStatus();
+
   return {
     status: "ready",
-    indexedChunks: index.chunks.length,
-    embeddingProvider: index.providerName,
+    indexedChunks,
+    embeddingProvider: activeEmbeddingName,
     llmProvider: llm.name,
+    fallbackUsed,
+    vectorStore,
+    cache,
   };
 }
 
-export async function runRagQuery(
+export type RAGStreamEvent =
+  | {
+      type: "meta";
+      sources: SourceReference[];
+      grounded: boolean;
+      followUpSuggestions: string[];
+      provider: RAGQueryResponse["provider"];
+    }
+  | { type: "delta"; text: string }
+  | {
+      type: "done";
+      response: RAGQueryResponse;
+    };
+
+interface PreparedRagContext {
+  started: number;
+  cleanQuery: string;
+  history: RAGChatMessage[];
+  relevant: Array<{ chunk: KnowledgeChunk; score: number }>;
+  answerCacheKey: string;
+  fallbackUsed: boolean;
+  embeddingProviderName: string;
+  llmProvider: ReturnType<typeof createLLMProvider>;
+  activeVectorStoreName: "qdrant" | "memory";
+  askedHistory: string[];
+}
+
+async function prepareRagContext(
   query: string,
   topKOverride?: number,
   history: RAGChatMessage[] = []
-): Promise<RAGQueryResponse> {
+): Promise<{ cached: RAGQueryResponse } | { prepared: PreparedRagContext }> {
   const started = Date.now();
   const cleanQuery = query.trim();
   const topK = topKOverride ?? Number(process.env.RAG_TOP_K || 4);
-  const minSimilarity = Number(process.env.RAG_MIN_SIMILARITY || 0.24);
 
-  const embeddingProvider = createEmbeddingProvider();
+  let embeddingProvider = createEmbeddingProvider();
   const llmProvider = createLLMProvider();
-  const index = await getIndexedChunks();
+  const qdrant = createQdrantVectorStore();
+  const fingerprint = getContentFingerprint();
+  const targetVectorStore = qdrant ? "qdrant" : "memory";
 
-  // For short follow-up prompts (e.g. "tell me more", "what about security?"),
-  // lightly blend the previous user question to preserve conversational context.
+  const recentContextKey = history
+    .slice(-4)
+    .map((m) => `${m.role}:${normalizeQueryText(m.content)}`)
+    .join("|");
+  const promptVersion = hashCacheKey(SYSTEM_PROMPT);
+  const answerCacheKey = `ans:${hashCacheKey(
+    `${fingerprint}|${promptVersion}|${targetVectorStore}|${embeddingProvider.name}|${llmProvider.name}|${topK}|${normalizeQueryText(cleanQuery)}|${recentContextKey}`
+  )}`;
+
+  const cachedAnswer = await cacheGet<RAGQueryResponse>(answerCacheKey, {
+    l1TtlSeconds: ANSWER_CACHE_TTL_SECONDS,
+  });
+  if (cachedAnswer) {
+    return {
+      cached: {
+        ...cachedAnswer.value,
+        cacheHit: true,
+        cacheLayer: cachedAnswer.layer,
+        latencyMs: Date.now() - started,
+      },
+    };
+  }
+
+  let fallbackUsed = false;
+  let activeVectorStoreName: "qdrant" | "memory" = qdrant ? "qdrant" : "memory";
+  let memoryIndex: CachedRagIndex | null = null;
+
+  if (qdrant) {
+    try {
+      const synced = await ensureQdrantSynced(embeddingProvider, fingerprint);
+      embeddingProvider = synced.activeEmbeddingProvider;
+      fallbackUsed = synced.fallbackUsed;
+    } catch (err) {
+      console.warn(
+        "[rag] Qdrant unavailable; falling back to memory vector store:",
+        err instanceof Error ? err.message : err
+      );
+      activeVectorStoreName = "memory";
+      const mem = await getMemoryIndexedChunks(embeddingProvider);
+      memoryIndex = mem.index;
+      if (mem.fallbackUsed) {
+        embeddingProvider = new LocalSemanticEmbeddingProvider();
+        fallbackUsed = true;
+      }
+    }
+  } else {
+    const mem = await getMemoryIndexedChunks(embeddingProvider);
+    memoryIndex = mem.index;
+    if (mem.fallbackUsed) {
+      embeddingProvider = new LocalSemanticEmbeddingProvider();
+      fallbackUsed = true;
+    }
+  }
+
   const previousUserTurn = [...history]
     .reverse()
     .find((m) => m.role === "user")?.content;
-  const isShortFollowUp =
+  const previousAssistantTurn = [...history]
+    .reverse()
+    .find((m) => m.role === "assistant")?.content;
+  const isFollowUp =
     Boolean(previousUserTurn) &&
-    cleanQuery.split(/\s+/).length <= 5 &&
-    /\b(more|that|it|them|this|details|also|how|why|what about)\b/i.test(
+    cleanQuery.split(/\s+/).length <= 10 &&
+    /\b(more|that|it|them|this|those|these|details|also|how|why|what about|first|second|third|fourth|one|ones|explain|elaborate)\b/i.test(
       cleanQuery
     );
-  const retrievalQuery = isShortFollowUp
-    ? `${cleanQuery} ${previousUserTurn}`
+  const retrievalQuery = isFollowUp
+    ? `${cleanQuery} ${previousUserTurn} ${(previousAssistantTurn ?? "").slice(0, 180)}`.trim()
     : cleanQuery;
 
-  const [queryVector] = await embeddingProvider.embed([retrievalQuery]);
+  const qvecCacheKey = `qvec:${hashCacheKey(
+    `${embeddingProvider.name}|${normalizeQueryText(retrievalQuery)}`
+  )}`;
+  const cachedQvec = await cacheGet<number[]>(qvecCacheKey, {
+    l1TtlSeconds: QUERY_VEC_CACHE_TTL_SECONDS,
+  });
 
-  const scored = index.chunks
-    .map((chunk) => {
-      const vectorScore = cosineSimilarity(queryVector, chunk.embedding);
-      const hybridBoost = computeHybridBoost(cleanQuery, chunk);
-      return {
-        chunk,
-        score: Math.min(1, vectorScore + hybridBoost),
-      };
-    })
-    .sort((a, b) => b.score - a.score);
+  let queryVector: number[];
+  if (cachedQvec && cachedQvec.value.length > 0) {
+    queryVector = cachedQvec.value;
+  } else {
+    try {
+      [queryVector] = await embeddingProvider.embed([retrievalQuery], {
+        taskType: "RETRIEVAL_QUERY",
+      });
+      if (queryVector && queryVector.length > 0) {
+        await cacheSet(qvecCacheKey, queryVector, QUERY_VEC_CACHE_TTL_SECONDS);
+      }
+    } catch (err) {
+      if (embeddingProvider instanceof LocalSemanticEmbeddingProvider) {
+        throw err;
+      }
+      console.warn(
+        `[rag] Query embedding via "${embeddingProvider.name}" failed; falling back to local:`,
+        err instanceof Error ? err.message : err
+      );
+      fallbackUsed = true;
+      activeVectorStoreName = "memory";
+      const localProvider = new LocalSemanticEmbeddingProvider();
+      embeddingProvider = localProvider;
+      memoryIndex = await buildAndCacheIndex(localProvider, fingerprint);
+      [queryVector] = await localProvider.embed([retrievalQuery], {
+        taskType: "RETRIEVAL_QUERY",
+      });
+    }
+  }
+
+  const isLocalEmbedding =
+    embeddingProvider instanceof LocalSemanticEmbeddingProvider;
+  const defaultMinSimilarity = isLocalEmbedding ? 0.24 : 0.64;
+  const minSimilarity = process.env.RAG_MIN_SIMILARITY
+    ? Number(process.env.RAG_MIN_SIMILARITY)
+    : defaultMinSimilarity;
+
+  let scored: Array<{ chunk: KnowledgeChunk; score: number }> = [];
+
+  if (activeVectorStoreName === "qdrant" && qdrant) {
+    try {
+      const candidateLimit = Math.max(topK * 3, 12);
+      const hits = await qdrant.search(queryVector, candidateLimit);
+      scored = hits
+        .map(({ chunk, vectorScore }) => ({
+          chunk,
+          score: Math.min(1, vectorScore + computeHybridBoost(retrievalQuery, chunk)),
+        }))
+        .sort((a, b) => b.score - a.score);
+    } catch (err) {
+      console.warn(
+        "[rag] Qdrant search failed; falling back to memory vector store:",
+        err instanceof Error ? err.message : err
+      );
+      activeVectorStoreName = "memory";
+      const mem = await getMemoryIndexedChunks(embeddingProvider);
+      memoryIndex = mem.index;
+    }
+  }
+
+  if (activeVectorStoreName === "memory") {
+    const idx =
+      memoryIndex ?? (await getMemoryIndexedChunks(embeddingProvider)).index;
+    scored = idx.chunks
+      .map((chunk) => {
+        const vectorScore = cosineSimilarity(queryVector, chunk.embedding);
+        const hybridBoost = computeHybridBoost(retrievalQuery, chunk);
+        return {
+          chunk,
+          score: Math.min(1, vectorScore + hybridBoost),
+        };
+      })
+      .sort((a, b) => b.score - a.score);
+  }
 
   const relevant = scored
     .filter((item) => item.score >= minSimilarity)
@@ -194,50 +676,278 @@ export async function runRagQuery(
     cleanQuery,
   ];
 
-  if (relevant.length === 0) {
-    return {
-      answer:
-        "I could not find verified information about that in Calpine Tech's official website content or approved corporate documents. To avoid guessing, please contact our team directly at hello@calpinetech.com or use our Contact page.",
-      sources: [],
-      grounded: false,
-      followUpSuggestions: buildFollowUpSuggestions("Company", askedHistory),
-      provider: {
-        llm: llmProvider.name,
-        embedding: embeddingProvider.name,
-      },
-      latencyMs: Date.now() - started,
-    };
-  }
+  return {
+    prepared: {
+      started,
+      cleanQuery,
+      history,
+      relevant,
+      answerCacheKey,
+      fallbackUsed,
+      embeddingProviderName: embeddingProvider.name,
+      llmProvider,
+      activeVectorStoreName,
+      askedHistory,
+    },
+  };
+}
 
-  const answer = await llmProvider.generateAnswer({
-    query: cleanQuery,
-    contextChunks: relevant,
-    history,
-  });
+function buildFinalResponse(
+  prepared: PreparedRagContext,
+  rawAnswer: string,
+  activeLlmName: string,
+  fallbackUsed: boolean
+): RAGQueryResponse {
+  const refused = isRefusalResponse(rawAnswer);
+  const { isChatOnly, cleanText } = stripChatPrefix(rawAnswer);
+  const hasRagSources = !refused && !isChatOnly && prepared.relevant.length > 0;
 
-  const sources: SourceReference[] = relevant.map(({ chunk, score }) => ({
-    id: chunk.id,
-    title: chunk.title,
-    sourceLabel: chunk.sourceLabel,
-    sourceUrl: chunk.sourceUrl,
-    excerpt:
-      chunk.content.length > 160
-        ? `${chunk.content.slice(0, 157)}...`
-        : chunk.content,
-    score: Number(score.toFixed(3)),
-  }));
+  const sources: SourceReference[] = hasRagSources
+    ? prepared.relevant.map(({ chunk, score }) => ({
+        id: chunk.id,
+        title: chunk.title,
+        sourceLabel: chunk.sourceLabel,
+        sourceUrl: chunk.sourceUrl,
+        excerpt:
+          chunk.content.length > 160
+            ? `${chunk.content.slice(0, 157)}...`
+            : chunk.content,
+        score: Number(score.toFixed(3)),
+      }))
+    : [];
 
-  const topCategory = relevant[0]?.chunk.category ?? "Company";
+  const topCategory = hasRagSources
+    ? (prepared.relevant[0]?.chunk.category ?? "Company")
+    : "Company";
+
+  const followUpSuggestions = refused
+    ? buildFollowUpSuggestions("Company", prepared.askedHistory)
+    : isChatOnly || prepared.relevant.length === 0
+      ? CONVERSATIONAL_SUGGESTIONS
+      : buildFollowUpSuggestions(topCategory, prepared.askedHistory);
 
   return {
-    answer,
+    answer: refused ? NO_MATCH_ANSWER : cleanText,
     sources,
-    grounded: true,
-    followUpSuggestions: buildFollowUpSuggestions(topCategory, askedHistory),
+    grounded: !refused,
+    fallbackUsed,
+    cacheHit: false,
+    cacheLayer: "miss",
+    followUpSuggestions,
     provider: {
-      llm: llmProvider.name,
-      embedding: embeddingProvider.name,
+      llm: activeLlmName,
+      embedding: prepared.embeddingProviderName,
+      vectorStore: prepared.activeVectorStoreName,
     },
-    latencyMs: Date.now() - started,
+    latencyMs: Date.now() - prepared.started,
   };
+}
+
+export async function runRagQuery(
+  query: string,
+  topKOverride?: number,
+  history: RAGChatMessage[] = []
+): Promise<RAGQueryResponse> {
+  const prep = await prepareRagContext(query, topKOverride, history);
+  if ("cached" in prep) {
+    return prep.cached;
+  }
+
+  const { prepared } = prep;
+  let fallbackUsed = prepared.fallbackUsed;
+  let activeLlmName = prepared.llmProvider.name;
+  let rawAnswer = "";
+
+  try {
+    rawAnswer = await prepared.llmProvider.generateAnswer({
+      query: prepared.cleanQuery,
+      contextChunks: prepared.relevant,
+      history: prepared.history,
+    });
+    if (!rawAnswer) {
+      throw new Error("LLM returned an empty response.");
+    }
+  } catch (err) {
+    if (prepared.llmProvider instanceof LocalGroundedLLMProvider) {
+      throw err;
+    }
+    console.warn(
+      `[rag] LLM provider "${prepared.llmProvider.name}" failed; falling back to local synthesizer:`,
+      err instanceof Error ? err.message : err
+    );
+    fallbackUsed = true;
+    const localLlm = new LocalGroundedLLMProvider();
+    activeLlmName = localLlm.name;
+    rawAnswer = await localLlm.generateAnswer({
+      query: prepared.cleanQuery,
+      contextChunks: prepared.relevant,
+    });
+  }
+
+  const finalResponse = buildFinalResponse(
+    prepared,
+    rawAnswer,
+    activeLlmName,
+    fallbackUsed
+  );
+
+  if (!fallbackUsed) {
+    await cacheSet(
+      prepared.answerCacheKey,
+      finalResponse,
+      ANSWER_CACHE_TTL_SECONDS
+    );
+  }
+
+  return finalResponse;
+}
+
+export async function streamRagQuery(
+  query: string,
+  topKOverride: number | undefined,
+  history: RAGChatMessage[],
+  onEvent: (event: RAGStreamEvent) => void
+): Promise<void> {
+  const prep = await prepareRagContext(query, topKOverride, history);
+  if ("cached" in prep) {
+    const cached = prep.cached;
+    onEvent({
+      type: "meta",
+      sources: cached.sources,
+      grounded: cached.grounded,
+      followUpSuggestions: cached.followUpSuggestions ?? [],
+      provider: cached.provider,
+    });
+    onEvent({ type: "delta", text: cached.answer });
+    onEvent({ type: "done", response: cached });
+    return;
+  }
+
+  const { prepared } = prep;
+  if (!prepared.llmProvider.streamAnswer) {
+    const res = await runRagQuery(query, topKOverride, history);
+    onEvent({
+      type: "meta",
+      sources: res.sources,
+      grounded: res.grounded,
+      followUpSuggestions: res.followUpSuggestions ?? [],
+      provider: res.provider,
+    });
+    onEvent({ type: "delta", text: res.answer });
+    onEvent({ type: "done", response: res });
+    return;
+  }
+
+  let fallbackUsed = prepared.fallbackUsed;
+  let activeLlmName = prepared.llmProvider.name;
+  let prefixBuffer = "";
+  let headerResolved = false;
+  let isRefusedStream = false;
+
+  const emitMetaForPrefix = (text: string): string => {
+    headerResolved = true;
+    const { isChatOnly, cleanText } = stripChatPrefix(text);
+    const metaResp = buildFinalResponse(
+      prepared,
+      text,
+      activeLlmName,
+      fallbackUsed
+    );
+    onEvent({
+      type: "meta",
+      sources: isChatOnly ? [] : metaResp.sources,
+      grounded: true,
+      followUpSuggestions: metaResp.followUpSuggestions ?? [],
+      provider: metaResp.provider,
+    });
+    return cleanText;
+  };
+
+  let rawAnswer = "";
+  try {
+    rawAnswer = await prepared.llmProvider.streamAnswer({
+      query: prepared.cleanQuery,
+      contextChunks: prepared.relevant,
+      history: prepared.history,
+      onChunk: (delta) => {
+        if (isRefusedStream) return;
+        if (!headerResolved) {
+          prefixBuffer += delta;
+          const trimmed = prefixBuffer.trimStart();
+
+          // Wait briefly if prefix could still turn out to be NOT_AVAILABLE or [CHAT]
+          const couldBeNotAvail =
+            "NOT_AVAILABLE".startsWith(trimmed.toUpperCase()) ||
+            trimmed.toUpperCase().startsWith("NOT_AVAILABLE");
+          const couldBeChatTag =
+            "[CHAT]".startsWith(trimmed.toUpperCase()) ||
+            trimmed.toUpperCase().startsWith("[CHAT]");
+
+          if (trimmed.toUpperCase().startsWith("NOT_AVAILABLE")) {
+            isRefusedStream = true;
+            return;
+          }
+          if (trimmed.toUpperCase().startsWith("[CHAT]")) {
+            if (trimmed.length > 6 || !prefixBuffer.endsWith("]")) {
+              const firstBody = emitMetaForPrefix(prefixBuffer);
+              if (firstBody) onEvent({ type: "delta", text: firstBody });
+            }
+            return;
+          }
+          if (!couldBeNotAvail && !couldBeChatTag && trimmed.length >= 4) {
+            const firstBody = emitMetaForPrefix(prefixBuffer);
+            if (firstBody) onEvent({ type: "delta", text: firstBody });
+          }
+        } else {
+          onEvent({ type: "delta", text: delta });
+        }
+      },
+    });
+  } catch (err) {
+    if (prepared.llmProvider instanceof LocalGroundedLLMProvider) {
+      throw err;
+    }
+    console.warn(
+      `[rag] Stream provider "${prepared.llmProvider.name}" failed; falling back to local synthesizer:`,
+      err instanceof Error ? err.message : err
+    );
+    fallbackUsed = true;
+    const localLlm = new LocalGroundedLLMProvider();
+    activeLlmName = localLlm.name;
+    rawAnswer = await localLlm.generateAnswer({
+      query: prepared.cleanQuery,
+      contextChunks: prepared.relevant,
+    });
+  }
+
+  const finalResponse = buildFinalResponse(
+    prepared,
+    rawAnswer,
+    activeLlmName,
+    fallbackUsed
+  );
+
+  // If stream ended before header resolved (e.g. NOT_AVAILABLE or very short reply or fallback)
+  if (!headerResolved) {
+    onEvent({
+      type: "meta",
+      sources: finalResponse.sources,
+      grounded: finalResponse.grounded,
+      followUpSuggestions: finalResponse.followUpSuggestions ?? [],
+      provider: finalResponse.provider,
+    });
+    if (finalResponse.answer) {
+      onEvent({ type: "delta", text: finalResponse.answer });
+    }
+  }
+
+  if (!fallbackUsed) {
+    await cacheSet(
+      prepared.answerCacheKey,
+      finalResponse,
+      ANSWER_CACHE_TTL_SECONDS
+    );
+  }
+
+  onEvent({ type: "done", response: finalResponse });
 }

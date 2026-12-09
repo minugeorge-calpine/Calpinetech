@@ -2,10 +2,69 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Loader2, X } from "lucide-react";
+import { ExternalLink, Loader2, RotateCcw, X } from "lucide-react";
 import type { HeroSectionData } from "@/types/content";
 import type { RAGChatMessage, RAGQueryResponse } from "@/types/rag";
 import { useTheme } from "@/components/theme/ThemeProvider";
+
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#0F241D]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
+function FormattedAnswer({ text }: { text: string }) {
+  const lines = text.split("\n");
+  const blocks: React.ReactNode[] = [];
+  let listItems: string[] = [];
+  let isFirstParagraph = true;
+
+  const flushList = (keyPrefix: string) => {
+    if (listItems.length === 0) return;
+    blocks.push(
+      <ul key={keyPrefix} className="my-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#22332D]">
+        {listItems.map((item, idx) => (
+          <li key={idx}>{renderInlineBold(item)}</li>
+        ))}
+      </ul>
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, index) => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      flushList(`list-${index}`);
+      return;
+    }
+
+    const bulletMatch = trimmed.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
+    if (bulletMatch) {
+      listItems.push(bulletMatch[1]);
+      return;
+    }
+
+    flushList(`list-${index}`);
+    if (isFirstParagraph && lines.filter((l) => l.trim()).length > 1) {
+      blocks.push(<h4 key={`h-${index}`}>{renderInlineBold(trimmed)}</h4>);
+      isFirstParagraph = false;
+    } else {
+      blocks.push(<p key={`p-${index}`}>{renderInlineBold(trimmed)}</p>);
+      isFirstParagraph = false;
+    }
+  });
+
+  flushList("list-end");
+  return <>{blocks}</>;
+}
 
 interface HeroChatTurn {
   id: string;
@@ -46,8 +105,8 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
   const buildHistory = (existingTurns: HeroChatTurn[]): RAGChatMessage[] => {
     const history: RAGChatMessage[] = [];
     for (const t of existingTurns) {
-      if (t.query) history.push({ role: "user", content: t.query });
-      if (t.response?.answer) {
+      if (t.query && t.response?.answer) {
+        history.push({ role: "user", content: t.query });
         history.push({ role: "assistant", content: t.response.answer });
       }
     }
@@ -74,8 +133,119 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
       const res = await fetch("/api/rag", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: trimmed, topK: 4, history }),
+        body: JSON.stringify({ query: trimmed, topK: 4, history, stream: true }),
       });
+
+      const contentType = res.headers.get("content-type") ?? "";
+      if (res.ok && contentType.includes("text/event-stream") && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let answerSoFar = "";
+        let latestResponse: RAGQueryResponse | undefined;
+        let receivedDone = false;
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const events = buffer.split("\n\n");
+          buffer = events.pop() ?? "";
+
+          for (const rawEvent of events) {
+            const dataLines = rawEvent
+              .split("\n")
+              .filter((line) => line.startsWith("data:"))
+              .map((line) => line.slice(5).trim());
+            if (dataLines.length === 0) continue;
+
+            let eventPayload: {
+              type?: string;
+              text?: string;
+              sources?: RAGQueryResponse["sources"];
+              grounded?: boolean;
+              followUpSuggestions?: string[];
+              provider?: RAGQueryResponse["provider"];
+              response?: RAGQueryResponse;
+              error?: string;
+            };
+            try {
+              eventPayload = JSON.parse(dataLines.join("\n"));
+            } catch {
+              continue;
+            }
+
+            if (eventPayload.type === "meta") {
+              latestResponse = {
+                answer: answerSoFar,
+                sources: eventPayload.sources ?? [],
+                grounded: eventPayload.grounded ?? false,
+                followUpSuggestions: eventPayload.followUpSuggestions,
+                provider: eventPayload.provider ?? {
+                  embedding: "gemini",
+                  llm: "gemini",
+                },
+                latencyMs: 0,
+              };
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.id === turnId
+                    ? { ...t, pending: answerSoFar.length === 0, response: latestResponse }
+                    : t
+                )
+              );
+            } else if (eventPayload.type === "delta" && eventPayload.text) {
+              answerSoFar += eventPayload.text;
+              latestResponse = latestResponse
+                ? { ...latestResponse, answer: answerSoFar }
+                : {
+                    answer: answerSoFar,
+                    sources: [],
+                    grounded: true,
+                    provider: { embedding: "gemini", llm: "gemini" },
+                    latencyMs: 0,
+                  };
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.id === turnId
+                    ? { ...t, pending: false, response: latestResponse }
+                    : t
+                )
+              );
+            } else if (eventPayload.type === "done" && eventPayload.response) {
+              receivedDone = true;
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.id === turnId
+                    ? { ...t, pending: false, response: eventPayload.response }
+                    : t
+                )
+              );
+            } else if (eventPayload.type === "error") {
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.id === turnId
+                    ? {
+                        ...t,
+                        pending: false,
+                        error: eventPayload.error ?? "Unable to process your question.",
+                      }
+                    : t
+                )
+              );
+            }
+          }
+        }
+
+        if (!receivedDone && latestResponse) {
+          setTurns((prev) =>
+            prev.map((t) => (t.id === turnId ? { ...t, pending: false } : t))
+          );
+        }
+        return;
+      }
+
       const json = (await res.json()) as RAGQueryResponse & { error?: string };
       if (!res.ok || json.error) {
         setTurns((prev) =>
@@ -207,7 +377,7 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
                       <input
                         type="text"
                         id="aiSearchInput"
-                        value={loading ? "Calpine AI is thinking..." : query}
+                        value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={data.aiSearch.placeholder}
                         aria-label={data.aiSearch.placeholder}
@@ -291,12 +461,6 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
                   <div ref={chatScrollRef} className="scroll-section-chat">
                     {turns.map((turn, turnIndex) => {
                       const isLatest = turnIndex === turns.length - 1;
-                      const paragraphs = turn.response?.answer
-                        ? turn.response.answer
-                            .split(/\n+/)
-                            .map((line) => line.trim())
-                            .filter(Boolean)
-                        : [];
 
                       return (
                         <React.Fragment key={turn.id}>
@@ -323,26 +487,28 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
                             </div>
 
                             <div className="calpine-response-content">
-                              {turn.pending ? (
+                              {turn.pending && !turn.response?.answer ? (
                                 <div className="flex items-center gap-2 text-xs text-[#3D4845]">
                                   <Loader2 className="h-4 w-4 animate-spin text-[#6BB632]" />
                                   <span>Calpine AI is thinking...</span>
                                 </div>
                               ) : turn.error ? (
-                                <p>{turn.error}</p>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p>{turn.error}</p>
+                                  <button
+                                    type="button"
+                                    disabled={loading}
+                                    onClick={() => void sendMessage(turn.query, true)}
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#EAF7EE] px-2.5 py-1 text-[11px] font-medium text-[#2F6E39] hover:bg-[#DCF1E2] disabled:opacity-50"
+                                  >
+                                    <RotateCcw className="h-3 w-3" />
+                                    Retry
+                                  </button>
+                                </div>
                               ) : (
                                 turn.response && (
                                   <>
-                                    {paragraphs.length > 1 ? (
-                                      <>
-                                        <h4>{paragraphs[0]}</h4>
-                                        {paragraphs.slice(1).map((para, i) => (
-                                          <p key={i}>{para}</p>
-                                        ))}
-                                      </>
-                                    ) : (
-                                      <p>{turn.response.answer}</p>
-                                    )}
+                                    <FormattedAnswer text={turn.response.answer} />
 
                                     {turn.response.sources.length > 0 && (
                                       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#E4EEE7] pt-2">
