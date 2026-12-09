@@ -31,8 +31,27 @@ RAG_LLM_PROVIDER=gemini
 RAG_EMBEDDING_PROVIDER=gemini
 
 GEMINI_API_KEY=...
-GEMINI_CHAT_MODEL=gemini-2.0-flash
-GEMINI_EMBEDDING_MODEL=text-embedding-004
+GEMINI_CHAT_MODEL=gemini-3.5-flash-lite
+GEMINI_EMBEDDING_MODEL=gemini-embedding-001
+GEMINI_EMBEDDING_DIMENSIONS=768
+
+# Optional Redis L2 Cache (falls back to L1 RAM + disk cache if omitted)
+REDIS_URL=redis://127.0.0.1:6379
+RAG_ANSWER_CACHE_TTL=21600
+RAG_QUERY_VEC_CACHE_TTL=86400
+
+# Optional Qdrant Vector DB (falls back to in-memory/disk store if omitted or unreachable)
+RAG_VECTOR_STORE=qdrant
+QDRANT_URL=http://127.0.0.1:6333
+QDRANT_COLLECTION=calpine_knowledge
+QDRANT_API_KEY=
+```
+
+Or for Local mode (zero API keys required):
+
+```env
+RAG_LLM_PROVIDER=local
+RAG_EMBEDDING_PROVIDER=local
 ```
 
 To add another provider (e.g., Anthropic, Azure OpenAI, Cohere, or Ollama), implement the `EmbeddingProvider` or `LLMProvider` interface in `src/types/rag.ts` and register it in `createEmbeddingProvider()` / `createLLMProvider()`.

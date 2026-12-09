@@ -1,4 +1,4 @@
-import type { EmbeddingProvider } from "@/types/rag";
+import type { EmbeddingProvider, EmbeddingTaskType } from "@/types/rag";
 
 const DIMENSIONS = 1024;
 
@@ -45,9 +45,12 @@ function normalizeVector(vec: number[]): number[] {
  * Works locally without API keys; replace with OpenAI or Gemini via env vars.
  */
 export class LocalSemanticEmbeddingProvider implements EmbeddingProvider {
-  readonly name = "local-semantic-256d";
+  readonly name = "local-semantic-1024d";
 
-  async embed(texts: string[]): Promise<number[][]> {
+  async embed(
+    texts: string[],
+    _options?: { taskType?: EmbeddingTaskType }
+  ): Promise<number[][]> {
     return texts.map((text) => {
       const vec = new Array<number>(DIMENSIONS).fill(0);
       const tokens = text
@@ -100,7 +103,10 @@ export class OpenAIEmbeddingProvider implements EmbeddingProvider {
     this.name = `openai:${model}`;
   }
 
-  async embed(texts: string[]): Promise<number[][]> {
+  async embed(
+    texts: string[],
+    _options?: { taskType?: EmbeddingTaskType }
+  ): Promise<number[][]> {
     const res = await fetch("https://api.openai.com/v1/embeddings", {
       method: "POST",
       headers: {
@@ -129,33 +135,117 @@ export class GeminiEmbeddingProvider implements EmbeddingProvider {
   readonly name: string;
   private readonly apiKey: string;
   private readonly model: string;
+  private readonly dimensions: number;
 
-  constructor(apiKey: string, model = "text-embedding-004") {
+  constructor(
+    apiKey: string,
+    model = "gemini-embedding-001",
+    dimensions = 768
+  ) {
     this.apiKey = apiKey;
     this.model = model;
+    this.dimensions = dimensions;
     this.name = `gemini:${model}`;
   }
 
-  async embed(texts: string[]): Promise<number[][]> {
-    const results: number[][] = [];
-    for (const text of texts) {
+  async embed(
+    texts: string[],
+    options?: { taskType?: EmbeddingTaskType }
+  ): Promise<number[][]> {
+    if (texts.length === 0) return [];
+
+    const taskType = options?.taskType ?? "RETRIEVAL_DOCUMENT";
+
+    // Fast path for a single query embedding via :embedContent
+    if (texts.length === 1) {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:embedContent?key=${this.apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:embedContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": this.apiKey,
+          },
+          signal: AbortSignal.timeout(10000),
           body: JSON.stringify({
             model: `models/${this.model}`,
-            content: { parts: [{ text }] },
+            content: { parts: [{ text: texts[0] }] },
+            taskType,
+            outputDimensionality: this.dimensions,
           }),
         }
       );
       if (!res.ok) {
-        throw new Error(`Gemini Embeddings error (${res.status})`);
+        const errBody = await res.text().catch(() => "");
+        throw new Error(
+          `Gemini Embeddings error (${res.status}): ${errBody.slice(0, 180)}`
+        );
       }
-      const json = (await res.json()) as { embedding: { values: number[] } };
-      results.push(json.embedding.values);
+      const json = (await res.json()) as { embedding?: { values?: number[] } };
+      return [json.embedding?.values ?? []];
     }
+
+    const BATCH_SIZE = 95;
+    const results: number[][] = [];
+
+    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
+      const batch = texts.slice(i, i + BATCH_SIZE);
+      const payload = JSON.stringify({
+        requests: batch.map((text) => ({
+          model: `models/${this.model}`,
+          content: { parts: [{ text }] },
+          taskType,
+          outputDimensionality: this.dimensions,
+        })),
+      });
+
+      let res: Response | null = null;
+      let errBody = "";
+      for (let attempt = 0; attempt < 2; attempt++) {
+        res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:batchEmbedContents`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": this.apiKey,
+            },
+            signal: AbortSignal.timeout(20000),
+            body: payload,
+          }
+        );
+
+        if (res.ok) break;
+        errBody = await res.text().catch(() => "");
+
+        // Wait briefly only if Google asks for a short retryDelay on Free Tier bursts
+        const retryMatch = errBody.match(/"retryDelay"\s*:\s*"(\d+)s"/);
+        const waitSec = retryMatch ? Number(retryMatch[1]) : 0;
+        if (res.status === 429 && attempt === 0 && waitSec > 0 && waitSec <= 15) {
+          await new Promise((r) => setTimeout(r, (waitSec + 1) * 1000));
+          continue;
+        }
+        break;
+      }
+
+      if (!res || !res.ok) {
+        throw new Error(
+          `Gemini Embeddings error (${res?.status ?? 500}): ${errBody.slice(0, 180)}`
+        );
+      }
+
+      const json = (await res.json()) as {
+        embeddings?: Array<{ values?: number[] }>;
+      };
+      const vectors = (json.embeddings ?? []).map((item) => item.values ?? []);
+      if (vectors.length !== batch.length) {
+        throw new Error(
+          `Gemini Embeddings returned ${vectors.length} vectors for ${batch.length} inputs.`
+        );
+      }
+      results.push(...vectors);
+    }
+
     return results;
   }
 }
@@ -169,9 +259,11 @@ export function createEmbeddingProvider(): EmbeddingProvider {
     );
   }
   if (provider === "gemini" && process.env.GEMINI_API_KEY) {
+    const dims = Number(process.env.GEMINI_EMBEDDING_DIMENSIONS || 768);
     return new GeminiEmbeddingProvider(
       process.env.GEMINI_API_KEY,
-      process.env.GEMINI_EMBEDDING_MODEL || "text-embedding-004"
+      process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001",
+      Number.isFinite(dims) && dims >= 128 && dims <= 3072 ? dims : 768
     );
   }
   return new LocalSemanticEmbeddingProvider();

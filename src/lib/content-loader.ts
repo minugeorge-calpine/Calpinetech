@@ -102,7 +102,22 @@ export function getPageContent(slug: string): PageContent {
 }
 
 export function getAllPageContents(): PageContent[] {
-  const pageFiles = [
+  try {
+    if (fs.existsSync(CONTENT_DIR)) {
+      const discovered = fs
+        .readdirSync(CONTENT_DIR)
+        .filter((f) => f.endsWith(".json") && f !== "navigation.json")
+        .sort()
+        .map((f) => f.replace(/\.json$/i, ""));
+      if (discovered.length > 0) {
+        return discovered.map((slug) => getPageContent(slug));
+      }
+    }
+  } catch (error) {
+    console.error("[content-loader] Failed to scan content directory:", error);
+  }
+
+  const fallbackPages = [
     "home",
     "about",
     "services",
@@ -113,7 +128,7 @@ export function getAllPageContents(): PageContent[] {
     "contact",
     "faq",
   ];
-  return pageFiles.map((slug) => getPageContent(slug));
+  return fallbackPages.map((slug) => getPageContent(slug));
 }
 
 function parseMarkdownDocument(

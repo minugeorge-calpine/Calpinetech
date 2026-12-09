@@ -95,17 +95,13 @@ export function splitTextIntoChunks(
     .filter(Boolean);
 
   for (const para of paragraphs) {
+    const sentences = para
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (para.length <= maxChars) {
-      const sentences = para
-        .split(/(?<=[.!?])\s+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
       units.push(...(sentences.length > 0 ? sentences : [para]));
     } else {
-      const sentences = para
-        .split(/(?<=[.!?])\s+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
       for (const sentence of sentences) {
         if (sentence.length <= maxChars) {
           units.push(sentence);
@@ -125,7 +121,6 @@ export function splitTextIntoChunks(
     if (currentUnits.length > 0 && currentLen + sep + unit.length > maxChars) {
       result.push(currentUnits.join(" ").trim());
 
-      // Build sentence/word-aware overlap from the tail of the previous chunk
       const maxAllowedOverlap = Math.min(
         effectiveOverlap,
         Math.max(0, maxChars - unit.length - 1)
@@ -348,8 +343,8 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         }
         case "core-offerings": {
           const summary = `${section.headingLine1} ${section.headingHighlight}: ${section.headingSubtitle} Offerings: ${section.items
-            .map((i) => `${i.title} (${i.description})`)
-            .join("; ")}.`;
+            .map((i) => `${i.title}: ${i.description}`)
+            .join(" | ")}.`;
           chunks.push({
             id: `${page.slug}-${section.id}`,
             title: "Calpine Tech Core Offerings",
@@ -359,18 +354,6 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
             content: summary,
             keywords: extractKeywords(summary),
           });
-          for (const item of section.items) {
-            const itemText = `${item.title}: ${item.description}`;
-            chunks.push({
-              id: `${page.slug}-${section.id}-${item.id}`,
-              title: item.title,
-              sourceLabel: `${pageLabel} · ${item.title}`,
-              sourceUrl: item.href ?? `${pageUrl}#${section.id}`,
-              category: "Services",
-              content: itemText,
-              keywords: extractKeywords(itemText),
-            });
-          }
           break;
         }
         case "product-showcase": {
@@ -409,27 +392,13 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
             .join(" | ");
           chunks.push({
             id: `${page.slug}-${section.id}`,
-            title: "Calpine Tech Technology Expertise",
+            title: `${pageLabel}: ${section.titlePrefix} ${section.titleHighlight}`.trim(),
             sourceLabel: `${pageLabel} · Technology Expertise`,
             sourceUrl: `${pageUrl}#${section.id}`,
             category: "Capabilities",
-            content: `${section.titlePrefix} ${section.titleHighlight}. ${techText}`,
+            content: `${section.titlePrefix} ${section.titleHighlight}. ${techText}`.trim(),
             keywords: extractKeywords(techText),
           });
-          for (const cat of section.categories) {
-            const catText = `${cat.label} expertise at Calpine Tech includes: ${cat.technologies
-              .map((t) => t.name)
-              .join(", ")}.`;
-            chunks.push({
-              id: `${page.slug}-${section.id}-${cat.id}`,
-              title: `${cat.label} — Technology Expertise`,
-              sourceLabel: `Tech Stack · ${cat.label}`,
-              sourceUrl: `${pageUrl}#${section.id}`,
-              category: "Capabilities",
-              content: catText,
-              keywords: extractKeywords(catText),
-            });
-          }
           break;
         }
         case "security-compliance": {
@@ -463,8 +432,9 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         case "capability-overview": {
           for (const item of section.items) {
             const techList = (item.technologies ?? []).map((t) => t.label).join(", ");
-            const text = `${item.label} (${item.title}): ${item.description}${techList ? ` Technologies: ${techList}.` : ""
-              }`;
+            const text = `${item.label} (${item.title}): ${item.description}${
+              techList ? ` Technologies: ${techList}.` : ""
+            }`;
             chunks.push({
               id: `${page.slug}-${section.id}-${item.id}`,
               title: `${item.label} — ${pageLabel}`,
@@ -482,8 +452,10 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
             const metricsText = prod.metrics
               .map((m) => `${m.value} ${m.label}`)
               .join(", ");
-            const overviewTab = prod.tabs[0]?.body ?? "";
-            const text = `${prod.name} (${prod.eyebrow}): ${prod.summary} ${overviewTab} Impact metrics: ${metricsText}. Tags: ${prod.tags.join(", ")}.`;
+            const tabsText = prod.tabs
+              .map((t) => `${t.label} — ${t.heading}: ${t.body}`)
+              .join(" ");
+            const text = `${prod.name} (${prod.eyebrow}): ${prod.summary} ${tabsText} Impact metrics: ${metricsText}. Tags: ${prod.tags.join(", ")}.`;
             chunks.push({
               id: `${page.slug}-${section.id}-${prod.id}`,
               title: `${prod.name} — ${prod.eyebrow}`,
@@ -514,7 +486,16 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         case "consulting-hub": {
           for (const tab of section.tabs) {
             const serviceList = tab.services.map((s) => s.title).join(", ");
-            const overviewText = `${tab.tabLabel} Consulting: ${tab.hero.description} Services include: ${serviceList}.`;
+            const benefitsText = tab.benefits
+              .map((b) => `${b.title}: ${b.description}`)
+              .join(" ");
+            const industriesText = tab.industries.cards
+              .map((c) => `${c.title}: ${c.description}`)
+              .join(" ");
+            const processText = `${tab.process.steps
+              .map((st) => `${st.title}: ${st.description}`)
+              .join(" ")} Takeaways: ${tab.process.takeaways.join("; ")}.`;
+            const overviewText = `${tab.tabLabel} Consulting: ${tab.hero.description} Services include: ${serviceList}. Key benefits: ${benefitsText}`;
             chunks.push({
               id: `${page.slug}-${section.id}-${tab.id}-overview`,
               title: `${tab.tabLabel} Consulting`,
@@ -524,22 +505,120 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
               content: overviewText,
               keywords: extractKeywords(overviewText),
             });
-            for (const svc of tab.services) {
-              const stepsText = svc.steps
-                .map((st) => `${st.heading}: ${st.description}`)
-                .join(" ");
-              const svcText = `${tab.tabLabel} — ${svc.title}. ${stepsText} Takeaway: ${svc.takeaway}`;
+            chunks.push({
+              id: `${page.slug}-${section.id}-${tab.id}-process`,
+              title: `${tab.tabLabel} Industries & Delivery Process`,
+              sourceLabel: `Consulting · ${tab.tabLabel} Process`,
+              sourceUrl: `/consulting?tab=${tab.id}`,
+              category: "Services",
+              content: `${tab.tabLabel} Industries served: ${industriesText} Delivery Process: ${processText}`,
+              keywords: extractKeywords(`${industriesText} ${processText}`),
+            });
+            // Group services in chunks of 3 to stay compact for fast single-batch indexing
+            const GROUP_SIZE = 3;
+            for (let g = 0; g < tab.services.length; g += GROUP_SIZE) {
+              const group = tab.services.slice(g, g + GROUP_SIZE);
+              const groupTitles = group.map((s) => s.title).join(", ");
+              const groupBody = group
+                .map((svc) => {
+                  const stepsText = svc.steps
+                    .map((st) => `${st.heading}: ${st.description}`)
+                    .join(" ");
+                  return `${svc.title} — ${stepsText} Takeaway: ${svc.takeaway}`;
+                })
+                .join(" | ");
               chunks.push({
-                id: `${page.slug}-${section.id}-${tab.id}-${svc.id}`,
-                title: `${svc.title} (${tab.tabLabel})`,
-                sourceLabel: `${tab.tabLabel} · ${svc.title}`,
+                id: `${page.slug}-${section.id}-${tab.id}-grp-${g}`,
+                title: `${tab.tabLabel}: ${groupTitles}`,
+                sourceLabel: `${tab.tabLabel} · ${group[0].title}`,
                 sourceUrl: `/consulting?tab=${tab.id}`,
                 category: "Services",
-                content: svcText,
-                keywords: extractKeywords(svcText),
+                content: groupBody,
+                keywords: extractKeywords(`${groupTitles} ${groupBody}`),
               });
             }
           }
+          break;
+        }
+        case "light-hero": {
+          const title = [
+            section.titleLine1,
+            section.titleHighlight,
+            section.titleSuffix,
+            section.titleLine2,
+            section.titleLine2Highlight,
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const text = `${title}. ${section.subtitle}`;
+          chunks.push({
+            id: `${page.slug}-${section.id}`,
+            title: `${pageLabel}: ${title}`,
+            sourceLabel: `${pageLabel} · Overview`,
+            sourceUrl: pageUrl,
+            category: page.slug === "products" ? "Products" : "Capabilities",
+            content: text.trim(),
+            keywords: extractKeywords(text),
+          });
+          break;
+        }
+        case "labs-banner": {
+          const text = `${section.title} ${section.description}`;
+          chunks.push({
+            id: `${page.slug}-${section.id}`,
+            title: `Calpine Labs: ${section.title}`,
+            sourceLabel: `${pageLabel} · Mission`,
+            sourceUrl: `${pageUrl}#${section.id}`,
+            category: "Company",
+            content: text.trim(),
+            keywords: extractKeywords(text),
+          });
+          break;
+        }
+        case "pastel-pillars": {
+          const text = `${section.titlePrefix} ${section.titleHighlight}. ${section.subtitle} ${section.items
+            .map((i) => `${i.title}: ${i.description}`)
+            .join(" ")}`;
+          chunks.push({
+            id: `${page.slug}-${section.id}`,
+            title: `${section.titlePrefix} ${section.titleHighlight}`,
+            sourceLabel: `${pageLabel} · Pillars`,
+            sourceUrl: `${pageUrl}#${section.id}`,
+            category: "Company",
+            content: text.trim(),
+            keywords: extractKeywords(text),
+          });
+          break;
+        }
+        case "dark-cards": {
+          const heading = `${section.titlePrefix} ${section.titleHighlight ?? ""} ${section.titleLine2 ?? ""}`.trim();
+          const text = `${heading}. ${section.subtitle ?? ""} ${section.cards
+            .map((c) => `${c.title}: ${c.description}`)
+            .join(" ")}`;
+          chunks.push({
+            id: `${page.slug}-${section.id}`,
+            title: heading,
+            sourceLabel: `${pageLabel} · Approach`,
+            sourceUrl: `${pageUrl}#${section.id}`,
+            category: page.slug === "products" ? "Products" : "Capabilities",
+            content: text.trim(),
+            keywords: extractKeywords(text),
+          });
+          break;
+        }
+        case "feature-carousel": {
+          const text = section.slides
+            .map((s) => `${s.titleLine1} ${s.titleLine2}: ${s.description}`)
+            .join(" ");
+          chunks.push({
+            id: `${page.slug}-${section.id}`,
+            title: `${pageLabel} Engineering Highlights`,
+            sourceLabel: `${pageLabel} · Highlights`,
+            sourceUrl: `${pageUrl}#${section.id}`,
+            category: "Capabilities",
+            content: text.trim(),
+            keywords: extractKeywords(text),
+          });
           break;
         }
         default:
@@ -548,39 +627,37 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
     }
   }
 
-  // Index approved corporate documents from content/documents/*.json
-  // Automatically splits oversized section content into overlapping chunks
-  // while preserving the section heading on every sub-chunk.
+  // Index approved corporate documents from content/documents/*.{json,md,txt}
   const docs = getApprovedDocuments();
   for (const doc of docs) {
     doc.sections.forEach((sec, idx) => {
-        const prefix = sec.heading ? `${sec.heading}: ` : "";
-        const maxBodyChars = Math.max(200, MAX_CHUNK_CHARS - prefix.length);
-        const parts = splitTextIntoChunks(
-          sec.content,
-          maxBodyChars,
-          CHUNK_OVERLAP_CHARS
-        );
+      const prefix = sec.heading ? `${sec.heading}: ` : "";
+      const maxBodyChars = Math.max(200, MAX_CHUNK_CHARS - prefix.length);
+      const parts = splitTextIntoChunks(
+        sec.content,
+        maxBodyChars,
+        CHUNK_OVERLAP_CHARS
+      );
 
-        parts.forEach((part, partIdx) => {
-          const isMulti = parts.length > 1;
-          const docText = `${prefix}${part}`;
-          chunks.push({
-            id: isMulti
-              ? `doc-${doc.id}-${idx}-part-${partIdx + 1}`
-              : `doc-${doc.id}-${idx}`,
-            title: isMulti
-              ? `${sec.heading} (Part ${partIdx + 1}/${parts.length})`
-              : sec.heading,
-            sourceLabel: `${doc.title}`,
-            sourceUrl: doc.sourcePath || "/about",
-            category: doc.category,
-            content: docText,
-            keywords: extractKeywords(docText),
-          });
+      parts.forEach((part, partIdx) => {
+        const isMulti = parts.length > 1;
+        const docText = `${prefix}${part}`;
+        chunks.push({
+          id: isMulti
+            ? `doc-${doc.id}-${idx}-part-${partIdx + 1}`
+            : `doc-${doc.id}-${idx}`,
+          title: isMulti
+            ? `${sec.heading} (Part ${partIdx + 1}/${parts.length})`
+            : sec.heading,
+          sourceLabel: `${doc.title}`,
+          sourceUrl: doc.sourcePath || "/about",
+          category: doc.category,
+          content: docText,
+          keywords: extractKeywords(docText),
         });
       });
-    }
-
-    return expandOversizedChunks(chunks);
+    });
   }
+
+  return expandOversizedChunks(chunks);
+}

@@ -30,23 +30,33 @@ export interface RAGQueryRequest {
   query: string;
   topK?: number;
   history?: RAGChatMessage[];
+  stream?: boolean;
 }
+
+export type EmbeddingTaskType = "RETRIEVAL_DOCUMENT" | "RETRIEVAL_QUERY";
 
 export interface RAGQueryResponse {
   answer: string;
   sources: SourceReference[];
   grounded: boolean;
+  fallbackUsed?: boolean;
+  cacheHit?: boolean;
+  cacheLayer?: "memory" | "redis" | "miss";
   followUpSuggestions?: string[];
   provider: {
     llm: string;
     embedding: string;
+    vectorStore?: string;
   };
   latencyMs: number;
 }
 
 export interface EmbeddingProvider {
   readonly name: string;
-  embed(texts: string[]): Promise<number[][]>;
+  embed(
+    texts: string[],
+    options?: { taskType?: EmbeddingTaskType }
+  ): Promise<number[][]>;
 }
 
 export interface LLMProvider {
@@ -55,5 +65,11 @@ export interface LLMProvider {
     query: string;
     contextChunks: Array<{ chunk: KnowledgeChunk; score: number }>;
     history?: RAGChatMessage[];
+  }): Promise<string>;
+  streamAnswer?(params: {
+    query: string;
+    contextChunks: Array<{ chunk: KnowledgeChunk; score: number }>;
+    history?: RAGChatMessage[];
+    onChunk: (delta: string) => void;
   }): Promise<string>;
 }
