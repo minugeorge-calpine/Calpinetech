@@ -4,6 +4,9 @@ import {
 } from "@/lib/content-loader";
 import type { KnowledgeChunk } from "@/types/rag";
 
+export const MAX_CHUNK_CHARS = 900;
+export const CHUNK_OVERLAP_CHARS = 150;
+
 function extractKeywords(text: string): string[] {
   return Array.from(
     new Set(
@@ -14,6 +17,193 @@ function extractKeywords(text: string): string[] {
         .filter((w) => w.length > 2)
     )
   );
+}
+
+function splitLongSegmentByWords(segment: string, maxChars: number): string[] {
+  const words = segment.split(/\s+/).filter(Boolean);
+  const pieces: string[] = [];
+  let current = "";
+
+  for (const word of words) {
+    if (word.length > maxChars) {
+      if (current) {
+        pieces.push(current);
+        current = "";
+      }
+      for (let i = 0; i < word.length; i += maxChars) {
+        pieces.push(word.slice(i, i + maxChars));
+      }
+      continue;
+    }
+
+    if (!current) {
+      current = word;
+    } else if (current.length + 1 + word.length <= maxChars) {
+      current = `${current} ${word}`;
+    } else {
+      pieces.push(current);
+      current = word;
+    }
+  }
+
+  if (current) {
+    pieces.push(current);
+  }
+  return pieces;
+}
+
+function takeWordSuffix(text: string, maxChars: number): string {
+  if (maxChars <= 0 || text.length <= maxChars) return maxChars <= 0 ? "" : text;
+  const slice = text.slice(text.length - maxChars);
+  const firstSpace = slice.indexOf(" ");
+  if (firstSpace > 0 && firstSpace < slice.length - 1) {
+    return slice.slice(firstSpace + 1).trim();
+  }
+  return slice.trim();
+}
+
+/**
+ * Automatically splits long text into overlapping, boundary-aware chunks
+ * (paragraphs -> sentences -> words -> hard slice) so large content fields
+ * stay accurate for vector retrieval and LLM context windows.
+ * Text within `maxChars` is returned unchanged as a single chunk.
+ */
+export function splitTextIntoChunks(
+  text: string,
+  maxChars = MAX_CHUNK_CHARS,
+  overlapChars = CHUNK_OVERLAP_CHARS
+): string[] {
+  const normalized = text
+    .replace(/\r\n/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (!normalized) return [];
+  if (normalized.length <= maxChars) return [normalized];
+
+  const effectiveOverlap = Math.max(
+    0,
+    Math.min(overlapChars, Math.floor(maxChars * 0.4))
+  );
+
+  // Break into paragraph -> sentence -> word-bounded units, each <= maxChars
+  const units: string[] = [];
+  const paragraphs = normalized
+    .split(/\n{2,}/)
+    .map((p) => p.replace(/\n+/g, " ").trim())
+    .filter(Boolean);
+
+  for (const para of paragraphs) {
+    if (para.length <= maxChars) {
+      const sentences = para
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      units.push(...(sentences.length > 0 ? sentences : [para]));
+    } else {
+      const sentences = para
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      for (const sentence of sentences) {
+        if (sentence.length <= maxChars) {
+          units.push(sentence);
+        } else {
+          units.push(...splitLongSegmentByWords(sentence, maxChars));
+        }
+      }
+    }
+  }
+
+  const result: string[] = [];
+  let currentUnits: string[] = [];
+  let currentLen = 0;
+
+  for (const unit of units) {
+    const sep = currentUnits.length > 0 ? 1 : 0;
+    if (currentUnits.length > 0 && currentLen + sep + unit.length > maxChars) {
+      result.push(currentUnits.join(" ").trim());
+
+      // Build sentence/word-aware overlap from the tail of the previous chunk
+      const maxAllowedOverlap = Math.min(
+        effectiveOverlap,
+        Math.max(0, maxChars - unit.length - 1)
+      );
+      const overlapUnits: string[] = [];
+      let overlapLen = 0;
+
+      if (maxAllowedOverlap > 0) {
+        for (let i = currentUnits.length - 1; i >= 0; i--) {
+          const candidate = currentUnits[i];
+          const extra = overlapUnits.length > 0 ? 1 : 0;
+          if (overlapLen + extra + candidate.length <= maxAllowedOverlap) {
+            overlapUnits.unshift(candidate);
+            overlapLen += extra + candidate.length;
+          } else {
+            break;
+          }
+        }
+
+        if (overlapUnits.length === 0) {
+          const tail = takeWordSuffix(
+            currentUnits[currentUnits.length - 1],
+            maxAllowedOverlap
+          );
+          if (tail) {
+            overlapUnits.push(tail);
+            overlapLen = tail.length;
+          }
+        }
+      }
+
+      currentUnits = overlapUnits;
+      currentLen = overlapLen;
+    }
+
+    currentLen += (currentUnits.length > 0 ? 1 : 0) + unit.length;
+    currentUnits.push(unit);
+  }
+
+  if (currentUnits.length > 0) {
+    result.push(currentUnits.join(" ").trim());
+  }
+
+  return result;
+}
+
+function expandOversizedChunks(chunks: KnowledgeChunk[]): KnowledgeChunk[] {
+  const expanded: KnowledgeChunk[] = [];
+
+  for (const chunk of chunks) {
+    if (chunk.content.length <= MAX_CHUNK_CHARS) {
+      expanded.push(chunk);
+      continue;
+    }
+
+    const parts = splitTextIntoChunks(
+      chunk.content,
+      MAX_CHUNK_CHARS,
+      CHUNK_OVERLAP_CHARS
+    );
+
+    if (parts.length <= 1) {
+      expanded.push(chunk);
+      continue;
+    }
+
+    parts.forEach((part, partIdx) => {
+      expanded.push({
+        ...chunk,
+        id: `${chunk.id}-part-${partIdx + 1}`,
+        title: `${chunk.title} (Part ${partIdx + 1}/${parts.length})`,
+        content: part,
+        keywords: extractKeywords(`${chunk.title} ${part}`),
+      });
+    });
+  }
+
+  return expanded;
 }
 
 export function buildKnowledgeChunks(): KnowledgeChunk[] {
@@ -273,9 +463,8 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         case "capability-overview": {
           for (const item of section.items) {
             const techList = (item.technologies ?? []).map((t) => t.label).join(", ");
-            const text = `${item.label} (${item.title}): ${item.description}${
-              techList ? ` Technologies: ${techList}.` : ""
-            }`;
+            const text = `${item.label} (${item.title}): ${item.description}${techList ? ` Technologies: ${techList}.` : ""
+              }`;
             chunks.push({
               id: `${page.slug}-${section.id}-${item.id}`,
               title: `${item.label} — ${pageLabel}`,
@@ -360,21 +549,38 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
   }
 
   // Index approved corporate documents from content/documents/*.json
+  // Automatically splits oversized section content into overlapping chunks
+  // while preserving the section heading on every sub-chunk.
   const docs = getApprovedDocuments();
   for (const doc of docs) {
     doc.sections.forEach((sec, idx) => {
-      const docText = `${sec.heading}: ${sec.content}`;
-      chunks.push({
-        id: `doc-${doc.id}-${idx}`,
-        title: sec.heading,
-        sourceLabel: `${doc.title}`,
-        sourceUrl: doc.sourcePath || "/about",
-        category: doc.category,
-        content: docText,
-        keywords: extractKeywords(docText),
-      });
-    });
-  }
+        const prefix = sec.heading ? `${sec.heading}: ` : "";
+        const maxBodyChars = Math.max(200, MAX_CHUNK_CHARS - prefix.length);
+        const parts = splitTextIntoChunks(
+          sec.content,
+          maxBodyChars,
+          CHUNK_OVERLAP_CHARS
+        );
 
-  return chunks;
-}
+        parts.forEach((part, partIdx) => {
+          const isMulti = parts.length > 1;
+          const docText = `${prefix}${part}`;
+          chunks.push({
+            id: isMulti
+              ? `doc-${doc.id}-${idx}-part-${partIdx + 1}`
+              : `doc-${doc.id}-${idx}`,
+            title: isMulti
+              ? `${sec.heading} (Part ${partIdx + 1}/${parts.length})`
+              : sec.heading,
+            sourceLabel: `${doc.title}`,
+            sourceUrl: doc.sourcePath || "/about",
+            category: doc.category,
+            content: docText,
+            keywords: extractKeywords(docText),
+          });
+        });
+      });
+    }
+
+    return expandOversizedChunks(chunks);
+  }
