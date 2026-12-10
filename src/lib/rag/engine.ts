@@ -103,6 +103,122 @@ function stripChatPrefix(text: string): { isChatOnly: boolean; cleanText: string
   return { isChatOnly: false, cleanText: trimmed };
 }
 
+function chunkToSuggestedQuestion(chunk: KnowledgeChunk): string {
+  const cleanTitle = chunk.title
+    .replace(/\s*\(Part\s+\d+\/\d+\)$/i, "")
+    .replace(/^[A-Za-z\s]+Page:\s*/i, "")
+    .trim();
+
+  if (cleanTitle.endsWith("?")) return cleanTitle;
+  if (
+    /office|headquarters|contact|location|phone/i.test(
+      `${chunk.id} ${cleanTitle}`
+    )
+  ) {
+    return "What are Calpine Tech's phone numbers, offices, and contact details?";
+  }
+  if (/engagement|collaboration/i.test(`${chunk.id} ${cleanTitle}`)) {
+    return "What engagement and collaboration models does Calpine Tech offer?";
+  }
+  const dashIdx = cleanTitle.indexOf(" — ");
+  if (dashIdx > 0) {
+    const entity = cleanTitle.slice(0, dashIdx).trim();
+    return `Tell me about ${entity}`;
+  }
+  if (/^overview$/i.test(cleanTitle) || /page\s*·\s*hero/i.test(chunk.sourceLabel)) {
+    const cleanSource = chunk.sourceLabel
+      .replace(/\s*·\s*(Overview|Hero|About)$/i, "")
+      .replace(/\bPage$/i, "")
+      .trim();
+    return cleanSource && !/^about$/i.test(cleanSource)
+      ? `Tell me about Calpine Tech ${cleanSource}`
+      : "Tell me about Calpine Tech";
+  }
+  return `Tell me about ${cleanTitle}`;
+}
+
+function findCandidateChunksForSuggestions(
+  query: string,
+  scored: Array<{ chunk: KnowledgeChunk; score: number }>,
+  minSimilarity: number,
+  isLocalEmbedding: boolean
+): Array<{ chunk: KnowledgeChunk; score: number }> {
+  const byId = new Map<string, { chunk: KnowledgeChunk; rank: number; score: number }>();
+  const borderlineFloor = isLocalEmbedding
+    ? Math.max(0.16, minSimilarity - 0.08)
+    : Math.max(0.57, minSimilarity - 0.07);
+
+  for (const item of scored) {
+    if (item.score >= borderlineFloor) {
+      byId.set(item.chunk.id, {
+        chunk: item.chunk,
+        rank: item.score,
+        score: item.score,
+      });
+    }
+  }
+
+  const allChunks = buildKnowledgeChunks();
+  for (const chunk of allChunks) {
+    const boost = computeHybridBoost(query, chunk);
+    if (boost >= 0.25) {
+      const existing = byId.get(chunk.id);
+      const rank = Math.max(existing?.rank ?? 0, boost + 0.35);
+      byId.set(chunk.id, {
+        chunk,
+        rank,
+        score: existing?.score ?? boost,
+      });
+    }
+  }
+
+  return Array.from(byId.values())
+    .sort((a, b) => b.rank - a.rank)
+    .slice(0, 4)
+    .map(({ chunk, score }) => ({ chunk, score }));
+}
+
+async function resolveDidYouMeanForRefusal(
+  prepared: PreparedRagContext
+): Promise<{ message: string; suggestions: string[] } | null> {
+  const candidateChunks = findCandidateChunksForSuggestions(
+    prepared.cleanQuery,
+    prepared.scored,
+    prepared.minSimilarity,
+    prepared.isLocalEmbedding
+  );
+  if (candidateChunks.length === 0) return null;
+
+  if (prepared.llmProvider.generateSuggestions) {
+    return await prepared.llmProvider.generateSuggestions({
+      query: prepared.cleanQuery,
+      candidateChunks,
+    });
+  }
+
+  // Fallback for LocalGroundedLLMProvider (no LLM available)
+  const uniqueQuestions: string[] = [];
+  const seen = new Set<string>();
+  const queryNorm = prepared.cleanQuery.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  for (const { chunk, score } of candidateChunks) {
+    if (score < 0.28 && score < prepared.minSimilarity - 0.025) continue;
+    const suggestion = chunkToSuggestedQuestion(chunk);
+    const key = suggestion.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (seen.has(key) || key === queryNorm) continue;
+    seen.add(key);
+    uniqueQuestions.push(suggestion);
+    if (uniqueQuestions.length >= 3) break;
+  }
+
+  if (uniqueQuestions.length === 0) return null;
+  return {
+    message:
+      "I could not find an exact verified answer for that in Calpine Tech's official content.\n\n**Did you mean one of these?** Click a topic below, or contact our team at hello@calpinetech.com.",
+    suggestions: uniqueQuestions,
+  };
+}
+
 function buildFollowUpSuggestions(
   topCategory: string,
   askedQueries: string[]
@@ -204,27 +320,161 @@ const QUERY_STOP_WORDS = new Set([
   "in", "on", "for", "with", "at", "by", "from", "as", "do", "does", "did",
   "can", "could", "what", "how", "who", "where", "when", "why", "your",
   "you", "we", "our", "about", "me", "tell", "give", "have", "has", "this",
-  "that", "more", "please",
+  "that", "more", "please", "calpine", "want", "iwant", "all", "get", "know",
+  "available", "outside", "exixt", "exist",
 ]);
 
+const SHORT_DOMAIN_TERMS = new Set(["ai", "hr", "ui", "ux", "qa", "ml"]);
+
+const BOOST_SYNONYMS: Record<string, string[]> = {
+  number: ["phone", "contact", "email", "0484", "401"],
+  numbers: ["phone", "contact", "email", "0484", "401"],
+  mobile: ["phone", "contact"],
+  telephone: ["phone", "contact"],
+  call: ["phone", "contact"],
+  reach: ["phone", "contact", "email"],
+  address: ["headquarters", "office", "offices", "kochi", "bengaluru"],
+  location: ["office", "offices", "headquarters", "address", "kochi", "bengaluru", "austin", "london"],
+  locations: ["office", "offices", "headquarters", "address", "kochi", "bengaluru", "austin", "london"],
+  office: ["location", "locations", "headquarters", "address"],
+  offices: ["location", "locations", "headquarters", "address"],
+  branches: ["office", "offices", "kochi", "bengaluru", "austin", "london"],
+  pricing: ["engagement", "collaboration", "dedicated", "fixed"],
+  price: ["engagement", "collaboration", "dedicated", "fixed"],
+  cost: ["engagement", "collaboration", "dedicated", "fixed"],
+  budget: ["engagement", "collaboration", "dedicated", "fixed"],
+  clients: ["enterprise clients", "140+", "industries"],
+  client: ["enterprise clients", "140+", "industries"],
+  customers: ["enterprise clients", "140+", "industries"],
+  hr: ["hr tray", "hrtray", "recruitment", "hiring"],
+  hrtray: ["hr tray", "recruitment", "hiring"],
+  flybuilds: ["infrata", "compliance"],
+  infrata: ["flybuilds", "compliance"],
+  luna: ["luna glance", "lunaglance"],
+  lunaglance: ["luna glance"],
+  pineglance: ["pine glance", "security", "vision"],
+  engineering: ["architecture", "cloud", "devops", "software"],
+};
+
+function normalizeRetrievalTypos(text: string): string {
+  return text
+    .replace(/\benginering\b/gi, "engineering")
+    .replace(/\bengeneering\b/gi, "engineering")
+    .replace(/\biwant\b/gi, "i want")
+    .replace(/\bwhare\b/gi, "where")
+    .replace(/\bexixt\b/gi, "exist")
+    .replace(/\blocatons?\b/gi, "location")
+    .replace(/\bfly\s*builds?\b/gi, "flybuilds")
+    .replace(/\bhr\s*tray\b/gi, "hr tray")
+    .replace(/\bhrtray\b/gi, "hr tray")
+    .replace(/\bpine\s*glance\b/gi, "pineglance")
+    .replace(/\bluna\s*galance\b|\blunaglance\b|\blunagalance\b|\bluna\s+glance\b/gi, "luna glance");
+}
+
+function editDistanceBounded(a: string, b: string, maxDist: number): number {
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+
+  let prev = new Array<number>(lb + 1);
+  let curr = new Array<number>(lb + 1);
+  for (let j = 0; j <= lb; j++) prev[j] = j;
+
+  for (let i = 1; i <= la; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= lb; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+  }
+  return prev[lb];
+}
+
+function isFuzzyTokenMatch(queryTerm: string, chunkTokens: string[]): boolean {
+  if (queryTerm.length < 5) return false;
+  const maxDist = queryTerm.length >= 8 ? 2 : 1;
+  return chunkTokens.some((tok) => {
+    if (tok.length < 4) return false;
+    if (maxDist === 1 && queryTerm[0] !== tok[0]) return false;
+    return editDistanceBounded(queryTerm, tok, maxDist) <= maxDist;
+  });
+}
+
 function computeHybridBoost(query: string, chunk: KnowledgeChunk): number {
-  const queryTerms = query
+  const queryTerms = normalizeRetrievalTypos(query)
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length >= 3 && !QUERY_STOP_WORDS.has(t));
+    .filter((t) => (t.length >= 3 || SHORT_DOMAIN_TERMS.has(t)) && !QUERY_STOP_WORDS.has(t));
 
   if (queryTerms.length === 0) return 0;
 
   const titleLower = chunk.title.toLowerCase();
   const contentLower = chunk.content.toLowerCase();
+  const compactTitle = titleLower.replace(/[^a-z0-9]/g, "");
+  const compactContent = contentLower.replace(/[^a-z0-9]/g, "");
+
+  const titleTokens = titleLower
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length >= 4);
+  const contentTokens = Array.from(
+    new Set([
+      ...titleTokens,
+      ...chunk.keywords.filter((k) => k.length >= 4),
+    ])
+  );
+  // Also include joined adjacent chunk word pairs (e.g. "Luna glance" -> "lunaglance")
+  const rawWords = contentLower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+  for (let i = 0; i + 1 < rawWords.length; i++) {
+    const joined = `${rawWords[i]}${rawWords[i + 1]}`;
+    if (joined.length >= 6) contentTokens.push(joined);
+  }
 
   let titleHits = 0;
   let contentHits = 0;
 
-  for (const term of queryTerms) {
-    if (titleLower.includes(term)) titleHits += 1;
-    if (contentLower.includes(term) || chunk.keywords.includes(term)) {
+  for (let i = 0; i < queryTerms.length; i++) {
+    const term = queryTerms[i];
+    const aliases = BOOST_SYNONYMS[term] ?? [];
+    const candidates = [term, ...aliases];
+
+    // Include adjacent joined query pair (e.g. "fly build" -> "flybuild")
+    if (i + 1 < queryTerms.length) {
+      const joinedPair = `${term}${queryTerms[i + 1]}`;
+      if (joinedPair.length >= 5) candidates.push(joinedPair);
+    }
+
+    const titleMatched =
+      candidates.some((cand) => {
+        const candCompact = cand.replace(/[^a-z0-9]/g, "");
+        return (
+          titleLower.includes(cand) ||
+          (candCompact.length >= 5 && compactTitle.includes(candCompact))
+        );
+      }) || isFuzzyTokenMatch(term, titleTokens);
+
+    if (titleMatched) {
+      titleHits += 1;
+    }
+
+    const contentMatched =
+      candidates.some((cand) => {
+        const candCompact = cand.replace(/[^a-z0-9]/g, "");
+        return (
+          contentLower.includes(cand) ||
+          chunk.keywords.includes(cand) ||
+          (candCompact.length >= 5 && compactContent.includes(candCompact))
+        );
+      }) || isFuzzyTokenMatch(term, contentTokens);
+
+    if (contentMatched) {
       contentHits += 1;
     }
   }
@@ -492,6 +742,9 @@ interface PreparedRagContext {
   cleanQuery: string;
   history: RAGChatMessage[];
   relevant: Array<{ chunk: KnowledgeChunk; score: number }>;
+  scored: Array<{ chunk: KnowledgeChunk; score: number }>;
+  minSimilarity: number;
+  isLocalEmbedding: boolean;
   answerCacheKey: string;
   fallbackUsed: boolean;
   embeddingProviderName: string;
@@ -520,8 +773,9 @@ async function prepareRagContext(
     .map((m) => `${m.role}:${normalizeQueryText(m.content)}`)
     .join("|");
   const promptVersion = hashCacheKey(SYSTEM_PROMPT);
+  const engineVersion = "v9";
   const answerCacheKey = `ans:${hashCacheKey(
-    `${fingerprint}|${promptVersion}|${targetVectorStore}|${embeddingProvider.name}|${llmProvider.name}|${topK}|${normalizeQueryText(cleanQuery)}|${recentContextKey}`
+    `${engineVersion}|${fingerprint}|${promptVersion}|${targetVectorStore}|${embeddingProvider.name}|${llmProvider.name}|${topK}|${normalizeQueryText(cleanQuery)}|${recentContextKey}`
   )}`;
 
   const cachedAnswer = await cacheGet<RAGQueryResponse>(answerCacheKey, {
@@ -575,15 +829,18 @@ async function prepareRagContext(
   const previousAssistantTurn = [...history]
     .reverse()
     .find((m) => m.role === "assistant")?.content;
+  const wordCount = cleanQuery.split(/\s+/).filter(Boolean).length;
   const isFollowUp =
     Boolean(previousUserTurn) &&
-    cleanQuery.split(/\s+/).length <= 10 &&
-    /\b(more|that|it|them|this|those|these|details|also|how|why|what about|first|second|third|fourth|one|ones|explain|elaborate)\b/i.test(
+    wordCount <= 10 &&
+    (/\b(more|that|it|them|this|those|these|its|they|their|details|what about|first|second|third|fourth|one|ones|elaborate)\b/i.test(
       cleanQuery
-    );
+    ) ||
+      (wordCount <= 2 && /^(how|why|explain|also)\??$/i.test(cleanQuery)));
+  const retrievalBase = normalizeRetrievalTypos(cleanQuery);
   const retrievalQuery = isFollowUp
-    ? `${cleanQuery} ${previousUserTurn} ${(previousAssistantTurn ?? "").slice(0, 180)}`.trim()
-    : cleanQuery;
+    ? `${retrievalBase} ${previousUserTurn} ${(previousAssistantTurn ?? "").slice(0, 180)}`.trim()
+    : retrievalBase;
 
   const qvecCacheKey = `qvec:${hashCacheKey(
     `${embeddingProvider.name}|${normalizeQueryText(retrievalQuery)}`
@@ -633,7 +890,7 @@ async function prepareRagContext(
 
   if (activeVectorStoreName === "qdrant" && qdrant) {
     try {
-      const candidateLimit = Math.max(topK * 3, 12);
+      const candidateLimit = Math.max(topK * 5, 20);
       const hits = await qdrant.search(queryVector, candidateLimit);
       scored = hits
         .map(({ chunk, vectorScore }) => ({
@@ -682,6 +939,9 @@ async function prepareRagContext(
       cleanQuery,
       history,
       relevant,
+      scored,
+      minSimilarity,
+      isLocalEmbedding,
       answerCacheKey,
       fallbackUsed,
       embeddingProviderName: embeddingProvider.name,
@@ -696,11 +956,16 @@ function buildFinalResponse(
   prepared: PreparedRagContext,
   rawAnswer: string,
   activeLlmName: string,
-  fallbackUsed: boolean
+  fallbackUsed: boolean,
+  didYouMeanOverride?: { message: string; suggestions: string[] } | null
 ): RAGQueryResponse {
   const refused = isRefusalResponse(rawAnswer);
   const { isChatOnly, cleanText } = stripChatPrefix(rawAnswer);
   const hasRagSources = !refused && !isChatOnly && prepared.relevant.length > 0;
+  const didYouMean =
+    refused && didYouMeanOverride && didYouMeanOverride.suggestions.length > 0
+      ? didYouMeanOverride.suggestions
+      : undefined;
 
   const sources: SourceReference[] = hasRagSources
     ? prepared.relevant.map(({ chunk, score }) => ({
@@ -726,14 +991,21 @@ function buildFinalResponse(
       ? CONVERSATIONAL_SUGGESTIONS
       : buildFollowUpSuggestions(topCategory, prepared.askedHistory);
 
+  const answerText = refused
+    ? didYouMeanOverride && didYouMean
+      ? didYouMeanOverride.message
+      : NO_MATCH_ANSWER
+    : cleanText;
+
   return {
-    answer: refused ? NO_MATCH_ANSWER : cleanText,
+    answer: answerText,
     sources,
     grounded: !refused,
     fallbackUsed,
     cacheHit: false,
     cacheLayer: "miss",
     followUpSuggestions,
+    didYouMean,
     provider: {
       llm: activeLlmName,
       embedding: prepared.embeddingProviderName,
@@ -784,14 +1056,19 @@ export async function runRagQuery(
     });
   }
 
+  const didYouMeanResult = isRefusalResponse(rawAnswer)
+    ? await resolveDidYouMeanForRefusal(prepared)
+    : null;
+
   const finalResponse = buildFinalResponse(
     prepared,
     rawAnswer,
     activeLlmName,
-    fallbackUsed
+    fallbackUsed,
+    didYouMeanResult
   );
 
-  if (!fallbackUsed) {
+  if (!fallbackUsed && (finalResponse.grounded || prepared.history.length === 0)) {
     await cacheSet(
       prepared.answerCacheKey,
       finalResponse,
@@ -920,11 +1197,16 @@ export async function streamRagQuery(
     });
   }
 
+  const didYouMeanResult = isRefusalResponse(rawAnswer)
+    ? await resolveDidYouMeanForRefusal(prepared)
+    : null;
+
   const finalResponse = buildFinalResponse(
     prepared,
     rawAnswer,
     activeLlmName,
-    fallbackUsed
+    fallbackUsed,
+    didYouMeanResult
   );
 
   // If stream ended before header resolved (e.g. NOT_AVAILABLE or very short reply or fallback)
@@ -941,7 +1223,7 @@ export async function streamRagQuery(
     }
   }
 
-  if (!fallbackUsed) {
+  if (!fallbackUsed && (finalResponse.grounded || prepared.history.length === 0)) {
     await cacheSet(
       prepared.answerCacheKey,
       finalResponse,

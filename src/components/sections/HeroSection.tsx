@@ -53,7 +53,11 @@ function FormattedAnswer({ text }: { text: string }) {
     }
 
     flushList(`list-${index}`);
-    if (isFirstParagraph && lines.filter((l) => l.trim()).length > 1) {
+    const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+    if (headingMatch) {
+      blocks.push(<h4 key={`h-${index}`}>{renderInlineBold(headingMatch[1])}</h4>);
+      isFirstParagraph = false;
+    } else if (isFirstParagraph && lines.filter((l) => l.trim()).length > 1) {
       blocks.push(<h4 key={`h-${index}`}>{renderInlineBold(trimmed)}</h4>);
       isFirstParagraph = false;
     } else {
@@ -105,7 +109,7 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
   const buildHistory = (existingTurns: HeroChatTurn[]): RAGChatMessage[] => {
     const history: RAGChatMessage[] = [];
     for (const t of existingTurns) {
-      if (t.query && t.response?.answer) {
+      if (t.query && t.response?.answer && t.response.grounded !== false) {
         history.push({ role: "user", content: t.query });
         history.push({ role: "assistant", content: t.response.answer });
       }
@@ -509,6 +513,30 @@ export function HeroSection({ data }: { data: HeroSectionData }) {
                                 turn.response && (
                                   <>
                                     <FormattedAnswer text={turn.response.answer} />
+
+                                    {turn.response.didYouMean &&
+                                      turn.response.didYouMean.length > 0 && (
+                                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                                          {turn.response.didYouMean.map(
+                                            (suggestion) => (
+                                              <button
+                                                key={suggestion}
+                                                type="button"
+                                                disabled={loading}
+                                                onClick={() =>
+                                                  void sendMessage(
+                                                    suggestion,
+                                                    true
+                                                  )
+                                                }
+                                                className="cursor-pointer rounded-full border border-[#CBE7D2] bg-[#F3FBF5] px-3 py-1 text-left text-[11px] font-medium text-[#1F5E2B] transition hover:bg-[#E1F4E6] disabled:opacity-50"
+                                              >
+                                                {suggestion}
+                                              </button>
+                                            )
+                                          )}
+                                        </div>
+                                      )}
 
                                     {turn.response.sources.length > 0 && (
                                       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#E4EEE7] pt-2">

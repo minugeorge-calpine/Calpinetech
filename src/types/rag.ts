@@ -43,6 +43,7 @@ export interface RAGQueryResponse {
   cacheHit?: boolean;
   cacheLayer?: "memory" | "redis" | "miss";
   followUpSuggestions?: string[];
+  didYouMean?: string[];
   provider: {
     llm: string;
     embedding: string;
@@ -72,4 +73,8 @@ export interface LLMProvider {
     history?: RAGChatMessage[];
     onChunk: (delta: string) => void;
   }): Promise<string>;
+  generateSuggestions?(params: {
+    query: string;
+    candidateChunks: Array<{ chunk: KnowledgeChunk; score: number }>;
+  }): Promise<{ message: string; suggestions: string[] } | null>;
 }
