@@ -79,14 +79,14 @@ const CONVERSATIONAL_SUGGESTIONS = [
 ];
 
 const NO_MATCH_ANSWER =
-  "I could not find verified information about that in Calpine Tech's official website content or approved corporate documents. To avoid guessing, please contact our team directly at hello@calpinetech.com or use our Contact page.";
+  "I don't have verified details on that right now. Feel free to ask about Calpine Tech's services, products, AI labs, or offices — or reach our team directly at hello@calpinetech.com or via our Contact page.";
 
 function isRefusalResponse(text: string): boolean {
   const trimmed = text.trim();
   return (
     !trimmed ||
     /^NOT_AVAILABLE\b/i.test(trimmed) ||
-    /not available in calpine tech'?s official published content|could not find verified information/i.test(
+    /not available in calpine tech'?s official published content|could not find verified information|don'?t have verified details/i.test(
       trimmed
     )
   );
@@ -773,7 +773,7 @@ async function prepareRagContext(
     .map((m) => `${m.role}:${normalizeQueryText(m.content)}`)
     .join("|");
   const promptVersion = hashCacheKey(SYSTEM_PROMPT);
-  const engineVersion = "v9";
+  const engineVersion = "v10";
   const answerCacheKey = `ans:${hashCacheKey(
     `${engineVersion}|${fingerprint}|${promptVersion}|${targetVectorStore}|${embeddingProvider.name}|${llmProvider.name}|${topK}|${normalizeQueryText(cleanQuery)}|${recentContextKey}`
   )}`;
