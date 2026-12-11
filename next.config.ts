@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  outputFileTracingIncludes: {
+    "/api/rag": ["./content/**/*"],
+  },
   transpilePackages: ["lucide-react"],
   images: {
     unoptimized: false,
