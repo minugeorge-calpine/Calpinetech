@@ -183,6 +183,34 @@ Qdrant's web dashboard is at **http://localhost:6333/dashboard**.
 
 ---
 
+## Deploying to Vercel (Cloud Qdrant + Upstash Redis)
+
+Vercel hosts the Next.js website and `/api/rag` API routes (Docker does not run inside Vercel). To run the full production RAG stack on Vercel:
+
+1. **Qdrant Cloud** (`https://cloud.qdrant.io`): Create a free `1 GB` cluster and copy its **Cluster URL** and **API Key**.
+2. **Upstash Redis** (`https://upstash.com`): Create a free Redis database and copy its `rediss://...` **Redis URL**.
+3. **Import your GitHub repository in Vercel** (`https://vercel.com`) and add these **Environment Variables** in **Project Settings → Environment Variables**:
+   ```env
+   RAG_LLM_PROVIDER=gemini
+   RAG_EMBEDDING_PROVIDER=gemini
+   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_CHAT_MODEL=gemini-3.5-flash-lite
+   GEMINI_EMBEDDING_MODEL=gemini-embedding-001
+   GEMINI_EMBEDDING_DIMENSIONS=768
+   RAG_TOP_K=4
+   RAG_RATE_LIMIT_RPM=20
+   RAG_IP_RATE_LIMIT_RPM=200
+   RAG_VECTOR_STORE=qdrant
+   QDRANT_URL=https://your-cluster.qdrant.io:6333
+   QDRANT_COLLECTION=calpine_knowledge
+   QDRANT_API_KEY=your_qdrant_api_key
+   REDIS_URL=rediss://default:your_token@your-db.upstash.io:6379
+   ```
+   *(Or for a zero-DB demo on Vercel, set `RAG_VECTOR_STORE=memory` and omit `QDRANT_*` and `REDIS_URL`.)*
+4. **Deploy**: [next.config.ts](next.config.ts) already configures `outputFileTracingIncludes` so `content/**/*` is bundled into `/api/rag` automatically.
+
+---
+
 ## Common Troubleshooting
 
 | Error | Fix |
