@@ -171,112 +171,112 @@
       "subtitle": "Engineered using dependable, modern foundational frameworks across\ncloud, frontend, and AI backends.",
       "categories": [
         {
-          "id": "ai-ml",
-          "label": "AI / ML",
-          "panelTitle": "Machine Intelligence Architecture",
+          "id": "mobile",
+          "label": "Mobile Technology",
+          "panelTitle": "Mobile Engineering Ecosystem",
           "technologies": [
             {
-              "name": "PyTorch / JAX",
-              "shortCode": "Neural Networks",
+              "name": "React Native",
+              "logoSlug": "react",
               "accentColor": "#7C3AED"
             },
             {
-              "name": "Vector Search",
-              "shortCode": "Pinecone & Milvus",
+              "name": "Flutter",
+              "logoSlug": "flutter",
               "accentColor": "#0284C7"
+            },
+            {
+              "name": "Kotlin Multiplatform",
+              "logoSlug": "kotlin",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": ".NET MAUI",
+              "logoSlug": "dotnet",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Swift",
+              "logoSlug": "swift",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Kotlin",
+              "logoSlug": "kotlin",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "languages",
+          "label": "Languages & Frameworks",
+          "panelTitle": "Languages & Framework Ecosystem",
+          "technologies": [
+            {
+              "name": "TypeScript",
+              "logoSlug": "typescript",
+              "accentColor": "#7C3AED"
+            },
+            {
+              "name": "Python",
+              "logoSlug": "python",
+              "accentColor": "#0284C7"
+            },
+            {
+              "name": "React",
+              "logoSlug": "react",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "Next.js",
+              "logoSlug": "nextdotjs",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Node.js",
+              "logoSlug": "nodedotjs",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Java",
+              "logoSlug": "java",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "genai",
+          "label": "GenAI / AI / ML",
+          "panelTitle": "Generative AI / AI / ML Ecosystem",
+          "technologies": [
+            {
+              "name": "LangGraph",
+              "logoSlug": "langgraph",
+              "accentColor": "#7C3AED"
             },
             {
               "name": "LangChain",
-              "shortCode": "Orchestration & RAG",
-              "accentColor": "#D97706"
-            },
-            {
-              "name": "ONNX Runtime",
-              "shortCode": "Edge Optimization",
-              "accentColor": "#059669"
-            },
-            {
-              "name": "Python AI",
-              "shortCode": "FastAPI & Ray",
-              "accentColor": "#4F46E5"
-            },
-            {
-              "name": "AutoGPT / CrewAI",
-              "shortCode": "Agent Workflows",
-              "accentColor": "#E11D48"
-            }
-          ]
-        },
-        {
-          "id": "generative-ai",
-          "label": "Generative AI",
-          "panelTitle": "Generative AI Solutions",
-          "technologies": [
-            {
-              "name": "GPT Models",
-              "shortCode": "Text Generation",
-              "accentColor": "#7C3AED"
-            },
-            {
-              "name": "Claude",
-              "shortCode": "Reasoning & Analysis",
+              "logoSlug": "langchain",
               "accentColor": "#0284C7"
             },
             {
-              "name": "Gemini",
-              "shortCode": "Multimodal AI",
+              "name": "Langflow",
+              "logoSlug": "langflow",
               "accentColor": "#D97706"
             },
             {
-              "name": "Stable Diffusion",
-              "shortCode": "Image Generation",
+              "name": "PyTorch",
+              "logoSlug": "pytorch",
               "accentColor": "#059669"
             },
             {
-              "name": "Hugging Face",
-              "shortCode": "Open Models",
+              "name": "TensorFlow",
+              "logoSlug": "tensorflow",
               "accentColor": "#4F46E5"
             },
             {
-              "name": "RAG Systems",
-              "shortCode": "Knowledge Retrieval",
-              "accentColor": "#E11D48"
-            }
-          ]
-        },
-        {
-          "id": "nlp",
-          "label": "NLP",
-          "panelTitle": "Natural Language Processing",
-          "technologies": [
-            {
-              "name": "Transformers",
-              "shortCode": "Language Models",
-              "accentColor": "#7C3AED"
-            },
-            {
-              "name": "Text Analytics",
-              "shortCode": "Text Understanding",
-              "accentColor": "#0284C7"
-            },
-            {
-              "name": "NER",
-              "shortCode": "Entity Recognition",
-              "accentColor": "#D97706"
-            },
-            {
-              "name": "Sentiment AI",
-              "shortCode": "Opinion Analysis",
-              "accentColor": "#059669"
-            },
-            {
-              "name": "Embeddings",
-              "shortCode": "Semantic Search",
-              "accentColor": "#4F46E5"
-            },
-            {
-              "name": "Speech AI",
-              "shortCode": "Speech Processing",
+              "name": "vLLM",
+              "logoSlug": "vllm",
               "accentColor": "#E11D48"
             }
           ]
@@ -284,184 +284,147 @@
         {
           "id": "datastores",
           "label": "Datastores & Vector DBs",
-          "panelTitle": "Data & Vector Infrastructure",
+          "panelTitle": "Datastores & Vector Database Ecosystem",
           "technologies": [
             {
               "name": "PostgreSQL",
-              "shortCode": "Relational Data",
+              "logoSlug": "postgresql",
               "accentColor": "#7C3AED"
             },
             {
-              "name": "Pinecone",
-              "shortCode": "Vector Search",
+              "name": "pgvector",
+              "logoSlug": "postgresql",
               "accentColor": "#0284C7"
             },
             {
               "name": "MongoDB",
-              "shortCode": "Document Database",
+              "logoSlug": "mongodb",
               "accentColor": "#D97706"
             },
             {
               "name": "Redis",
-              "shortCode": "In-Memory Cache",
+              "logoSlug": "redis",
               "accentColor": "#059669"
             },
             {
-              "name": "Weaviate",
-              "shortCode": "Vector Database",
+              "name": "SQL Server",
+              "logoSlug": "microsoftsqlserver",
               "accentColor": "#4F46E5"
             },
             {
-              "name": "Elasticsearch",
-              "shortCode": "Search & Analytics",
+              "name": "Oracle",
+              "logoSlug": "oracle",
               "accentColor": "#E11D48"
             }
           ]
         },
         {
-          "id": "automation",
-          "label": "Automation & Agents",
-          "panelTitle": "Intelligent Automation & Agents",
-          "technologies": [
-            {
-              "name": "LangGraph",
-              "shortCode": "Agent Orchestration",
-              "accentColor": "#7C3AED"
-            },
-            {
-              "name": "CrewAI",
-              "shortCode": "Multi-Agent Systems",
-              "accentColor": "#0284C7"
-            },
-            {
-              "name": "n8n",
-              "shortCode": "Workflow Automation",
-              "accentColor": "#D97706"
-            },
-            {
-              "name": "AutoGen",
-              "shortCode": "Agent Collaboration",
-              "accentColor": "#059669"
-            },
-            {
-              "name": "Tool Calling",
-              "shortCode": "Task Execution",
-              "accentColor": "#4F46E5"
-            },
-            {
-              "name": "RPA",
-              "shortCode": "Process Automation",
-              "accentColor": "#E11D48"
-            }
-          ]
-        },
-        {
-          "id": "cloud",
-          "label": "Cloud & Infrastructure",
-          "panelTitle": "Cloud & Infrastructure",
+          "id": "hosting",
+          "label": "Application Hosting",
+          "panelTitle": "Application Hosting & Cloud Infrastructure",
           "technologies": [
             {
               "name": "AWS",
-              "shortCode": "Cloud Services",
+              "logoSlug": "amazonaws",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Azure",
-              "shortCode": "Cloud Platform",
+              "logoSlug": "microsoftazure",
               "accentColor": "#0284C7"
             },
             {
-              "name": "Docker",
-              "shortCode": "Containerization",
+              "name": "Google Cloud",
+              "logoSlug": "googlecloud",
               "accentColor": "#D97706"
+            },
+            {
+              "name": "Vercel",
+              "logoSlug": "vercel",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Cloudflare",
+              "logoSlug": "cloudflare",
+              "accentColor": "#4F46E5"
+            },
+            {
+              "name": "Serverless",
+              "logoSlug": "serverless",
+              "accentColor": "#E11D48"
+            }
+          ]
+        },
+        {
+          "id": "devops",
+          "label": "DevOps & SRE",
+          "panelTitle": "DevOps & Site Reliability Engineering",
+          "technologies": [
+            {
+              "name": "Docker",
+              "logoSlug": "docker",
+              "accentColor": "#7C3AED"
             },
             {
               "name": "Kubernetes",
-              "shortCode": "Orchestration",
-              "accentColor": "#059669"
+              "logoSlug": "kubernetes",
+              "accentColor": "#0284C7"
             },
             {
               "name": "Terraform",
-              "shortCode": "Infrastructure as Code",
+              "logoSlug": "terraform",
+              "accentColor": "#D97706"
+            },
+            {
+              "name": "GitHub Actions",
+              "logoSlug": "githubactions",
+              "accentColor": "#059669"
+            },
+            {
+              "name": "Prometheus",
+              "logoSlug": "prometheus",
               "accentColor": "#4F46E5"
             },
             {
-              "name": "CI / CD",
-              "shortCode": "Deployment Pipelines",
+              "name": "Grafana",
+              "logoSlug": "grafana",
               "accentColor": "#E11D48"
             }
           ]
         },
         {
-          "id": "engineering",
-          "label": "Product Engineering",
-          "panelTitle": "Product Engineering Ecosystem",
+          "id": "data-engineering",
+          "label": "Data Engineering",
+          "panelTitle": "Data Engineering & Analytics Ecosystem",
           "technologies": [
             {
-              "name": "React",
-              "shortCode": "Frontend Development",
+              "name": "Snowflake",
+              "logoSlug": "snowflake",
               "accentColor": "#7C3AED"
             },
             {
-              "name": "Node.js",
-              "shortCode": "Backend Services",
+              "name": "Kafka",
+              "logoSlug": "apachekafka",
               "accentColor": "#0284C7"
             },
             {
-              "name": ".NET",
-              "shortCode": "Application Services",
+              "name": "BigQuery",
+              "logoSlug": "googlebigquery",
               "accentColor": "#D97706"
             },
             {
-              "name": "Python",
-              "shortCode": "Backend & AI",
+              "name": "dbt",
+              "logoSlug": "dbt",
               "accentColor": "#059669"
             },
             {
-              "name": "REST APIs",
-              "shortCode": "System Integration",
+              "name": "Airbyte",
+              "logoSlug": "airbyte",
               "accentColor": "#4F46E5"
             },
             {
-              "name": "Microservices",
-              "shortCode": "Scalable Systems",
-              "accentColor": "#E11D48"
-            }
-          ]
-        },
-        {
-          "id": "ux",
-          "label": "UX & Design Systems",
-          "panelTitle": "UX & Design Systems",
-          "technologies": [
-            {
-              "name": "Figma",
-              "shortCode": "Interface Design",
-              "accentColor": "#7C3AED"
-            },
-            {
-              "name": "Design Tokens",
-              "shortCode": "Visual Consistency",
-              "accentColor": "#0284C7"
-            },
-            {
-              "name": "UI Components",
-              "shortCode": "Reusable Patterns",
-              "accentColor": "#D97706"
-            },
-            {
-              "name": "Accessibility",
-              "shortCode": "Inclusive Design",
-              "accentColor": "#059669"
-            },
-            {
-              "name": "Prototyping",
-              "shortCode": "Interactive Flows",
-              "accentColor": "#4F46E5"
-            },
-            {
-              "name": "Design Systems",
-              "shortCode": "Scalable UI",
+              "name": "Airflow",
+              "logoSlug": "apacheairflow",
               "accentColor": "#E11D48"
             }
           ]

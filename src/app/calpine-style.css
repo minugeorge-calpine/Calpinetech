@@ -1967,7 +1967,7 @@ body.calpine-menu-open {
 .offering-card p {
     position: relative;
     z-index: 2;
-    max-width: 245px;
+    max-width: 300px;
     margin: 0;
     color: #5F5E5E;
     font-size: 16px;
@@ -2471,15 +2471,15 @@ body.calpine-menu-open {
     --technology-panel: #f5f8f2;
     --technology-border: #dfe5dd;
     --technology-card: #ffffff;
-
     width: 100%;
     max-width: 100%;
-
     padding: 0 24px 70px;
-
     color: var(--technology-text);
-
     overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* =========================================================
@@ -21928,6 +21928,459 @@ span {
     height: 28px;
 }
 
+/* =========================================
+   TECHNOLOGY EXPERTISE SECTION
+========================================= */
+
+.tech-expertise-section {
+    width: 100%;
+    padding: 0 30px 80px;
+    background: #f8faef;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.tech-expertise-section * {
+    box-sizing: border-box;
+}
+
+.tech-expertise-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.tech-expertise-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.tech-expertise-heading h2 {
+    margin: 0;
+    color: #171717;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.tech-expertise-heading h2 span {
+    color: #59b987;
+}
+
+.tech-expertise-heading p {
+    color: #666b64;
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 14px 0 0;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.tech-expertise-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* =========================================
+   LEFT TABS
+========================================= */
+
+.tech-expertise-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 10px 0;
+}
+
+.tech-expertise-tab {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #52564f;
+
+    font-size: 17px;
+    font-weight: 400;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.tech-expertise-tab:hover {
+    color: #155d43;
+    background: rgba(224, 239, 210, 0.5);
+}
+
+.tech-expertise-tab.active {
+    background: #e5efd9;
+    border-color: #b9d493;
+    color: #174e39;
+}
+
+.tech-expertise-dot {
+    display: none;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #16b58a;
+}
+
+.tech-expertise-tab.active .tech-expertise-dot {
+    display: inline-block;
+}
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.tech-expertise-panel {
+    width: 100%;
+    min-height: 485px;
+    padding: 38px 35px;
+
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 34px;
+
+    box-shadow: 0 12px 45px rgba(35, 65, 40, 0.025);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tech-expertise-panel-header {
+    margin-bottom: 25px;
+}
+
+.tech-expertise-panel-title {
+    margin: 0;
+    color: #242824;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =========================================
+   TECHNOLOGY GRID
+========================================= */
+
+.tech-expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tech-expertise-card {
+    min-width: 0;
+    min-height: 142px;
+    padding: 20px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid;
+    border-radius: 17px;
+
+    text-align: center;
+
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tech-expertise-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(40, 50, 60, 0.07);
+}
+
+.tech-expertise-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.tech-expertise-icon svg,
+.tech-expertise-icon img {
+    width: 27px;
+    height: 27px;
+    display: block;
+    object-fit: contain;
+}
+
+.tech-expertise-card h4 {
+    margin: 0;
+    color: #202421;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tech-expertise-card p {
+    margin: -6px 0 0;
+    color: #666b64;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+/* =========================================
+   CARD COLORS
+========================================= */
+
+.tech-expertise-purple {
+    background: #faf6fd;
+    border-color: #e9dcef;
+}
+
+.tech-expertise-purple .tech-expertise-icon {
+    color: #8b45dc;
+}
+
+.tech-expertise-blue {
+    background: #f3f9fc;
+    border-color: #d6e9f1;
+}
+
+.tech-expertise-blue .tech-expertise-icon {
+    color: #0797c5;
+}
+
+.tech-expertise-orange {
+    background: #fffdf5;
+    border-color: #f1e9c7;
+}
+
+.tech-expertise-orange .tech-expertise-icon {
+    color: #dc8b18;
+}
+
+.tech-expertise-green {
+    background: #f1faf6;
+    border-color: #d1eee0;
+}
+
+.tech-expertise-green .tech-expertise-icon {
+    color: #159d72;
+}
+
+.tech-expertise-indigo {
+    background: #f5f4fc;
+    border-color: #e0ddf3;
+}
+
+.tech-expertise-indigo .tech-expertise-icon {
+    color: #5b55c9;
+}
+
+.tech-expertise-pink {
+    background: #fff5f7;
+    border-color: #f3dce4;
+}
+
+.tech-expertise-pink .tech-expertise-icon {
+    color: #d84b73;
+}
+
+/* =========================================
+   CONTENT ANIMATION
+========================================= */
+
+.tech-expertise-grid.tech-expertise-animate {
+    animation: techExpertiseFade 0.35s ease;
+}
+
+@keyframes techExpertiseFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .tech-expertise-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .tech-expertise-panel {
+        padding: 30px 22px;
+    }
+
+    .tech-expertise-card {
+        min-height: 130px;
+    }
+
+    .tech-expertise-tab {
+        font-size: 15px;
+    }
+
+    .tech-expertise-card h4 {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .tech-expertise-section {
+        padding: 0 18px 55px;
+    }
+
+    .tech-expertise-heading {
+        margin-bottom: 30px;
+    }
+
+    .tech-expertise-heading h2 {
+        font-size: 30px;
+    }
+
+    .tech-expertise-heading p {
+        font-size: 13px;
+    }
+
+    .tech-expertise-desktop-break {
+        display: none;
+    }
+
+    .tech-expertise-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tech-expertise-tabs {
+        flex-direction: row;
+        gap: 9px;
+        padding: 5px 0 12px;
+
+        overflow-x: auto;
+        white-space: nowrap;
+
+        scrollbar-width: none;
+    }
+
+    .tech-expertise-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tech-expertise-tab {
+        width: auto;
+        min-height: 42px;
+        flex-shrink: 0;
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .tech-expertise-panel {
+        min-height: auto;
+        padding: 25px 15px;
+        border-radius: 23px;
+    }
+
+    .tech-expertise-panel-header {
+        margin-bottom: 20px;
+    }
+
+    .tech-expertise-panel-title {
+        font-size: 18px;
+    }
+
+    .tech-expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tech-expertise-card {
+        min-height: 125px;
+        padding: 15px 8px;
+        gap: 9px;
+        border-radius: 14px;
+    }
+
+    .tech-expertise-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .tech-expertise-icon svg,
+    .tech-expertise-icon img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .tech-expertise-card h4 {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .tech-expertise-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .tech-expertise-heading h2 {
+        font-size: 27px;
+    }
+
+    .tech-expertise-card {
+        min-height: 115px;
+    }
+
+    .tech-expertise-card h4 {
+        font-size: 11px;
+    }
+
+}
+
 /* Keep active hero RAG chatbox unclipped */
 .hero.hero-new.home-bg.hero-chat-open {
     height: auto !important;
@@ -22274,3 +22727,4 @@ span {
         padding-left: 0;
     }
 }
+

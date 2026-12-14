@@ -322,8 +322,9 @@ export interface TechCategory {
   panelTitle?: string;
   technologies: {
     name: string;
-    shortCode: string;
+    shortCode?: string;
     accentColor: string;
+    logoSlug?: string;
   }[];
 }
 
