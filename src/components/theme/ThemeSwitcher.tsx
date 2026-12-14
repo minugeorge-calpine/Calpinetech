@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Palette, Sparkles, X, RotateCcw, Check } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 export function ThemeSwitcher() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const {
     activeTheme,
@@ -18,6 +20,10 @@ export function ThemeSwitcher() {
     setEnableDecorations,
     resetToConfigDefault,
   } = useTheme();
+
+  if (pathname === "/") {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 left-5 z-40">

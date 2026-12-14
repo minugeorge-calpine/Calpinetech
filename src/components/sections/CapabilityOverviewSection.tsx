@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { CapabilityOverviewSectionData } from "@/types/content";
@@ -17,6 +17,16 @@ const TECH_TINTS: Record<string, string> = {
   green: "bg-[#E2F5E7] text-[#166534]",
 };
 
+const LAB_TAG_CLASSES = ["tag-blue", "tag-peach", "tag-purple", "tag-pink"] as const;
+const ENG_TAG_CLASSES = [
+  "tag-blue",
+  "tag-peach",
+  "tag-purple",
+  "tag-pink",
+  "tag-orange",
+  "tag-cyan",
+] as const;
+
 export function CapabilityOverviewSection({
   data,
 }: {
@@ -27,10 +37,197 @@ export function CapabilityOverviewSection({
 
   const [selectedId, setSelectedId] = useState(data.items[0]?.id ?? "");
   const [stepIdx, setStepIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (data.variant !== "labs" || paused || data.items.length <= 1) return;
+    const timer = setInterval(() => {
+      setSelectedId((prev) => {
+        const idx = data.items.findIndex((i) => i.id === prev);
+        const nextIdx = (idx + 1) % data.items.length;
+        return data.items[nextIdx]?.id ?? prev;
+      });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [data.variant, data.items, paused]);
 
   const activeItem =
     data.items.find((item) => item.id === selectedId) ?? data.items[0];
   if (!activeItem) return null;
+
+  if (data.variant === "labs") {
+    return (
+      <section
+        id={data.id}
+        className="lab-innovation"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div className="lab-innovation-container">
+          {/* Left: Heading and tabs */}
+          <div className="lab-innovation-left">
+            <h2>
+              {data.headingLine1}
+              <br />
+              <span>{data.headingHighlight}</span>
+            </h2>
+
+            <div className="lab-tabs" role="tablist" aria-label="Lab innovation areas">
+              {data.items.map((item, idx) => {
+                const isSelected = item.id === activeItem.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    data-tab={idx}
+                    onClick={() => setSelectedId(item.id)}
+                    className={`lab-tab ${isSelected ? "active" : ""}`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Content card */}
+          <div className="lab-content-card" role="tabpanel">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="lab-content-image"
+              src={activeItem.image || "/assets/image/lab-section.png"}
+              alt={activeItem.imageAlt || activeItem.title}
+            />
+
+            <div className="lab-content-body">
+              <h3 className="lab-content-title">{activeItem.title}</h3>
+              <p className="lab-content-description">{activeItem.description}</p>
+
+              {activeItem.technologies && activeItem.technologies.length > 0 && (
+                <div className="lab-technology">
+                  <h4>Technologies</h4>
+                  <div className="lab-tags">
+                    {activeItem.technologies.map((tech, i) => (
+                      <span
+                        key={tech.label}
+                        className={`lab-tag ${LAB_TAG_CLASSES[i % LAB_TAG_CLASSES.length]}`}
+                      >
+                        {tech.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (data.variant === "engineering") {
+    const steps = activeItem.steps ?? [];
+    const activeStep = steps[stepIdx] ?? steps[0];
+    const displayTitle = activeStep?.title ?? activeItem.title;
+    const displayDescription = activeStep?.description ?? activeItem.description;
+    const displayTags =
+      activeStep?.tags ??
+      (activeItem.technologies ?? []).map((t) => t.label);
+
+    return (
+      <section id={data.id} className="capability-section">
+        <div className="capability-container">
+          {/* LEFT: CAPABILITY LIST */}
+          <div className="capability-left">
+            <h2>
+              {data.headingLine1} <br />
+              <span>{data.headingHighlight}</span>
+            </h2>
+            <div className="capability-list">
+              {data.items.map((item, idx) => {
+                const isSelected = item.id === activeItem.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-capability={idx}
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setSelectedId(item.id);
+                      setStepIdx(0);
+                    }}
+                    className={`capability-item ${isSelected ? "active" : ""}`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* RIGHT: DYNAMIC CONTENT CARD */}
+          <div className="capability-card" id="capabilityCard">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="capability-image"
+              id="capabilityImage"
+              src={activeItem.image || "/assets/image/cloude-img.png"}
+              alt={activeItem.imageAlt || activeItem.label}
+            />
+
+            {/* INNER TABS */}
+            {steps.length > 0 && (
+              <div className="capability-tabs" role="tablist">
+                {steps.map((st, idx) => {
+                  const isStepActive = idx === stepIdx;
+                  return (
+                    <button
+                      key={st.label}
+                      type="button"
+                      role="tab"
+                      aria-selected={isStepActive}
+                      data-step={idx}
+                      onClick={() => setStepIdx(idx)}
+                      className={`capability-tab ${isStepActive ? "active" : ""}`}
+                    >
+                      {st.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="capability-details" id="capabilityDetails">
+              <h3 id="capabilityTitle">{displayTitle}</h3>
+              <p id="capabilityDescription">{displayDescription}</p>
+              {activeItem.caseStudyLabel && activeItem.caseStudyHref && (
+                <Link href={activeItem.caseStudyHref}>
+                  {activeItem.caseStudyLabel}
+                </Link>
+              )}
+              {displayTags.length > 0 && (
+                <div className="capability-technologies">
+                  <h4>Technologies</h4>
+                  <div className="technology-tags" id="technologyTags">
+                    {displayTags.map((tag, i) => (
+                      <span
+                        key={tag}
+                        className={`tag ${ENG_TAG_CLASSES[i % ENG_TAG_CLASSES.length]}`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const hasSteps = Boolean(activeItem.steps && activeItem.steps.length > 0);
   const currentStep = hasSteps

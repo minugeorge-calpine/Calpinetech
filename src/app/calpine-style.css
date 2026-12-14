@@ -22128,10 +22128,15 @@ span {
     background: rgba(255, 255, 255, 0.85);
 }
 
-.tech-expertise-icon svg,
-.tech-expertise-icon img {
+.tech-expertise-icon svg {
     width: 27px;
     height: 27px;
+    display: block;
+}
+
+.tech-expertise-icon img {
+    width: 100%;
+    height: 100%;
     display: block;
     object-fit: contain;
 }
@@ -22344,10 +22349,14 @@ span {
         height: 42px;
     }
 
-    .tech-expertise-icon svg,
-    .tech-expertise-icon img {
+    .tech-expertise-icon svg {
         width: 24px;
         height: 24px;
+    }
+
+    .tech-expertise-icon img {
+        width: 100%;
+        height: 100%;
     }
 
     .tech-expertise-card h4 {
