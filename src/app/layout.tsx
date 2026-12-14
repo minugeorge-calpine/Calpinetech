@@ -9,7 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FestivalDecorationLayer } from "@/components/decorations/FestivalDecorationLayer";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
-import { AISearchAssistant } from "@/components/ai/AISearchAssistant";
+// import { AISearchAssistant } from "@/components/ai/AISearchAssistant";
 
 export const metadata: Metadata = {
   title: {
@@ -36,6 +36,7 @@ export default function RootLayout({
       lang="en"
       data-theme={initialThemeState.activeTheme.id}
       style={cssVars}
+      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,14 +50,17 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      <body
+        className="flex min-h-screen flex-col antialiased"
+        suppressHydrationWarning
+      >
         <ThemeProvider initialState={initialThemeState}>
           <FestivalDecorationLayer />
           <Header config={navConfig} />
           <main className="relative z-10 flex-1">{children}</main>
           <Footer config={navConfig} />
           <ThemeSwitcher />
-          <AISearchAssistant config={navConfig.aiAssistant} />
+          {/* <AISearchAssistant config={navConfig.aiAssistant} /> */}
         </ThemeProvider>
       </body>
     </html>

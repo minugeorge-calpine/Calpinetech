@@ -154,6 +154,34 @@ function CardIcon({ index, stroke }: { index: number; stroke: string }) {
   }
 }
 
+function TechLogo({
+  logoSlug,
+  name,
+  index,
+  stroke,
+}: {
+  logoSlug?: string;
+  name: string;
+  index: number;
+  stroke: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (!logoSlug || failed) {
+    return <CardIcon index={index} stroke={stroke} />;
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://cdn.simpleicons.org/${logoSlug}`}
+      alt={`${name} logo`}
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export function TechExpertiseSection({
   data,
 }: {
@@ -181,11 +209,11 @@ export function TechExpertiseSection({
         <p className="whitespace-pre-line">{data.subtitle}</p>
       </div>
 
-      <div className="intelligence-container">
-        <div className="intelligence-content">
-          {/* Left Tabs */}
+      <div className="tech-expertise-container">
+        <div className="tech-expertise-layout">
+          {/* LEFT TABS */}
           <div
-            className="intelligence-tabs"
+            className="tech-expertise-tabs"
             role="tablist"
             aria-label="Technology categories"
           >
@@ -197,40 +225,47 @@ export function TechExpertiseSection({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  data-tab={cat.id}
+                  data-tech-tab={cat.id}
                   onClick={() => setActiveCatId(cat.id)}
-                  className={`intelligence-tab ${isSelected ? "active" : ""}`}
+                  className={`tech-expertise-tab ${isSelected ? "active" : ""}`}
                 >
-                  <span className="tab-dot" />
+                  <span className="tech-expertise-dot" />
                   {cat.label}
                 </button>
               );
             })}
           </div>
 
-          {/* Right Panel */}
-          <div className="intelligence-panel" role="tabpanel">
-            <h3 className="intelligence-panel-title">
-              {activeCategory.panelTitle ?? activeCategory.label}
-            </h3>
+          {/* RIGHT CONTENT PANEL */}
+          <div className="tech-expertise-panel" role="tabpanel">
+            <div className="tech-expertise-panel-header">
+              <h3 className="tech-expertise-panel-title">
+                {activeCategory.panelTitle ?? activeCategory.label}
+              </h3>
+            </div>
 
             <div
-              className="intelligence-cards"
-              id="intelligenceCards"
+              className="tech-expertise-grid tech-expertise-animate"
+              id="techExpertiseGrid"
               key={activeCategory.id}
             >
               {activeCategory.technologies.map((tech, index) => {
                 const theme = CARD_THEMES[index % CARD_THEMES.length];
                 return (
                   <div
-                    key={tech.name}
-                    className={`intelligence-card ${theme.className}`}
+                    key={`${activeCategory.id}-${tech.name}`}
+                    className={`tech-expertise-card tech-expertise-${theme.className}`}
                   >
-                    <div className="intelligence-icon">
-                      <CardIcon index={index} stroke={theme.stroke} />
+                    <div className="tech-expertise-icon">
+                      <TechLogo
+                        logoSlug={tech.logoSlug}
+                        name={tech.name}
+                        index={index}
+                        stroke={theme.stroke}
+                      />
                     </div>
                     <h4>{tech.name}</h4>
-                    <p>{tech.shortCode}</p>
+                    {tech.shortCode && <p>{tech.shortCode}</p>}
                   </div>
                 );
               })}
