@@ -3,19 +3,57 @@
   "seo": {
     "title": "Engineering · Cloud & DevOps | Calpine Tech",
     "description": "Build a stronger foundation for what comes next. Explore Calpine Tech's Cloud & DevOps, App Development, Data Engineering, Data Science, AI/ML, and Agentic AI practices.",
-    "keywords": ["Cloud & DevOps", "Engineering", "Kubernetes", "CI/CD", "Infrastructure As Code"]
+    "keywords": [
+      "Cloud & DevOps",
+      "Engineering",
+      "Kubernetes",
+      "CI/CD",
+      "Infrastructure As Code"
+    ]
   },
   "sections": [
     {
       "id": "eng-hero",
       "type": "light-hero",
+      "variant": "engineering",
       "subTabs": [
-        { "id": "cloud-devops", "label": "Cloud & DevOps", "active": true },
-        { "id": "app-dev", "label": "App Development" },
-        { "id": "data-eng", "label": "Data Engineering" },
-        { "id": "data-sci", "label": "Data Science" },
-        { "id": "ai-ml", "label": "AI / ML / DL" },
-        { "id": "agentic-ai", "label": "Generative & Agentic AI" }
+        {
+          "id": "cloud-devops",
+          "label": "Cloud & DevOps",
+          "active": true,
+          "title": "Cloud & DevOps",
+          "description": "Build a stronger foundation for what comes next."
+        },
+        {
+          "id": "app-dev",
+          "label": "App Development",
+          "title": "App Development",
+          "description": "Create powerful applications built for people and business growth."
+        },
+        {
+          "id": "data-eng",
+          "label": "Data Engineering",
+          "title": "Data Engineering",
+          "description": "Turn complex data into a reliable foundation for smarter decisions."
+        },
+        {
+          "id": "data-sci",
+          "label": "Data Science",
+          "title": "Data Science",
+          "description": "Discover meaningful patterns and insights hidden in your data."
+        },
+        {
+          "id": "ai-ml",
+          "label": "AI / ML / DL",
+          "title": "AI / ML / DL",
+          "description": "Build intelligent solutions with machine learning and AI."
+        },
+        {
+          "id": "agentic-ai",
+          "label": "Generative & Agentic AI",
+          "title": "Generative & Agentic AI",
+          "description": "Transform workflows with generative AI and autonomous agents."
+        }
       ],
       "titleLine1": "Cloud & DevOps",
       "subtitle": "Build a stronger foundation for what comes next."
@@ -23,6 +61,7 @@
     {
       "id": "eng-capability",
       "type": "capability-overview",
+      "variant": "engineering",
       "headingLine1": "Capability",
       "headingHighlight": "Overview",
       "items": [
@@ -31,12 +70,27 @@
           "label": "Cloud Architecture & Migration",
           "title": "Built for reliable growth",
           "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "Cloud architecture and migration glassmorphic platform",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "Cloud architecture and infrastructure",
           "steps": [
-            { "label": "Understand", "title": "Built for reliable growth", "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems." },
-            { "label": "Assess", "title": "Audit workloads & readiness", "description": "Evaluate existing infrastructure, latency bottlenecks, compliance boundaries, and FinOps cost drivers before touching production." },
-            { "label": "Plan", "title": "Zero-downtime migration blueprint", "description": "Execute phased landing zones, automated IaC rollouts, and observable cutovers with verified rollback safety." }
+            {
+              "label": "Understand",
+              "title": "Built for reliable growth",
+              "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems.",
+              "tags": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "CI/CD"]
+            },
+            {
+              "label": "Assess",
+              "title": "Assess your cloud foundation",
+              "description": "Evaluate your existing infrastructure, workloads, security and scalability to identify opportunities for a more reliable cloud environment.",
+              "tags": ["AWS", "Azure", "GCP", "Security", "Networking"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan your cloud journey",
+              "description": "Build a practical migration roadmap with clear priorities, deployment milestones and a scalable architecture aligned with your business goals.",
+              "tags": ["Migration", "Architecture", "DevOps", "Cloud"]
+            }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
@@ -52,71 +106,181 @@
         {
           "id": "cicd-automation",
           "label": "CI/CD Automation",
-          "title": "Ship faster with automated quality gates",
-          "description": "Eliminate manual deployment friction with repeatable build, test, security scanning, and progressive rollout pipelines.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "CI/CD automation pipeline",
+          "title": "Deliver updates with confidence",
+          "description": "Streamline build, testing and deployment workflows to reduce manual effort and deliver software more consistently.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "CI/CD Automation",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Deliver updates with confidence",
+              "description": "Streamline build, testing and deployment workflows to reduce manual effort and deliver software more consistently.",
+              "tags": ["GitHub Actions", "Jenkins", "GitLab", "Docker"]
+            },
+            {
+              "label": "Assess",
+              "title": "Assess your delivery pipeline",
+              "description": "Identify bottlenecks in your existing release process, testing coverage and deployment practices.",
+              "tags": ["CI/CD", "Testing", "Git", "Automation"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan automated releases",
+              "description": "Create a repeatable delivery strategy with automated quality checks, deployment stages and rollback procedures.",
+              "tags": ["Pipelines", "DevOps", "Release", "QA"]
+            }
+          ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
             { "label": "GitHub Actions", "tint": "blue" },
-            { "label": "ArgoCD", "tint": "green" },
-            { "label": "GitLab CI", "tint": "apricot" },
-            { "label": "Docker", "tint": "sky" }
+            { "label": "Jenkins", "tint": "peach" },
+            { "label": "GitLab", "tint": "lavender" },
+            { "label": "Docker", "tint": "pink" }
           ]
         },
         {
           "id": "container-orch",
           "label": "Container Orchestration",
-          "title": "Resilient multi-region Kubernetes platforms",
-          "description": "Run mission-critical microservices with autoscaling, service meshes, policy-as-code, and zero-downtime rolling upgrades.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "Container orchestration",
+          "title": "Run applications consistently",
+          "description": "Package and orchestrate applications for consistent deployment, improved resource utilization and dependable operations.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "Container Orchestration",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Run applications consistently",
+              "description": "Package and orchestrate applications for consistent deployment, improved resource utilization and dependable operations.",
+              "tags": ["Docker", "Kubernetes", "Helm", "Cloud"]
+            },
+            {
+              "label": "Assess",
+              "title": "Evaluate container readiness",
+              "description": "Review application architecture, deployment requirements and operational needs before introducing container orchestration.",
+              "tags": ["Containers", "Kubernetes", "Security"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan orchestration at scale",
+              "description": "Design deployment, scaling, networking and monitoring practices that support your containerized workloads.",
+              "tags": ["Kubernetes", "Helm", "Scaling", "Monitoring"]
+            }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
           "technologies": [
-            { "label": "Kubernetes", "tint": "blue" },
+            { "label": "Docker", "tint": "blue" },
+            { "label": "Kubernetes", "tint": "peach" },
             { "label": "Helm", "tint": "lavender" },
-            { "label": "Istio", "tint": "sky" },
-            { "label": "EKS / GKE", "tint": "green" }
+            { "label": "Cloud", "tint": "pink" }
           ]
         },
         {
           "id": "iac",
           "label": "Infrastructure As Code",
-          "title": "Repeatable, version-controlled environments",
-          "description": "Codify every network, cluster, and IAM boundary so staging and production stay 100% consistent and auditable.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "Infrastructure as Code",
+          "title": "Build repeatable infrastructure",
+          "description": "Manage infrastructure through version-controlled configurations for consistent, auditable and repeatable environments.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "Infrastructure As Code",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Build repeatable infrastructure",
+              "description": "Manage infrastructure through version-controlled configurations for consistent, auditable and repeatable environments.",
+              "tags": ["Terraform", "Ansible", "CloudFormation", "Git"]
+            },
+            {
+              "label": "Assess",
+              "title": "Review infrastructure workflows",
+              "description": "Identify configuration drift, manual provisioning tasks and opportunities to standardize infrastructure management.",
+              "tags": ["IaC", "Terraform", "Security", "Automation"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan infrastructure automation",
+              "description": "Establish reusable modules, environment standards and deployment workflows that simplify ongoing maintenance.",
+              "tags": ["Terraform", "Modules", "DevOps", "Cloud"]
+            }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
           "technologies": [
-            { "label": "Terraform", "tint": "lavender" },
-            { "label": "Pulumi", "tint": "pink" },
-            { "label": "Ansible", "tint": "peach" }
+            { "label": "Terraform", "tint": "blue" },
+            { "label": "Ansible", "tint": "peach" },
+            { "label": "CloudFormation", "tint": "lavender" },
+            { "label": "Git", "tint": "pink" }
           ]
         },
         {
           "id": "monitoring",
           "label": "Monitoring & Reliability",
-          "title": "Full-stack observability & 99.98% uptime",
-          "description": "Unify metrics, logs, distributed traces, and SLO alerting so engineering teams catch anomalies before customers do.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "Monitoring and reliability",
+          "title": "Keep systems observable",
+          "description": "Improve visibility into application health and infrastructure performance with meaningful monitoring and alerting.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "Monitoring & Reliability",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Keep systems observable",
+              "description": "Improve visibility into application health and infrastructure performance with meaningful monitoring and alerting.",
+              "tags": ["Prometheus", "Grafana", "Logging", "Alerts"]
+            },
+            {
+              "label": "Assess",
+              "title": "Identify reliability gaps",
+              "description": "Review incident patterns, service availability, alert quality and recovery processes to uncover reliability risks.",
+              "tags": ["Observability", "SLOs", "Logs", "Metrics"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan resilient operations",
+              "description": "Define actionable monitoring, incident response and recovery practices that help teams maintain dependable services.",
+              "tags": ["Reliability", "Monitoring", "Recovery", "SRE"]
+            }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
           "technologies": [
-            { "label": "OpenTelemetry", "tint": "sky" },
-            { "label": "Prometheus", "tint": "apricot" },
+            { "label": "Prometheus", "tint": "blue" },
             { "label": "Grafana", "tint": "peach" },
-            { "label": "Datadog", "tint": "lavender" }
+            { "label": "Logging", "tint": "lavender" },
+            { "label": "Alerts", "tint": "pink" }
           ]
         },
         {
           "id": "cost-opt",
           "label": "Cost Optimisation",
-          "title": "FinOps clarity without sacrificing performance",
-          "description": "Right-size compute clusters, automate non-prod schedules, and track unit economics across every cloud workload.",
-          "image": "/images/eng-cloud.svg",
-          "imageAlt": "Cloud FinOps cost optimization",
+          "title": "Make cloud spending count",
+          "description": "Identify unnecessary cloud expenditure and improve resource utilization without compromising application performance.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "Cost Optimisation",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Make cloud spending count",
+              "description": "Identify unnecessary cloud expenditure and improve resource utilization without compromising application performance.",
+              "tags": ["AWS", "Azure", "FinOps", "Analytics"]
+            },
+            {
+              "label": "Assess",
+              "title": "Assess resource utilisation",
+              "description": "Review usage patterns, compute capacity, storage and spending trends to identify optimization opportunities.",
+              "tags": ["Cost Analysis", "Cloud", "Usage", "FinOps"]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan sustainable savings",
+              "description": "Prioritize cost improvements with clear ownership, practical actions and ongoing spending visibility.",
+              "tags": ["Budgets", "FinOps", "Governance", "Reports"]
+            }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
           "technologies": [
-            { "label": "AWS Cost Explorer", "tint": "apricot" },
-            { "label": "Kubecost", "tint": "green" },
-            { "label": "FinOps", "tint": "blue" }
+            { "label": "AWS", "tint": "blue" },
+            { "label": "Azure", "tint": "peach" },
+            { "label": "FinOps", "tint": "lavender" },
+            { "label": "Analytics", "tint": "pink" }
           ]
         }
       ]
@@ -130,30 +294,31 @@
           "titleLine1": "Simpler Releases",
           "titleLine2": "Stronger Systems",
           "description": "Connect your infrastructure, delivery pipelines and monitoring.",
-          "image": "/images/eng-devops-banner.svg",
-          "alt": "Connected infrastructure, delivery pipelines and monitoring"
+          "image": "/assets/image/engineering.png",
+          "alt": "Cloud infrastructure and DevOps systems"
         },
         {
           "id": "slide-2",
-          "titleLine1": "Automated Scale",
-          "titleLine2": "Predictable Costs",
-          "description": "Elastic Kubernetes clusters tuned with FinOps visibility from day one.",
-          "image": "/images/eng-devops-banner.svg",
-          "alt": "Elastic Kubernetes scaling"
+          "titleLine1": "Build Faster",
+          "titleLine2": "Scale Smarter",
+          "description": "Streamline development workflows and build scalable, reliable applications.",
+          "image": "/assets/image/enterprise-cloude.png",
+          "alt": "Automated software deployment"
         },
         {
           "id": "slide-3",
-          "titleLine1": "Security Baked In",
-          "titleLine2": "Zero Surprises",
-          "description": "Every commit passes automated SAST, DAST, and policy-as-code gates.",
-          "image": "/images/eng-devops-banner.svg",
-          "alt": "DevSecOps compliance automation"
+          "titleLine1": "Reliable Systems",
+          "titleLine2": "Built for Growth",
+          "description": "Improve system visibility, performance and reliability with intelligent monitoring.",
+          "image": "/assets/image/productmonit.png",
+          "alt": "System monitoring and performance analytics"
         }
       ]
     },
     {
       "id": "eng-faq",
       "type": "split-faq",
+      "variant": "engineering",
       "titleLine1": "A Little Clarity",
       "titleHighlight": "Before We Begin.",
       "subtitle": "Have a specific challenge? Let's talk.",
@@ -161,40 +326,40 @@
         {
           "id": "ef-1",
           "question": "Can you modernise our existing infrastructure?",
-          "answer": "Yes. We assess your current cloud or on-premise footprint and execute incremental, zero-downtime modernization using Infrastructure as Code and containerized workloads."
+          "answer": "Yes. We assess your existing systems and create a practical modernisation plan that improves performance, reliability and scalability."
         },
         {
           "id": "ef-2",
           "question": "Which cloud platforms do you support?",
-          "answer": "Our certified architects deliver across AWS, Microsoft Azure, Google Cloud Platform (GCP), and hybrid Kubernetes environments."
+          "answer": "We can help with cloud environments built around AWS, Microsoft Azure and Google Cloud Platform, depending on your project requirements."
         },
         {
           "id": "ef-3",
           "question": "Can you work with our internal team?",
-          "answer": "Absolutely. We embed directly alongside your engineering and SRE teams, transferring full ownership, runbooks, and IaC repositories."
+          "answer": "Absolutely. We collaborate with your existing team, align with your workflows and support knowledge sharing throughout the project."
         },
         {
           "id": "ef-4",
           "question": "How do you approach cloud migration?",
-          "answer": "We follow a phased Understand → Assess → Plan → Migrate methodology with automated regression testing and verified cutover rollbacks."
+          "answer": "We begin with an infrastructure assessment, define a migration roadmap, and plan the transition to minimise disruption and risk."
         },
         {
           "id": "ef-5",
           "question": "What happens after deployment?",
-          "answer": "We offer optional 24/7 Managed SRE, observability dashboards, continuous FinOps tuning, and SLA-backed incident response."
+          "answer": "We can support monitoring, optimisation, troubleshooting and ongoing improvements to help keep your systems reliable."
         }
       ]
     },
     {
       "id": "eng-cta",
       "type": "split-cta",
-      "titleLine1": "Let's Build",
-      "titleLine2": "Something",
+      "titleLine1": "Let's Build Something",
+      "titleLine2": "",
       "titleHighlight": "Better",
       "cardEyebrow": "READY TO START?",
       "cardTitle": "Join thousands of businesses powering their future with Calpine.",
       "cta": {
-        "label": "Let's connect",
+        "label": "Let’s connect",
         "href": "/contact",
         "variant": "primary"
       }

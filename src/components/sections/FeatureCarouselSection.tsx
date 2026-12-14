@@ -1,85 +1,86 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { FeatureCarouselSectionData } from "@/types/content";
-import { SafeImage } from "@/components/ui/SafeImage";
 
 export function FeatureCarouselSection({
   data,
 }: {
   data: FeatureCarouselSectionData;
 }) {
-  const [index, setIndex] = useState(0);
-  if (!data.slides || data.slides.length === 0) return null;
+  const [current, setCurrent] = useState(0);
+  const total = data.slides.length;
+  if (total === 0) return null;
 
-  const current = data.slides[index] ?? data.slides[0];
-  const prev = () =>
-    setIndex((i) => (i === 0 ? data.slides.length - 1 : i - 1));
-  const next = () =>
-    setIndex((i) => (i === data.slides.length - 1 ? 0 : i + 1));
+  const prev = () => setCurrent((i) => (i - 1 + total) % total);
+  const next = () => setCurrent((i) => (i + 1) % total);
+
+  const countText = `${String(current + 1).padStart(2, "0")} / ${String(
+    total
+  ).padStart(2, "0")}`;
+  const fillWidth = `${((current + 1) / total) * 100}%`;
 
   return (
-    <section id={data.id} className="bg-[var(--theme-bg)] py-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-[#D8EDE0] bg-gradient-to-r from-[#E6F5EA] via-[#EDF8F1] to-[#E1F3E7] p-8 sm:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <h2
-                className="text-3xl font-normal leading-tight text-[#111827] sm:text-4xl"
-                style={{ fontFamily: "var(--theme-heading-font)" }}
+    <section id={data.id} className="engineering-feature-section">
+      <div className="engineering-feature-container">
+        <div className="engineering-feature-card">
+          {data.slides.map((slide, idx) => {
+            const isActive = idx === current;
+            return (
+              <div
+                key={slide.id}
+                className={`engineering-feature-slide ${
+                  isActive ? "active" : ""
+                }`}
+                aria-hidden={!isActive}
               >
-                {current.titleLine1}
-                <br />
-                {current.titleLine2}
-              </h2>
-              <p className="mt-3 max-w-md text-xs leading-relaxed text-[#4B6358] sm:text-sm">
-                {current.description}
-              </p>
-            </div>
-            <div className="flex justify-center md:col-span-6 md:justify-end">
-              <SafeImage
-                src={current.image}
-                alt={current.alt}
-                className="h-36 w-auto object-contain"
-              />
-            </div>
-          </div>
+                <div className="engineering-feature-content">
+                  <h2>
+                    {slide.titleLine1}
+                    <br />
+                    {slide.titleLine2}
+                  </h2>
+                  <p>{slide.description}</p>
+                </div>
+
+                <div className="engineering-feature-image">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={slide.image} alt={slide.alt} />
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Bottom Progress & Controls */}
-        <div className="mt-4 flex items-center justify-between">
-          <div className="flex items-center gap-3 text-[11px] font-medium text-[#4B6358]">
-            <span>
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(data.slides.length).padStart(2, "0")}
-            </span>
-            <div className="h-1 w-20 overflow-hidden rounded-full bg-[#DCEAE0]">
-              <div
-                className="h-full rounded-full bg-[#0E7A4B] transition-all"
-                style={{
-                  width: `${((index + 1) / data.slides.length) * 100}%`,
-                }}
+        {/* Carousel Controls */}
+        <div className="engineering-feature-controls">
+          <div className="engineering-feature-progress">
+            <span className="engineering-feature-count">{countText}</span>
+            <div className="engineering-feature-track">
+              <span
+                className="engineering-feature-fill"
+                style={{ width: fillWidth }}
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="engineering-feature-arrows">
             <button
+              className="engineering-feature-prev"
               type="button"
-              onClick={prev}
               aria-label="Previous slide"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8EAE0] bg-white text-[#1F2937] hover:border-[#0E7A4B] hover:text-[#0E7A4B]"
+              onClick={prev}
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              ←
             </button>
+
             <button
+              className="engineering-feature-next"
               type="button"
-              onClick={next}
               aria-label="Next slide"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8EAE0] bg-white text-[#1F2937] hover:border-[#0E7A4B] hover:text-[#0E7A4B]"
+              onClick={next}
             >
-              <ArrowRight className="h-3.5 w-3.5" />
+              →
             </button>
           </div>
         </div>

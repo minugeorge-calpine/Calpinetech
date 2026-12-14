@@ -1,24 +1,138 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ChevronRight,
-  CheckCircle2,
-  ArrowUpRight,
-  ArrowRight,
-} from "lucide-react";
 import type { ConsultingHubSectionData } from "@/types/content";
-import { DynamicIcon } from "@/components/ui/Icon";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
-const STEP_TINTS = {
-  peach: { bg: "#FFF2EB", icon: "#EA580C" },
-  blue: { bg: "#EBF3FF", icon: "#2563EB" },
-  sky: { bg: "#E8F9F8", icon: "#0891B2" },
-  green: { bg: "#EDF9EE", icon: "#16A34A" },
+const BENEFIT_ICON_CLASSES = ["icon-blue", "icon-orange", "icon-green"] as const;
+
+const PROCESS_CARD_CLASSES: Record<string, string> = {
+  peach: "understand-card",
+  blue: "prioritize-card",
+  sky: "validate-card",
+  green: "plan-card",
 };
+
+function BenefitSvg({ index }: { index: number }) {
+  switch (index % 3) {
+    case 0:
+      return (
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M20 5.5H28L29.3 10.1C30.5 10.5 31.7 11 32.8 11.7L37.2 9.8L41.2 16.7L37.6 20C37.9 21.3 38 22.6 38 24C38 25.4 37.9 26.7 37.6 28L41.2 31.3L37.2 38.2L32.8 36.3C31.7 37 30.5 37.5 29.3 37.9L28 42.5H20L18.7 37.9C17.5 37.5 16.3 37 15.2 36.3L10.8 38.2L6.8 31.3L10.4 28C10.1 26.7 10 25.4 10 24C10 22.6 10.1 21.3 10.4 20L6.8 16.7L10.8 9.8L15.2 11.7C16.3 11 17.5 10.5 18.7 10.1Z"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            transform="translate(2 0) scale(.92)"
+          />
+          <circle cx="24" cy="24" r="7" stroke="currentColor" strokeWidth="2.4" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="7" y="23" width="8" height="18" rx="1.5" stroke="currentColor" strokeWidth="2.5" />
+          <rect x="20" y="7" width="8" height="34" rx="1.5" stroke="currentColor" strokeWidth="2.5" />
+          <rect x="33" y="18" width="8" height="23" rx="1.5" stroke="currentColor" strokeWidth="2.5" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="17" stroke="currentColor" strokeWidth="2.5" />
+          <circle cx="24" cy="24" r="10" stroke="currentColor" strokeWidth="2.5" />
+          <circle cx="24" cy="24" r="3" stroke="currentColor" strokeWidth="2.5" />
+        </svg>
+      );
+  }
+}
+
+function IndustrySvg({ index }: { index: number }) {
+  switch (index % 3) {
+    case 0:
+      return (
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M27 30L15 17M27 30L43 12M27 30L51 33M27 30L14 46M27 30L44 51" />
+            <circle cx="27" cy="30" r="7" />
+            <circle cx="12" cy="14" r="5" />
+            <circle cx="45" cy="9" r="4" />
+            <circle cx="54" cy="33" r="3" />
+            <circle cx="12" cy="49" r="4" />
+            <circle cx="46" cy="54" r="3" />
+          </g>
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M27 6H37L39 13C41 13.7 43 14.6 44.7 15.8L51 13L56 22L51 27C51.5 29 51.5 31 51 33L56 38L51 47L44.7 44.2C43 45.4 41 46.3 39 47L37 54H27L25 47C23 46.3 21 45.4 19.3 44.2L13 47L8 38L13 33C12.5 31 12.5 29 13 27L8 22L13 13L19.3 15.8C21 14.6 23 13.7 25 13Z" />
+            <circle cx="32" cy="30" r="9" />
+          </g>
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 11H17L22 43H47C49 43 50 42 51 40L56 24H20" />
+            <circle cx="25" cy="52" r="2" />
+            <circle cx="47" cy="52" r="2" />
+          </g>
+        </svg>
+      );
+  }
+}
+
+function ProcessSvg({ index }: { index: number }) {
+  switch (index % 4) {
+    case 0:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="13" cy="13" r="9" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M20 20L28 28" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 4L27 10L16 16L5 10L16 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M5 15L16 21L27 15" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M5 20L16 26L27 20" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="5" y="4" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="10" y="9" width="18" height="19" rx="3" fill="#E9FCF4" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M15 18L18 21L23 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="7" y="4" width="18" height="15" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M16 19V25M9 25H23" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="16" cy="25" r="3" fill="#F3FCE9" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+  }
+}
+
+function renderWithBreaks(text: string, brClassName?: string) {
+  const lines = text.split("\n");
+  return lines.map((line, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <br className={brClassName} />}
+      {line}
+    </React.Fragment>
+  ));
+}
 
 export function ConsultingHubSection({
   data,
@@ -30,6 +144,14 @@ export function ConsultingHubSection({
 
   const [activeTabId, setActiveTabId] = useState(data.tabs[0]?.id ?? "");
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [isSticky, setIsSticky] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [wrapperMinHeight, setWrapperMinHeight] = useState<number | undefined>(
+    undefined
+  );
+
+  const tabsWrapperRef = useRef<HTMLDivElement>(null);
+  const tabsBarRef = useRef<HTMLDivElement>(null);
 
   // Sync with ?tab=... query parameter on mount / navigation
   useEffect(() => {
@@ -41,6 +163,46 @@ export function ConsultingHubSection({
       setActiveServiceIdx(0);
     }
   }, [data.tabs]);
+
+  // Sticky consulting hero tabs matching consulting.html
+  useEffect(() => {
+    const wrapper = tabsWrapperRef.current;
+    const tabsEl = tabsBarRef.current;
+    if (!wrapper || !tabsEl) return;
+
+    const stickyTop = 125;
+    let lastScrollY = window.scrollY;
+
+    const updateHeight = () => {
+      setWrapperMinHeight(tabsEl.offsetHeight);
+    };
+    updateHeight();
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const wrapperTop = wrapper.getBoundingClientRect().top;
+
+      if (wrapperTop >= stickyTop || currentScrollY <= 0) {
+        setIsSticky(false);
+        setIsHidden(false);
+      } else if (currentScrollY > lastScrollY) {
+        setIsSticky(true);
+        setIsHidden(false);
+      } else if (currentScrollY < lastScrollY) {
+        setIsHidden((prev) => (isSticky ? true : prev));
+      }
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("resize", updateHeight);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("resize", updateHeight);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isSticky]);
 
   const activeTab =
     data.tabs.find((t) => t.id === activeTabId) ?? data.tabs[0];
@@ -62,21 +224,33 @@ export function ConsultingHubSection({
 
   return (
     <div id={data.id}>
-      {/* 1. Light Emerald Glow Hero + Practice Pill Tabs */}
+      {/* 1. Consulting Hero + Practice Tabs (consulting.html) */}
       <section
-        className="relative overflow-hidden pb-14 pt-32 sm:pb-18 sm:pt-36"
-        style={{
-          background: isDefaultEmerald
-            ? "radial-gradient(ellipse 80% 55% at 50% 0%, #CFF1D9 0%, #E9F7EE 45%, #F5FAF6 100%)"
-            : "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
-        }}
+        className="consulting-hero"
+        style={
+          !isDefaultEmerald
+            ? {
+              background:
+                "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
+            }
+            : undefined
+        }
       >
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-10 flex justify-center">
+        <div className="consulting-hero-main">
+          <div
+            ref={tabsWrapperRef}
+            className="consulting-tabs-scroll-wrapper"
+            style={
+              wrapperMinHeight ? { minHeight: `${wrapperMinHeight}px` } : undefined
+            }
+          >
             <div
+              ref={tabsBarRef}
+              id="consultingHeroTabs"
               role="tablist"
               aria-label="Consulting Practices"
-              className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#DCEEE2] bg-white/90 p-1.5 shadow-xs backdrop-blur-sm"
+              className={`consulting-hero-tabs ${isSticky ? "is-sticky" : ""} ${isHidden ? "is-hidden" : ""
+                }`}
             >
               {data.tabs.map((tab) => {
                 const selected = tab.id === activeTab.id;
@@ -87,11 +261,7 @@ export function ConsultingHubSection({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => switchTab(tab.id)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
-                      selected
-                        ? "bg-[#E2F5E7] font-semibold text-[#0E7A4B]"
-                        : "text-[#4B5563] hover:text-[#111827]"
-                    }`}
+                    className={`consulting-hero-tab ${selected ? "active" : ""}`}
                   >
                     {tab.tabLabel}
                   </button>
@@ -100,344 +270,216 @@ export function ConsultingHubSection({
             </div>
           </div>
 
-          <h1
-            className="text-4xl font-normal leading-[1.15] tracking-tight text-[#111827] sm:text-5xl lg:text-[54px]"
-            style={{ fontFamily: "var(--theme-heading-font)" }}
-          >
-            <span>{activeTab.hero.titlePrefix} </span>
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage: isDefaultEmerald
-                  ? "linear-gradient(90deg, #42B862 0%, #27B1B7 100%)"
-                  : "linear-gradient(90deg, var(--theme-primary), var(--theme-accent))",
-              }}
-            >
-              {activeTab.hero.titleHighlight}
-            </span>
-            {activeTab.hero.titleSuffix && (
-              <span> {activeTab.hero.titleSuffix}</span>
-            )}
+          <h1 className="consulting-hero-title">
+            {activeTab.hero.titlePrefix}
+            {!activeTab.hero.titleLine2 && (
+              <br className="consulting-hero-break" />
+            )}{" "}
+            <span>{activeTab.hero.titleHighlight}</span>
+            {activeTab.hero.titleSuffix && ` ${activeTab.hero.titleSuffix}`}
             {activeTab.hero.titleLine2 && (
               <>
-                <br />
-                <span>{activeTab.hero.titleLine2}</span>
+                <br className="consulting-hero-break" />
+                {activeTab.hero.titleLine2}
               </>
             )}
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
-            {activeTab.hero.description}
+          <p className="consulting-hero-description">
+            {renderWithBreaks(activeTab.hero.description, "consulting-hero-break")}
           </p>
         </div>
       </section>
 
-      {/* 2. Three Key Benefits */}
-      <section className="bg-[var(--theme-bg)] py-10">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-            {activeTab.benefits.map((benefit) => (
-              <div key={benefit.id} className="flex flex-col items-start">
-                <div
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-xs"
-                  style={{ color: benefit.iconColor }}
-                >
-                  <DynamicIcon name={benefit.icon} className="h-4 w-4" />
-                </div>
-                <h2 className="mt-4 text-sm font-bold text-[#111827]">
-                  {benefit.title}
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
-                  {benefit.description}
-                </p>
+      {/* 2. Consulting Benefits Section */}
+      <section className="consulting-benefits">
+        <div className="consulting-benefits-container">
+          {activeTab.benefits.map((benefit, idx) => (
+            <article key={benefit.id} className="consulting-benefit-card">
+              <div
+                className={`consulting-benefit-icon ${BENEFIT_ICON_CLASSES[idx % BENEFIT_ICON_CLASSES.length]
+                  }`}
+              >
+                <BenefitSvg index={idx} />
               </div>
-            ))}
-          </div>
+              <h3>{renderWithBreaks(benefit.title)}</h3>
+              <p>{renderWithBreaks(benefit.description, "benefit-break")}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* 3. Interactive Consulting Services Overview */}
-      <section className="bg-[var(--theme-bg)] py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            {/* Left List */}
-            <div className="lg:col-span-5">
-              <h2
-                className="text-3xl font-normal leading-snug text-[#111827] sm:text-4xl"
-                style={{ fontFamily: "var(--theme-heading-font)" }}
-              >
+      {/* 3. Tabbed Consulting Services Section */}
+      <section className="ai-services-section" id="ai-consulting">
+        <div className="ai-services-container">
+          {/* LEFT: SERVICE TABS */}
+          <div className="ai-services-left">
+            <div className="ai-services-heading">
+              <h2>
                 {activeTab.servicesHeadingLine1}
                 <br />
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage: isDefaultEmerald
-                      ? "linear-gradient(90deg, #42B862 0%, #27B1B7 100%)"
-                      : "linear-gradient(90deg, var(--theme-primary), var(--theme-accent))",
-                  }}
-                >
-                  {activeTab.servicesHeadingHighlight}
-                </span>
+                <span>{activeTab.servicesHeadingHighlight}</span>
               </h2>
-              <p className="mt-2.5 text-xs text-[#4B5563] sm:text-sm">
-                {activeTab.servicesSubtitle}
-              </p>
-
-              <div className="mt-8 divide-y divide-[#E2ECE5]">
-                {activeTab.services.map((svc, idx) => {
-                  const selected = idx === activeServiceIdx;
-                  return (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      onClick={() => setActiveServiceIdx(idx)}
-                      className={`flex w-full items-center justify-between py-3.5 text-left text-sm transition-colors ${
-                        selected
-                          ? "font-semibold text-[#0E7A4B]"
-                          : "font-medium text-[#1F2937] hover:text-[#0E7A4B]"
-                      }`}
-                    >
-                      <span>
-                        <span className="mr-2 font-mono text-xs opacity-60">
-                          {svc.number}
-                        </span>
-                        {svc.title}
-                      </span>
-                      {selected && (
-                        <ChevronRight className="h-4 w-4 shrink-0 text-[#0E7A4B]" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              <p>{activeTab.servicesSubtitle}</p>
             </div>
 
-            {/* Right Detail Card */}
-            {activeService && (
-              <div className="lg:col-span-7">
-                <div className="overflow-hidden rounded-3xl border border-[#DCEAE0] bg-white p-6 shadow-xs sm:p-7">
-                  <div className="overflow-hidden rounded-2xl">
-                    <SafeImage
-                      src={activeService.image}
-                      alt={activeService.imageAlt}
-                      className="h-44 w-full object-cover sm:h-52"
-                    />
-                  </div>
-
-                  <div className="mt-6 space-y-4">
-                    {activeService.steps.map((step) => (
-                      <div key={step.heading}>
-                        <h3 className="text-xs font-bold text-[#111827] sm:text-sm">
-                          {step.heading}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
-                          {step.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 rounded-xl border border-[#E2EFE6] bg-[#F5FAF7] p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0E7A4B]">
-                      What You Take Away
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#1F2937] sm:text-sm">
-                      {activeService.takeaway}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Dark Industry Applications Band */}
-      <section className="relative overflow-hidden bg-[#061816] py-20 text-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2
-              className="text-3xl font-normal leading-tight text-white sm:text-4xl"
-              style={{ fontFamily: "var(--theme-heading-font)" }}
+            <div
+              className="ai-services-tabs"
+              role="tablist"
+              aria-label={`${activeTab.tabLabel} services`}
             >
-              {activeTab.industries.titlePrefix}{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #74E39A 0%, #5CD4C8 100%)",
-                }}
-              >
-                {activeTab.industries.titleHighlight}
-              </span>{" "}
-              {activeTab.industries.titleSuffix}
-            </h2>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {activeTab.industries.cards.map((card) => (
-              <div
-                key={card.id}
-                className="flex flex-col justify-between rounded-2xl border border-emerald-400/15 bg-[#0C241E]/80 p-7 transition-colors hover:border-emerald-400/35"
-              >
-                <div>
-                  <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-400/10 text-[#6BE5C8]">
-                    <DynamicIcon name={card.icon} className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-base font-semibold text-white">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-emerald-100/75">
-                    {card.description}
-                  </p>
-                </div>
-                <div className="mt-6 pt-2">
-                  <Link
-                    href="/products"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#7CE5A8] hover:underline"
-                  >
-                    <span>View Case Study</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Process Roadmap + What You'll Take Away */}
-      <section className="bg-[var(--theme-bg)] py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2
-              className="text-3xl font-normal text-[#111827] sm:text-4xl"
-              style={{ fontFamily: "var(--theme-heading-font)" }}
-            >
-              {activeTab.process.titlePrefix}{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: isDefaultEmerald
-                    ? "linear-gradient(90deg, #42B862 0%, #27B1B7 100%)"
-                    : "linear-gradient(90deg, var(--theme-primary), var(--theme-accent))",
-                }}
-              >
-                {activeTab.process.titleHighlight}
-              </span>
-              {activeTab.process.titleSuffix && (
-                <span> {activeTab.process.titleSuffix}</span>
-              )}
-            </h2>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              {activeTab.process.steps.map((step) => {
-                const tint = STEP_TINTS[step.tint] ?? STEP_TINTS.green;
+              {activeTab.services.map((svc, idx) => {
+                const selected = idx === activeServiceIdx;
                 return (
-                  <div
-                    key={step.id}
-                    className="rounded-2xl p-6"
-                    style={{ backgroundColor: tint.bg }}
+                  <button
+                    key={svc.id}
+                    id={`service-tab-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls="service-panel"
+                    onClick={() => setActiveServiceIdx(idx)}
+                    className={`ai-service-tab ${selected ? "active" : ""}`}
                   >
-                    <div style={{ color: tint.icon }}>
-                      <DynamicIcon name={step.icon} className="h-4 w-4" />
-                    </div>
-                    <h3 className="mt-4 text-sm font-bold text-[#111827]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
-                      {step.description}
-                    </p>
-                  </div>
+                    <span>{svc.title}</span>
+                    <span className="ai-tab-arrow">↗</span>
+                  </button>
                 );
               })}
             </div>
+          </div>
 
-            <div className="rounded-2xl border border-[#DCEAE0] bg-white p-7 shadow-xs lg:col-span-5">
-              <h3 className="text-sm font-bold text-[#111827]">
-                {activeTab.process.takeawaysTitle}
-              </h3>
-              <ul className="mt-5 space-y-3.5">
+          {/* RIGHT: DYNAMIC SERVICE CONTENT */}
+          {activeService && (
+            <div className="ai-services-right">
+              <article
+                className="ai-service-panel"
+                id="service-panel"
+                role="tabpanel"
+                aria-labelledby={`service-tab-${activeServiceIdx}`}
+                key={`${activeTab.id}-${activeService.id}`}
+              >
+                <div className="ai-service-image">
+                  <SafeImage
+                    src={activeService.image}
+                    alt={activeService.imageAlt}
+                  />
+                </div>
+
+                <div className="ai-service-details" id="aiServiceDetails">
+                  {activeService.steps.map((step) => (
+                    <div key={step.heading} className="ai-service-step">
+                      <h3>{step.heading}</h3>
+                      <p>{step.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="ai-service-takeaway">
+                  <span>WHAT YOU TAKE AWAY</span>
+                  <p id="aiServiceTakeaway">{activeService.takeaway}</p>
+                </div>
+              </article>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4. Dark Industry Use Cases Section */}
+      <section className="ai-industry-section" id="ai-industries">
+        <div className="ai-industry-container">
+          <h2 className="ai-industry-heading">
+            {activeTab.industries.titlePrefix}{" "}
+            <span>{activeTab.industries.titleHighlight}</span>{" "}
+            {activeTab.industries.titleSuffix}
+          </h2>
+
+          <div className="ai-industry-grid">
+            {activeTab.industries.cards.map((card, idx) => (
+              <article key={card.id} className="ai-industry-card">
+                <div className="ai-industry-icon">
+                  <IndustrySvg index={idx} />
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+                <Link href="/products" className="ai-industry-link">
+                  View Case study <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. A Clear Way Forward Section */}
+      <section className="clear-way-section">
+        <div className="clear-way-container">
+          <h2 className="clear-way-heading">
+            {activeTab.process.titlePrefix}{" "}
+            <span>{activeTab.process.titleHighlight}</span>
+            {activeTab.process.titleSuffix &&
+              ` ${activeTab.process.titleSuffix}`}
+          </h2>
+
+          <div className="clear-way-content">
+            {/* LEFT: PROCESS CARDS */}
+            <div className="clear-way-steps">
+              {activeTab.process.steps.map((step, idx) => (
+                <article
+                  key={step.id}
+                  className={`clear-way-card ${PROCESS_CARD_CLASSES[step.tint] ?? "plan-card"
+                    }`}
+                >
+                  <div className="clear-way-icon">
+                    <ProcessSvg index={idx} />
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p className="whitespace-pre-line">{step.description}</p>
+                </article>
+              ))}
+            </div>
+
+            {/* RIGHT: TAKEAWAYS */}
+            <aside className="clear-way-takeaways">
+              <h3>{activeTab.process.takeawaysTitle}</h3>
+              <ul>
                 {activeTab.process.takeaways.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-xs text-[#374151] sm:text-sm"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#42B862]" />
+                  <li key={item}>
+                    <span className="takeaway-check">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* 6. Hardware Consulting Banner + Related Consulting */}
-      <section className="bg-[var(--theme-bg)] py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          {data.hardwareBanner && (
-            <Link
-              href={data.hardwareBanner.href}
-              className="group block rounded-3xl border border-[#CFEBF5] bg-[#E8F8FC] p-7 transition-shadow hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-sm font-bold text-[#0F172A] sm:text-base">
-                    {data.hardwareBanner.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#475569]">
-                    {data.hardwareBanner.subtitle}
-                  </p>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#0284C7] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {data.hardwareBanner.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#BDE4F2] bg-white/80 px-3 py-1 text-[11px] font-medium text-[#1E3A5F]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          )}
-
-          <div className="mt-14">
-            <h2
-              className="text-center text-2xl font-normal text-[#111827] sm:text-3xl"
-              style={{ fontFamily: "var(--theme-heading-font)" }}
-            >
-              Related Consulting
-            </h2>
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {/* 6. Related Consulting Section */}
+      {activeTab.relatedTabs.length > 0 && (
+        <section className="related-consulting-section">
+          <div className="related-consulting-container">
+            <h2 className="related-consulting-heading">Related Consulting</h2>
+            <div className="related-consulting-grid">
               {activeTab.relatedTabs.map((rel) => (
                 <button
                   key={rel.tabId}
                   type="button"
                   onClick={() => switchTab(rel.tabId)}
-                  className="group rounded-2xl border border-[#DCEAE0] bg-white p-6 text-left shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#0E7A4B]/40 hover:shadow-sm"
+                  className="related-consulting-card"
+                  style={{ textAlign: "left", cursor: "pointer" }}
                 >
-                  <h3 className="text-sm font-bold text-[#111827]">
-                    {rel.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
-                    {rel.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E7A4B] group-hover:underline">
-                    <span>{rel.linkLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                  <h3>{rel.title}</h3>
+                  <p>{rel.description}</p>
+                  <span className="related-consulting-link">
+                    {rel.linkLabel} <span aria-hidden="true">→</span>
                   </span>
                 </button>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

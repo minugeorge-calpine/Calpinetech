@@ -103,8 +103,7 @@
           "decorationImage": "/assets/image/digital-marketing-bg.svg",
           "decorationClass": "marketing-decoration",
           "cardClass": "card-marketing",
-          "tint": "pink",
-          "href": "/consulting?tab=digital-marketing"
+          "tint": "pink"
         }
       ]
     },
@@ -177,32 +176,32 @@
           "technologies": [
             {
               "name": "React Native",
-              "logoSlug": "react",
+              "iconImage": "/assets/icons/react-native.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Flutter",
-              "logoSlug": "flutter",
+              "iconImage": "/assets/icons/flutter.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "Kotlin Multiplatform",
-              "logoSlug": "kotlin",
+              "iconImage": "/assets/icons/kotlin-multiplatform.svg",
               "accentColor": "#D97706"
             },
             {
               "name": ".NET MAUI",
-              "logoSlug": "dotnet",
+              "iconImage": "/assets/icons/dotnet.svg",
               "accentColor": "#059669"
             },
             {
               "name": "Swift",
-              "logoSlug": "swift",
+              "iconImage": "/assets/icons/swift.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Kotlin",
-              "logoSlug": "kotlin",
+              "iconImage": "/assets/icons/kotlin.png",
               "accentColor": "#E11D48"
             }
           ]
@@ -214,32 +213,32 @@
           "technologies": [
             {
               "name": "TypeScript",
-              "logoSlug": "typescript",
+              "iconImage": "/assets/icons/typescript.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Python",
-              "logoSlug": "python",
+              "iconImage": "/assets/icons/python.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "React",
-              "logoSlug": "react",
+              "iconImage": "/assets/icons/react.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "Next.js",
-              "logoSlug": "nextdotjs",
+              "iconImage": "/assets/icons/nextjs.svg",
               "accentColor": "#059669"
             },
             {
               "name": "Node.js",
-              "logoSlug": "nodedotjs",
+              "iconImage": "/assets/icons/nodejs.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Java",
-              "logoSlug": "java",
+              "iconImage": "/assets/icons/java.svg",
               "accentColor": "#E11D48"
             }
           ]
@@ -251,32 +250,32 @@
           "technologies": [
             {
               "name": "LangGraph",
-              "logoSlug": "langgraph",
+              "iconImage": "/assets/icons/langgraph.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "LangChain",
-              "logoSlug": "langchain",
+              "iconImage": "/assets/icons/langchain.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "Langflow",
-              "logoSlug": "langflow",
+              "iconImage": "/assets/icons/langflow.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "PyTorch",
-              "logoSlug": "pytorch",
+              "iconImage": "/assets/icons/pytorch.svg",
               "accentColor": "#059669"
             },
             {
               "name": "TensorFlow",
-              "logoSlug": "tensorflow",
+              "iconImage": "/assets/icons/tensorflow.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "vLLM",
-              "logoSlug": "vllm",
+              "iconImage": "/assets/icons/vllm.svg",
               "accentColor": "#E11D48"
             }
           ]
@@ -288,32 +287,32 @@
           "technologies": [
             {
               "name": "PostgreSQL",
-              "logoSlug": "postgresql",
+              "iconImage": "/assets/icons/postgresql.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "pgvector",
-              "logoSlug": "postgresql",
+              "iconImage": "/assets/icons/postgresql.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "MongoDB",
-              "logoSlug": "mongodb",
+              "iconImage": "/assets/icons/mongodb.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "Redis",
-              "logoSlug": "redis",
+              "iconImage": "/assets/icons/redis.svg",
               "accentColor": "#059669"
             },
             {
               "name": "SQL Server",
-              "logoSlug": "microsoftsqlserver",
+              "iconImage": "/assets/icons/sqlserver.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Oracle",
-              "logoSlug": "oracle",
+              "iconImage": "/assets/icons/oracle.svg",
               "accentColor": "#E11D48"
             }
           ]
@@ -325,32 +324,32 @@
           "technologies": [
             {
               "name": "AWS",
-              "logoSlug": "amazonaws",
+              "iconImage": "/assets/icons/aws.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Azure",
-              "logoSlug": "microsoftazure",
+              "iconImage": "/assets/icons/azure.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "Google Cloud",
-              "logoSlug": "googlecloud",
+              "iconImage": "/assets/icons/google-cloud.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "Vercel",
-              "logoSlug": "vercel",
+              "iconImage": "/assets/icons/vercel.svg",
               "accentColor": "#059669"
             },
             {
               "name": "Cloudflare",
-              "logoSlug": "cloudflare",
+              "iconImage": "/assets/icons/cloudflare.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Serverless",
-              "logoSlug": "serverless",
+              "iconImage": "/assets/icons/serverless.svg",
               "accentColor": "#E11D48"
             }
           ]
@@ -362,32 +361,32 @@
           "technologies": [
             {
               "name": "Docker",
-              "logoSlug": "docker",
+              "iconImage": "/assets/icons/docker.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Kubernetes",
-              "logoSlug": "kubernetes",
+              "iconImage": "/assets/icons/kubernetes.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "Terraform",
-              "logoSlug": "terraform",
+              "iconImage": "/assets/icons/terraform.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "GitHub Actions",
-              "logoSlug": "githubactions",
+              "iconImage": "/assets/icons/github-actions.svg",
               "accentColor": "#059669"
             },
             {
               "name": "Prometheus",
-              "logoSlug": "prometheus",
+              "iconImage": "/assets/icons/prometheus.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Grafana",
-              "logoSlug": "grafana",
+              "iconImage": "/assets/icons/grafana.svg",
               "accentColor": "#E11D48"
             }
           ]
@@ -399,32 +398,32 @@
           "technologies": [
             {
               "name": "Snowflake",
-              "logoSlug": "snowflake",
+              "iconImage": "/assets/icons/snowflake.svg",
               "accentColor": "#7C3AED"
             },
             {
               "name": "Kafka",
-              "logoSlug": "apachekafka",
+              "iconImage": "/assets/icons/kafka.svg",
               "accentColor": "#0284C7"
             },
             {
               "name": "BigQuery",
-              "logoSlug": "googlebigquery",
+              "iconImage": "/assets/icons/bigquery.svg",
               "accentColor": "#D97706"
             },
             {
               "name": "dbt",
-              "logoSlug": "dbt",
+              "iconImage": "/assets/icons/dbt.svg",
               "accentColor": "#059669"
             },
             {
               "name": "Airbyte",
-              "logoSlug": "airbyte",
+              "iconImage": "/assets/icons/airbyte.svg",
               "accentColor": "#4F46E5"
             },
             {
               "name": "Airflow",
-              "logoSlug": "apacheairflow",
+              "iconImage": "/assets/icons/airflow.svg",
               "accentColor": "#E11D48"
             }
           ]

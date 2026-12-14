@@ -14,6 +14,163 @@ export function LightHeroSection({ data }: { data: LightHeroSectionData }) {
     data.subTabs?.find((t) => t.active)?.id ?? data.subTabs?.[0]?.id ?? "";
   const [activeTab, setActiveTab] = useState(initialTab);
 
+  if (data.variant === "products") {
+    const subtitleLines = data.subtitle.split("\n");
+    return (
+      <section
+        className="products-hero"
+        id={data.id}
+        style={
+          !isDefaultEmerald
+            ? {
+                background:
+                  "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
+              }
+            : undefined
+        }
+      >
+        <div className="products-hero-container">
+          <h1 className="products-hero-title">
+            {data.titleLine1}{" "}
+            <span>{data.titleLine2Highlight ?? data.titleHighlight}</span>
+          </h1>
+
+          <p className="products-hero-description">
+            {subtitleLines.map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br className="products-desktop-break" />}
+                {line}
+              </React.Fragment>
+            ))}
+          </p>
+
+          {(data.primaryCta || data.secondaryCta) && (
+            <div className="products-hero-actions">
+              {data.primaryCta && (
+                <Link
+                  href={data.primaryCta.href}
+                  className="products-btn-primary"
+                >
+                  {data.primaryCta.label} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+              {data.secondaryCta && (
+                <Link
+                  href={data.secondaryCta.href}
+                  className="products-btn-secondary"
+                >
+                  {data.secondaryCta.label}
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  if (data.variant === "labs") {
+    return (
+      <section
+        className="about-calpine-hero"
+        id={data.id}
+        style={
+          !isDefaultEmerald
+            ? {
+                background:
+                  "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
+              }
+            : undefined
+        }
+      >
+        <div className="about-calpine-circuit" aria-hidden="true">
+          <svg
+            viewBox="0 0 440 440"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g stroke="#D6E8D0" strokeWidth="1">
+              <path d="M10 0 V70 L320 440" />
+              <path d="M65 0 V100 L350 440" />
+              <path d="M120 0 V130 L380 440" />
+              <path d="M175 0 V160 L410 440" />
+              <path d="M230 0 V190 L440 440" />
+            </g>
+            <g fill="#C8DFC1">
+              <circle cx="65" cy="100" r="3" />
+              <circle cx="320" cy="350" r="3" />
+              <circle cx="350" cy="440" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div className="about-calpine-content">
+          {data.eyebrow && (
+            <span className="about-calpine-eyebrow">{data.eyebrow}</span>
+          )}
+          <h1>
+            {data.titleLine1}{" "}
+            <span>{data.titleLine2Highlight ?? data.titleHighlight}</span>
+          </h1>
+          <p>{data.subtitle}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (data.variant === "engineering") {
+    const activeTabObj =
+      data.subTabs?.find((t) => t.id === activeTab) ?? data.subTabs?.[0];
+    const heroTitle = activeTabObj?.title ?? data.titleLine1;
+    const heroDescription = activeTabObj?.description ?? data.subtitle;
+
+    return (
+      <section
+        className="engineering-hero"
+        id={data.id}
+        style={
+          !isDefaultEmerald
+            ? {
+                background:
+                  "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
+              }
+            : undefined
+        }
+      >
+        <div className="engineering-hero-section">
+          {data.subTabs && data.subTabs.length > 0 && (
+            <div
+              className="engineering-tabs"
+              role="tablist"
+              aria-label="Engineering services"
+            >
+              {data.subTabs.map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`engineering-tab ${isSelected ? "active" : ""}`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="engineering-hero-content" aria-live="polite">
+            <h1 id="engineeringHeroTitle">{heroTitle}</h1>
+            <p id="engineeringHeroDescription">{heroDescription}</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id={data.id}

@@ -324,6 +324,7 @@ export interface TechCategory {
     name: string;
     shortCode?: string;
     accentColor: string;
+    iconImage?: string;
     logoSlug?: string;
   }[];
 }
@@ -331,8 +332,10 @@ export interface TechCategory {
 export interface TechExpertiseSectionData {
   id: string;
   type: "tech-expertise";
+  variant?: "default" | "intelligence";
   titlePrefix: string;
   titleHighlight: string;
+  titleSuffix?: string;
   subtitle: string;
   categories: TechCategory[];
 }
@@ -405,8 +408,15 @@ export interface SplitCtaSectionData {
 export interface LightHeroSectionData {
   id: string;
   type: "light-hero";
+  variant?: "default" | "products" | "labs" | "engineering";
   eyebrow?: string;
-  subTabs?: { id: string; label: string; active?: boolean }[];
+  subTabs?: {
+    id: string;
+    label: string;
+    active?: boolean;
+    title?: string;
+    description?: string;
+  }[];
   titleLine1: string;
   titleHighlight?: string;
   titleSuffix?: string;
@@ -424,7 +434,7 @@ export interface CapabilityOverviewItem {
   description: string;
   image?: string;
   imageAlt?: string;
-  steps?: { label: string; title: string; description: string }[];
+  steps?: { label: string; title: string; description: string; tags?: string[] }[];
   calloutTitle?: string;
   calloutText?: string;
   caseStudyLabel?: string;
@@ -435,6 +445,7 @@ export interface CapabilityOverviewItem {
 export interface CapabilityOverviewSectionData {
   id: string;
   type: "capability-overview";
+  variant?: "default" | "labs" | "engineering";
   headingLine1: string;
   headingHighlight: string;
   subtitle?: string;
@@ -457,6 +468,7 @@ export interface FeatureCarouselSectionData {
 export interface SplitFaqSectionData {
   id: string;
   type: "split-faq";
+  variant?: "default" | "labs" | "engineering";
   titleLine1: string;
   titleHighlight: string;
   subtitle: string;
@@ -538,6 +550,7 @@ export interface LabsBannerSectionData {
   title: string;
   description: string;
   brandPrefix: string;
+  logoImage?: string;
   tileLetters: { letter: string; bg: string }[];
 }
 
@@ -552,6 +565,9 @@ export interface PastelPillarsSectionData {
     title: string;
     description: string;
     icon: string;
+    iconImage?: string;
+    cardClass?: string;
+    decorationImage?: string;
     tint: "peach" | "blue" | "green" | "yellow";
   }[];
 }
@@ -570,6 +586,9 @@ export interface ProductDeepDiveItem {
     label: string;
     heading: string;
     body: string;
+    metrics?: { value: string; label: string }[];
+    features?: { title: string; description: string }[];
+    steps?: { number: string; title: string; description: string }[];
   }[];
   metrics: {
     value: string;

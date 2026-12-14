@@ -10,6 +10,90 @@ export function SplitFaqSection({ data }: { data: SplitFaqSectionData }) {
   const isDefaultEmerald = activeTheme.id === "default";
   const [openId, setOpenId] = useState<string | null>(null);
 
+  if (data.variant === "labs") {
+    return (
+      <section id={data.id} className="lab-faq">
+        <div className="lab-faq-container">
+          <div className="lab-faq-heading">
+            <h2>
+              {data.titleLine1}
+              <br />
+              <span>{data.titleHighlight}</span>
+            </h2>
+            <p>{data.subtitle}</p>
+          </div>
+
+          <div className="lab-faq-list">
+            {data.items.map((item) => {
+              const isOpen = openId === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`lab-faq-item ${isOpen ? "open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="lab-faq-question"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                  >
+                    <span>{item.question}</span>
+                    <span className="lab-faq-icon">+</span>
+                  </button>
+                  <div className="lab-faq-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (data.variant === "engineering") {
+    return (
+      <section id={data.id} className="engineering-faq-section">
+        <div className="engineering-faq-container">
+          <div className="engineering-faq-intro">
+            <h2>
+              {data.titleLine1}
+              <br />
+              <span>{data.titleHighlight}</span>
+            </h2>
+            <p>{data.subtitle}</p>
+          </div>
+
+          <div className="engineering-faq-list">
+            {data.items.map((item) => {
+              const isOpen = openId === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`engineering-faq-item ${isOpen ? "is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="engineering-faq-question"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                  >
+                    <span>{item.question}</span>
+                    <span className="engineering-faq-icon">+</span>
+                  </button>
+                  <div className="engineering-faq-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id={data.id} className="bg-[var(--theme-bg)] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
