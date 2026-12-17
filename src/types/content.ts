@@ -450,6 +450,7 @@ export interface CapabilityOverviewSectionData {
   headingHighlight: string;
   subtitle?: string;
   items: CapabilityOverviewItem[];
+  tabItems?: Record<string, CapabilityOverviewItem[]>;
 }
 
 export interface FeatureCarouselSectionData {
@@ -586,6 +587,7 @@ export interface ProductDeepDiveItem {
     label: string;
     heading: string;
     body: string;
+    highlights?: string[];
     metrics?: { value: string; label: string }[];
     features?: { title: string; description: string }[];
     steps?: { number: string; title: string; description: string }[];

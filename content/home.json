@@ -103,7 +103,8 @@
           "decorationImage": "/assets/image/digital-marketing-bg.svg",
           "decorationClass": "marketing-decoration",
           "cardClass": "card-marketing",
-          "tint": "pink"
+          "tint": "pink",
+          "href": "/consulting?tab=digital-marketing"
         }
       ]
     },

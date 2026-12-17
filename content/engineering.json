@@ -1,14 +1,16 @@
 {
   "slug": "engineering",
   "seo": {
-    "title": "Engineering · Cloud & DevOps | Calpine Tech",
-    "description": "Build a stronger foundation for what comes next. Explore Calpine Tech's Cloud & DevOps, App Development, Data Engineering, Data Science, AI/ML, and Agentic AI practices.",
+    "title": "Engineering · Mobile Technology, Languages, GenAI & Cloud | Calpine Tech",
+    "description": "Build a stronger foundation for what comes next. Explore Calpine Tech engineering capabilities across Mobile Technology, Languages & Framework, GenAI / AI / ML, Datastores & Vector DBs, Application Hosting, DevOps & SRE, and Data Engineering.",
     "keywords": [
-      "Cloud & DevOps",
-      "Engineering",
-      "Kubernetes",
-      "CI/CD",
-      "Infrastructure As Code"
+      "Mobile Technology",
+      "Languages & Framework",
+      "GenAI / AI / ML",
+      "Datastores & Vector DBs",
+      "Application Hosting",
+      "DevOps & SRE",
+      "Data Engineering"
     ]
   },
   "sections": [
@@ -18,44 +20,50 @@
       "variant": "engineering",
       "subTabs": [
         {
-          "id": "cloud-devops",
-          "label": "Cloud & DevOps",
-          "active": true,
-          "title": "Cloud & DevOps",
+          "id": "mobile-technology",
+          "label": "Mobile Technology",
+          "title": "Mobile Technology",
+          "description": "Build a stronger foundation for what comes next.",
+          "active": true
+        },
+        {
+          "id": "languages-framework",
+          "label": "Languages & Framework",
+          "title": "Languages & Framework",
           "description": "Build a stronger foundation for what comes next."
         },
         {
-          "id": "app-dev",
-          "label": "App Development",
-          "title": "App Development",
-          "description": "Create powerful applications built for people and business growth."
+          "id": "genai-ai-ml",
+          "label": "GenAI / AI / ML",
+          "title": "GenAI / AI / ML",
+          "description": "Build a stronger foundation for what comes next."
         },
         {
-          "id": "data-eng",
+          "id": "datastores-vector-dbs",
+          "label": "Datastores & Vector DBs",
+          "title": "Datastores & Vector DBs",
+          "description": "Build a stronger foundation for what comes next."
+        },
+        {
+          "id": "application-hosting",
+          "label": "Application Hosting",
+          "title": "Application Hosting",
+          "description": "Build a stronger foundation for what comes next."
+        },
+        {
+          "id": "devops-sre",
+          "label": "DevOps & SRE",
+          "title": "DevOps & SRE",
+          "description": "Build a stronger foundation for what comes next."
+        },
+        {
+          "id": "data-engineering",
           "label": "Data Engineering",
           "title": "Data Engineering",
-          "description": "Turn complex data into a reliable foundation for smarter decisions."
-        },
-        {
-          "id": "data-sci",
-          "label": "Data Science",
-          "title": "Data Science",
-          "description": "Discover meaningful patterns and insights hidden in your data."
-        },
-        {
-          "id": "ai-ml",
-          "label": "AI / ML / DL",
-          "title": "AI / ML / DL",
-          "description": "Build intelligent solutions with machine learning and AI."
-        },
-        {
-          "id": "agentic-ai",
-          "label": "Generative & Agentic AI",
-          "title": "Generative & Agentic AI",
-          "description": "Transform workflows with generative AI and autonomous agents."
+          "description": "Build a stronger foundation for what comes next."
         }
       ],
-      "titleLine1": "Cloud & DevOps",
+      "titleLine1": "Mobile Technology",
       "subtitle": "Build a stronger foundation for what comes next."
     },
     {
@@ -66,224 +74,3620 @@
       "headingHighlight": "Overview",
       "items": [
         {
-          "id": "cloud-arch",
-          "label": "Cloud Architecture & Migration",
-          "title": "Built for reliable growth",
-          "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems.",
+          "id": "mobile-technology-1",
+          "label": "Cross-Platform App Development",
+          "title": "Understand",
+          "description": "One product. Multiple platforms. Seamless experiences. Build powerful mobile applications for iOS and Android using modern cross-platform frameworks. We help businesses accelerate development, reduce maintenance complexity and deliver consistent experiences across devices.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "Cloud architecture and infrastructure",
+          "imageAlt": "Cross-Platform App Development",
           "steps": [
             {
               "label": "Understand",
-              "title": "Built for reliable growth",
-              "description": "Create cloud environments that support dependable applications and smoother releases. We help simplify infrastructure, automate delivery and improve visibility across your systems.",
-              "tags": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "CI/CD"]
+              "title": "Understand",
+              "description": "One product. Multiple platforms. Seamless experiences. Build powerful mobile applications for iOS and Android using modern cross-platform frameworks. We help businesses accelerate development, reduce maintenance complexity and deliver consistent experiences across devices.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                ".NET MAUI"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Assess your cloud foundation",
-              "description": "Evaluate your existing infrastructure, workloads, security and scalability to identify opportunities for a more reliable cloud environment.",
-              "tags": ["AWS", "Azure", "GCP", "Security", "Networking"]
+              "title": "Assess",
+              "description": "Find the right approach for your mobile product. We evaluate your application requirements, target platforms, existing architecture and performance expectations. Our assessment identifies the right framework, integration requirements and opportunities for code reuse.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                ".NET MAUI"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan your cloud journey",
-              "description": "Build a practical migration roadmap with clear priorities, deployment milestones and a scalable architecture aligned with your business goals.",
-              "tags": ["Migration", "Architecture", "DevOps", "Cloud"]
+              "title": "Plan",
+              "description": "A clear roadmap from concept to launch. We define the application architecture, technology stack, development milestones and integration strategy. Our approach covers UI engineering, API connectivity, testing, deployment and ongoing improvements.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                ".NET MAUI"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "AWS", "tint": "blue" },
-            { "label": "Azure", "tint": "peach" },
-            { "label": "GCP", "tint": "lavender" },
-            { "label": "Docker", "tint": "pink" },
-            { "label": "Kubernetes", "tint": "apricot" },
-            { "label": "CI/CD", "tint": "sky" }
+            {
+              "label": "React Native",
+              "tint": "blue"
+            },
+            {
+              "label": "Flutter",
+              "tint": "peach"
+            },
+            {
+              "label": "Kotlin Multiplatform",
+              "tint": "lavender"
+            },
+            {
+              "label": ".NET MAUI",
+              "tint": "pink"
+            }
           ]
         },
         {
-          "id": "cicd-automation",
-          "label": "CI/CD Automation",
-          "title": "Deliver updates with confidence",
-          "description": "Streamline build, testing and deployment workflows to reduce manual effort and deliver software more consistently.",
+          "id": "mobile-technology-2",
+          "label": "Native iOS Development",
+          "title": "Understand",
+          "description": "Exceptional mobile experiences, built for Apple. Create high-performance iOS applications designed around Apple's ecosystem. We engineer intuitive interfaces, native functionality and secure applications that deliver seamless experiences across iPhone and iPad.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "CI/CD Automation",
+          "imageAlt": "Native iOS Development",
           "steps": [
             {
               "label": "Understand",
-              "title": "Deliver updates with confidence",
-              "description": "Streamline build, testing and deployment workflows to reduce manual effort and deliver software more consistently.",
-              "tags": ["GitHub Actions", "Jenkins", "GitLab", "Docker"]
+              "title": "Understand",
+              "description": "Exceptional mobile experiences, built for Apple. Create high-performance iOS applications designed around Apple's ecosystem. We engineer intuitive interfaces, native functionality and secure applications that deliver seamless experiences across iPhone and iPad.",
+              "tags": [
+                "Swift",
+                "SwiftUI",
+                "iOS SDK",
+                "Apple APIs"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Assess your delivery pipeline",
-              "description": "Identify bottlenecks in your existing release process, testing coverage and deployment practices.",
-              "tags": ["CI/CD", "Testing", "Git", "Automation"]
+              "title": "Assess",
+              "description": "Evaluate your iOS application requirements. We examine your application concept, user journeys, device requirements, performance expectations and Apple ecosystem integrations. We identify architectural considerations and opportunities to improve the native experience.",
+              "tags": [
+                "Swift",
+                "SwiftUI",
+                "iOS SDK",
+                "Apple APIs"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan automated releases",
-              "description": "Create a repeatable delivery strategy with automated quality checks, deployment stages and rollback procedures.",
-              "tags": ["Pipelines", "DevOps", "Release", "QA"]
+              "title": "Plan",
+              "description": "Engineer an iOS experience from the ground up. We define the application architecture, native components, development approach and integration strategy. Our roadmap covers implementation, testing, App Store readiness and continuous enhancement.",
+              "tags": [
+                "Swift",
+                "SwiftUI",
+                "iOS SDK",
+                "Apple APIs"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "GitHub Actions", "tint": "blue" },
-            { "label": "Jenkins", "tint": "peach" },
-            { "label": "GitLab", "tint": "lavender" },
-            { "label": "Docker", "tint": "pink" }
+            {
+              "label": "Swift",
+              "tint": "blue"
+            },
+            {
+              "label": "SwiftUI",
+              "tint": "peach"
+            },
+            {
+              "label": "iOS SDK",
+              "tint": "lavender"
+            },
+            {
+              "label": "Apple APIs",
+              "tint": "pink"
+            }
           ]
         },
         {
-          "id": "container-orch",
-          "label": "Container Orchestration",
-          "title": "Run applications consistently",
-          "description": "Package and orchestrate applications for consistent deployment, improved resource utilization and dependable operations.",
+          "id": "mobile-technology-3",
+          "label": "Native Android Development",
+          "title": "Understand",
+          "description": "Powerful Android applications, engineered to perform. Develop reliable and feature-rich Android applications with native technologies. We focus on performance, device compatibility, intuitive interfaces and seamless integration with enterprise systems.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "Container Orchestration",
+          "imageAlt": "Native Android Development",
           "steps": [
             {
               "label": "Understand",
-              "title": "Run applications consistently",
-              "description": "Package and orchestrate applications for consistent deployment, improved resource utilization and dependable operations.",
-              "tags": ["Docker", "Kubernetes", "Helm", "Cloud"]
+              "title": "Understand",
+              "description": "Powerful Android applications, engineered to perform. Develop reliable and feature-rich Android applications with native technologies. We focus on performance, device compatibility, intuitive interfaces and seamless integration with enterprise systems.",
+              "tags": [
+                "Kotlin",
+                "Java",
+                "Jetpack Compose",
+                "Android SDK"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Evaluate container readiness",
-              "description": "Review application architecture, deployment requirements and operational needs before introducing container orchestration.",
-              "tags": ["Containers", "Kubernetes", "Security"]
+              "title": "Assess",
+              "description": "Understand your Android ecosystem and requirements. We evaluate device compatibility, application architecture, performance, security requirements and existing Android implementations. Our assessment identifies technical gaps and opportunities for optimisation.",
+              "tags": [
+                "Kotlin",
+                "Java",
+                "Jetpack Compose",
+                "Android SDK"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan orchestration at scale",
-              "description": "Design deployment, scaling, networking and monitoring practices that support your containerized workloads.",
-              "tags": ["Kubernetes", "Helm", "Scaling", "Monitoring"]
+              "title": "Plan",
+              "description": "Build a scalable Android application. We establish the technical architecture, development standards, integration approach and release strategy. Our roadmap covers native implementation, testing, device compatibility and Google Play deployment.",
+              "tags": [
+                "Kotlin",
+                "Java",
+                "Jetpack Compose",
+                "Android SDK"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "Docker", "tint": "blue" },
-            { "label": "Kubernetes", "tint": "peach" },
-            { "label": "Helm", "tint": "lavender" },
-            { "label": "Cloud", "tint": "pink" }
+            {
+              "label": "Kotlin",
+              "tint": "blue"
+            },
+            {
+              "label": "Java",
+              "tint": "peach"
+            },
+            {
+              "label": "Jetpack Compose",
+              "tint": "lavender"
+            },
+            {
+              "label": "Android SDK",
+              "tint": "pink"
+            }
           ]
         },
         {
-          "id": "iac",
-          "label": "Infrastructure As Code",
-          "title": "Build repeatable infrastructure",
-          "description": "Manage infrastructure through version-controlled configurations for consistent, auditable and repeatable environments.",
+          "id": "mobile-technology-4",
+          "label": "Enterprise Mobile Applications",
+          "title": "Understand",
+          "description": "Extend your business capabilities to mobile. Transform business processes into connected mobile experiences. We develop enterprise applications that empower employees, customers and business partners with secure access to critical information and workflows.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "Infrastructure As Code",
+          "imageAlt": "Enterprise Mobile Applications",
           "steps": [
             {
               "label": "Understand",
-              "title": "Build repeatable infrastructure",
-              "description": "Manage infrastructure through version-controlled configurations for consistent, auditable and repeatable environments.",
-              "tags": ["Terraform", "Ansible", "CloudFormation", "Git"]
+              "title": "Understand",
+              "description": "Extend your business capabilities to mobile. Transform business processes into connected mobile experiences. We develop enterprise applications that empower employees, customers and business partners with secure access to critical information and workflows.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                ".NET MAUI",
+                "REST APIs"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Review infrastructure workflows",
-              "description": "Identify configuration drift, manual provisioning tasks and opportunities to standardize infrastructure management.",
-              "tags": ["IaC", "Terraform", "Security", "Automation"]
+              "title": "Assess",
+              "description": "Identify opportunities to mobilise your business. We study existing business processes, enterprise systems, user roles, security requirements and integration dependencies. We identify workflows that can be simplified or transformed through mobile applications.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                ".NET MAUI",
+                "REST APIs"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan infrastructure automation",
-              "description": "Establish reusable modules, environment standards and deployment workflows that simplify ongoing maintenance.",
-              "tags": ["Terraform", "Modules", "DevOps", "Cloud"]
+              "title": "Plan",
+              "description": "Connect your enterprise through mobile solutions. We design the application architecture, authentication mechanisms, API integrations and deployment strategy. Our roadmap addresses enterprise security, role-based access, scalability and long-term maintenance.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                ".NET MAUI",
+                "REST APIs"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "Terraform", "tint": "blue" },
-            { "label": "Ansible", "tint": "peach" },
-            { "label": "CloudFormation", "tint": "lavender" },
-            { "label": "Git", "tint": "pink" }
+            {
+              "label": "React Native",
+              "tint": "blue"
+            },
+            {
+              "label": "Flutter",
+              "tint": "peach"
+            },
+            {
+              "label": ".NET MAUI",
+              "tint": "lavender"
+            },
+            {
+              "label": "REST APIs",
+              "tint": "pink"
+            }
           ]
         },
         {
-          "id": "monitoring",
-          "label": "Monitoring & Reliability",
-          "title": "Keep systems observable",
-          "description": "Improve visibility into application health and infrastructure performance with meaningful monitoring and alerting.",
+          "id": "mobile-technology-5",
+          "label": "Mobile UI/UX Engineering",
+          "title": "Understand",
+          "description": "Experiences designed around the people who use them. Create intuitive mobile interfaces that combine thoughtful design with engineering excellence. We translate user journeys and design systems into responsive, accessible and engaging mobile experiences.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "Monitoring & Reliability",
+          "imageAlt": "Mobile UI/UX Engineering",
           "steps": [
             {
               "label": "Understand",
-              "title": "Keep systems observable",
-              "description": "Improve visibility into application health and infrastructure performance with meaningful monitoring and alerting.",
-              "tags": ["Prometheus", "Grafana", "Logging", "Alerts"]
+              "title": "Understand",
+              "description": "Experiences designed around the people who use them. Create intuitive mobile interfaces that combine thoughtful design with engineering excellence. We translate user journeys and design systems into responsive, accessible and engaging mobile experiences.",
+              "tags": [
+                "Figma",
+                "UI/UX",
+                "Design Systems",
+                "Accessibility"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Identify reliability gaps",
-              "description": "Review incident patterns, service availability, alert quality and recovery processes to uncover reliability risks.",
-              "tags": ["Observability", "SLOs", "Logs", "Metrics"]
+              "title": "Assess",
+              "description": "Discover what makes your mobile experience better. We evaluate user journeys, interface consistency, navigation, accessibility and application usability. We identify friction points and opportunities to improve engagement and user satisfaction.",
+              "tags": [
+                "Figma",
+                "UI/UX",
+                "Design Systems",
+                "Accessibility"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan resilient operations",
-              "description": "Define actionable monitoring, incident response and recovery practices that help teams maintain dependable services.",
-              "tags": ["Reliability", "Monitoring", "Recovery", "SRE"]
+              "title": "Plan",
+              "description": "Turn design thinking into functional experiences. We translate design concepts into reusable components, design systems and development specifications. Our roadmap covers interaction patterns, responsive layouts, accessibility and implementation standards.",
+              "tags": [
+                "Figma",
+                "UI/UX",
+                "Design Systems",
+                "Accessibility"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "Prometheus", "tint": "blue" },
-            { "label": "Grafana", "tint": "peach" },
-            { "label": "Logging", "tint": "lavender" },
-            { "label": "Alerts", "tint": "pink" }
+            {
+              "label": "Figma",
+              "tint": "blue"
+            },
+            {
+              "label": "UI/UX",
+              "tint": "peach"
+            },
+            {
+              "label": "Design Systems",
+              "tint": "lavender"
+            },
+            {
+              "label": "Accessibility",
+              "tint": "pink"
+            }
           ]
         },
         {
-          "id": "cost-opt",
-          "label": "Cost Optimisation",
-          "title": "Make cloud spending count",
-          "description": "Identify unnecessary cloud expenditure and improve resource utilization without compromising application performance.",
+          "id": "mobile-technology-6",
+          "label": "API & Backend Integration",
+          "title": "Understand",
+          "description": "Connect mobile experiences to powerful backend systems. Build connected mobile applications through secure APIs and reliable backend services. We integrate mobile platforms with enterprise systems, databases, authentication services and cloud infrastructure.",
           "image": "/assets/image/cloude-img.png",
-          "imageAlt": "Cost Optimisation",
+          "imageAlt": "API & Backend Integration",
           "steps": [
             {
               "label": "Understand",
-              "title": "Make cloud spending count",
-              "description": "Identify unnecessary cloud expenditure and improve resource utilization without compromising application performance.",
-              "tags": ["AWS", "Azure", "FinOps", "Analytics"]
+              "title": "Understand",
+              "description": "Connect mobile experiences to powerful backend systems. Build connected mobile applications through secure APIs and reliable backend services. We integrate mobile platforms with enterprise systems, databases, authentication services and cloud infrastructure.",
+              "tags": [
+                "Node.js",
+                "Python",
+                ".NET",
+                "REST APIs"
+              ]
             },
             {
               "label": "Assess",
-              "title": "Assess resource utilisation",
-              "description": "Review usage patterns, compute capacity, storage and spending trends to identify optimization opportunities.",
-              "tags": ["Cost Analysis", "Cloud", "Usage", "FinOps"]
+              "title": "Assess",
+              "description": "Evaluate your application connectivity and architecture. We examine existing APIs, backend infrastructure, authentication mechanisms, data flows and integration dependencies. We identify performance bottlenecks, security gaps and opportunities for better system connectivity.",
+              "tags": [
+                "Node.js",
+                "Python",
+                ".NET",
+                "REST APIs"
+              ]
             },
             {
               "label": "Plan",
-              "title": "Plan sustainable savings",
-              "description": "Prioritize cost improvements with clear ownership, practical actions and ongoing spending visibility.",
-              "tags": ["Budgets", "FinOps", "Governance", "Reports"]
+              "title": "Plan",
+              "description": "Build a connected and scalable application ecosystem. We define API architecture, integration patterns, authentication, data exchange and backend deployment strategies. Our roadmap ensures reliable communication between mobile applications and enterprise platforms.",
+              "tags": [
+                "Node.js",
+                "Python",
+                ".NET",
+                "REST APIs"
+              ]
             }
           ],
           "caseStudyLabel": "View case study",
           "caseStudyHref": "/products",
           "technologies": [
-            { "label": "AWS", "tint": "blue" },
-            { "label": "Azure", "tint": "peach" },
-            { "label": "FinOps", "tint": "lavender" },
-            { "label": "Analytics", "tint": "pink" }
+            {
+              "label": "Node.js",
+              "tint": "blue"
+            },
+            {
+              "label": "Python",
+              "tint": "peach"
+            },
+            {
+              "label": ".NET",
+              "tint": "lavender"
+            },
+            {
+              "label": "REST APIs",
+              "tint": "pink"
+            }
+          ]
+        },
+        {
+          "id": "mobile-technology-7",
+          "label": "App Modernisation & Maintenance",
+          "title": "Understand",
+          "description": "Evolve your mobile applications for what comes next. Modernise existing mobile applications with improved architecture, performance and security. We help businesses upgrade legacy applications, migrate to modern frameworks and continuously enhance their digital products.",
+          "image": "/assets/image/cloude-img.png",
+          "imageAlt": "App Modernisation & Maintenance",
+          "steps": [
+            {
+              "label": "Understand",
+              "title": "Understand",
+              "description": "Evolve your mobile applications for what comes next. Modernise existing mobile applications with improved architecture, performance and security. We help businesses upgrade legacy applications, migrate to modern frameworks and continuously enhance their digital products.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                "Swift"
+              ]
+            },
+            {
+              "label": "Assess",
+              "title": "Assess",
+              "description": "Identify what needs to change and why. We review your existing application architecture, source code, dependencies, performance, security and maintainability. Our assessment identifies technical debt, outdated components and modernisation opportunities.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                "Swift"
+              ]
+            },
+            {
+              "label": "Plan",
+              "title": "Plan",
+              "description": "A structured path towards modern mobile applications. We develop a phased modernisation roadmap covering framework upgrades, architecture improvements, migration, testing and deployment. Our approach minimises disruption while supporting continuous product evolution.",
+              "tags": [
+                "React Native",
+                "Flutter",
+                "Kotlin Multiplatform",
+                "Swift"
+              ]
+            }
+          ],
+          "caseStudyLabel": "View case study",
+          "caseStudyHref": "/products",
+          "technologies": [
+            {
+              "label": "React Native",
+              "tint": "blue"
+            },
+            {
+              "label": "Flutter",
+              "tint": "peach"
+            },
+            {
+              "label": "Kotlin Multiplatform",
+              "tint": "lavender"
+            },
+            {
+              "label": "Swift",
+              "tint": "pink"
+            }
           ]
         }
-      ]
+      ],
+      "tabItems": {
+        "mobile-technology": [
+          {
+            "id": "mobile-technology-1",
+            "label": "Cross-Platform App Development",
+            "title": "Understand",
+            "description": "One product. Multiple platforms. Seamless experiences. Build powerful mobile applications for iOS and Android using modern cross-platform frameworks. We help businesses accelerate development, reduce maintenance complexity and deliver consistent experiences across devices.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cross-Platform App Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "One product. Multiple platforms. Seamless experiences. Build powerful mobile applications for iOS and Android using modern cross-platform frameworks. We help businesses accelerate development, reduce maintenance complexity and deliver consistent experiences across devices.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  ".NET MAUI"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Find the right approach for your mobile product. We evaluate your application requirements, target platforms, existing architecture and performance expectations. Our assessment identifies the right framework, integration requirements and opportunities for code reuse.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  ".NET MAUI"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "A clear roadmap from concept to launch. We define the application architecture, technology stack, development milestones and integration strategy. Our approach covers UI engineering, API connectivity, testing, deployment and ongoing improvements.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  ".NET MAUI"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "React Native",
+                "tint": "blue"
+              },
+              {
+                "label": "Flutter",
+                "tint": "peach"
+              },
+              {
+                "label": "Kotlin Multiplatform",
+                "tint": "lavender"
+              },
+              {
+                "label": ".NET MAUI",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-2",
+            "label": "Native iOS Development",
+            "title": "Understand",
+            "description": "Exceptional mobile experiences, built for Apple. Create high-performance iOS applications designed around Apple's ecosystem. We engineer intuitive interfaces, native functionality and secure applications that deliver seamless experiences across iPhone and iPad.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Native iOS Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Exceptional mobile experiences, built for Apple. Create high-performance iOS applications designed around Apple's ecosystem. We engineer intuitive interfaces, native functionality and secure applications that deliver seamless experiences across iPhone and iPad.",
+                "tags": [
+                  "Swift",
+                  "SwiftUI",
+                  "iOS SDK",
+                  "Apple APIs"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your iOS application requirements. We examine your application concept, user journeys, device requirements, performance expectations and Apple ecosystem integrations. We identify architectural considerations and opportunities to improve the native experience.",
+                "tags": [
+                  "Swift",
+                  "SwiftUI",
+                  "iOS SDK",
+                  "Apple APIs"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer an iOS experience from the ground up. We define the application architecture, native components, development approach and integration strategy. Our roadmap covers implementation, testing, App Store readiness and continuous enhancement.",
+                "tags": [
+                  "Swift",
+                  "SwiftUI",
+                  "iOS SDK",
+                  "Apple APIs"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Swift",
+                "tint": "blue"
+              },
+              {
+                "label": "SwiftUI",
+                "tint": "peach"
+              },
+              {
+                "label": "iOS SDK",
+                "tint": "lavender"
+              },
+              {
+                "label": "Apple APIs",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-3",
+            "label": "Native Android Development",
+            "title": "Understand",
+            "description": "Powerful Android applications, engineered to perform. Develop reliable and feature-rich Android applications with native technologies. We focus on performance, device compatibility, intuitive interfaces and seamless integration with enterprise systems.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Native Android Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Powerful Android applications, engineered to perform. Develop reliable and feature-rich Android applications with native technologies. We focus on performance, device compatibility, intuitive interfaces and seamless integration with enterprise systems.",
+                "tags": [
+                  "Kotlin",
+                  "Java",
+                  "Jetpack Compose",
+                  "Android SDK"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your Android ecosystem and requirements. We evaluate device compatibility, application architecture, performance, security requirements and existing Android implementations. Our assessment identifies technical gaps and opportunities for optimisation.",
+                "tags": [
+                  "Kotlin",
+                  "Java",
+                  "Jetpack Compose",
+                  "Android SDK"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a scalable Android application. We establish the technical architecture, development standards, integration approach and release strategy. Our roadmap covers native implementation, testing, device compatibility and Google Play deployment.",
+                "tags": [
+                  "Kotlin",
+                  "Java",
+                  "Jetpack Compose",
+                  "Android SDK"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Kotlin",
+                "tint": "blue"
+              },
+              {
+                "label": "Java",
+                "tint": "peach"
+              },
+              {
+                "label": "Jetpack Compose",
+                "tint": "lavender"
+              },
+              {
+                "label": "Android SDK",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-4",
+            "label": "Enterprise Mobile Applications",
+            "title": "Understand",
+            "description": "Extend your business capabilities to mobile. Transform business processes into connected mobile experiences. We develop enterprise applications that empower employees, customers and business partners with secure access to critical information and workflows.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Enterprise Mobile Applications",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Extend your business capabilities to mobile. Transform business processes into connected mobile experiences. We develop enterprise applications that empower employees, customers and business partners with secure access to critical information and workflows.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  ".NET MAUI",
+                  "REST APIs"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify opportunities to mobilise your business. We study existing business processes, enterprise systems, user roles, security requirements and integration dependencies. We identify workflows that can be simplified or transformed through mobile applications.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  ".NET MAUI",
+                  "REST APIs"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Connect your enterprise through mobile solutions. We design the application architecture, authentication mechanisms, API integrations and deployment strategy. Our roadmap addresses enterprise security, role-based access, scalability and long-term maintenance.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  ".NET MAUI",
+                  "REST APIs"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "React Native",
+                "tint": "blue"
+              },
+              {
+                "label": "Flutter",
+                "tint": "peach"
+              },
+              {
+                "label": ".NET MAUI",
+                "tint": "lavender"
+              },
+              {
+                "label": "REST APIs",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-5",
+            "label": "Mobile UI/UX Engineering",
+            "title": "Understand",
+            "description": "Experiences designed around the people who use them. Create intuitive mobile interfaces that combine thoughtful design with engineering excellence. We translate user journeys and design systems into responsive, accessible and engaging mobile experiences.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Mobile UI/UX Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Experiences designed around the people who use them. Create intuitive mobile interfaces that combine thoughtful design with engineering excellence. We translate user journeys and design systems into responsive, accessible and engaging mobile experiences.",
+                "tags": [
+                  "Figma",
+                  "UI/UX",
+                  "Design Systems",
+                  "Accessibility"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover what makes your mobile experience better. We evaluate user journeys, interface consistency, navigation, accessibility and application usability. We identify friction points and opportunities to improve engagement and user satisfaction.",
+                "tags": [
+                  "Figma",
+                  "UI/UX",
+                  "Design Systems",
+                  "Accessibility"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Turn design thinking into functional experiences. We translate design concepts into reusable components, design systems and development specifications. Our roadmap covers interaction patterns, responsive layouts, accessibility and implementation standards.",
+                "tags": [
+                  "Figma",
+                  "UI/UX",
+                  "Design Systems",
+                  "Accessibility"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Figma",
+                "tint": "blue"
+              },
+              {
+                "label": "UI/UX",
+                "tint": "peach"
+              },
+              {
+                "label": "Design Systems",
+                "tint": "lavender"
+              },
+              {
+                "label": "Accessibility",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-6",
+            "label": "API & Backend Integration",
+            "title": "Understand",
+            "description": "Connect mobile experiences to powerful backend systems. Build connected mobile applications through secure APIs and reliable backend services. We integrate mobile platforms with enterprise systems, databases, authentication services and cloud infrastructure.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "API & Backend Integration",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Connect mobile experiences to powerful backend systems. Build connected mobile applications through secure APIs and reliable backend services. We integrate mobile platforms with enterprise systems, databases, authentication services and cloud infrastructure.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  ".NET",
+                  "REST APIs"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application connectivity and architecture. We examine existing APIs, backend infrastructure, authentication mechanisms, data flows and integration dependencies. We identify performance bottlenecks, security gaps and opportunities for better system connectivity.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  ".NET",
+                  "REST APIs"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a connected and scalable application ecosystem. We define API architecture, integration patterns, authentication, data exchange and backend deployment strategies. Our roadmap ensures reliable communication between mobile applications and enterprise platforms.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  ".NET",
+                  "REST APIs"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Node.js",
+                "tint": "blue"
+              },
+              {
+                "label": "Python",
+                "tint": "peach"
+              },
+              {
+                "label": ".NET",
+                "tint": "lavender"
+              },
+              {
+                "label": "REST APIs",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "mobile-technology-7",
+            "label": "App Modernisation & Maintenance",
+            "title": "Understand",
+            "description": "Evolve your mobile applications for what comes next. Modernise existing mobile applications with improved architecture, performance and security. We help businesses upgrade legacy applications, migrate to modern frameworks and continuously enhance their digital products.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "App Modernisation & Maintenance",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Evolve your mobile applications for what comes next. Modernise existing mobile applications with improved architecture, performance and security. We help businesses upgrade legacy applications, migrate to modern frameworks and continuously enhance their digital products.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  "Swift"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify what needs to change and why. We review your existing application architecture, source code, dependencies, performance, security and maintainability. Our assessment identifies technical debt, outdated components and modernisation opportunities.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  "Swift"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "A structured path towards modern mobile applications. We develop a phased modernisation roadmap covering framework upgrades, architecture improvements, migration, testing and deployment. Our approach minimises disruption while supporting continuous product evolution.",
+                "tags": [
+                  "React Native",
+                  "Flutter",
+                  "Kotlin Multiplatform",
+                  "Swift"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "React Native",
+                "tint": "blue"
+              },
+              {
+                "label": "Flutter",
+                "tint": "peach"
+              },
+              {
+                "label": "Kotlin Multiplatform",
+                "tint": "lavender"
+              },
+              {
+                "label": "Swift",
+                "tint": "pink"
+              }
+            ]
+          }
+        ],
+        "languages-framework": [
+          {
+            "id": "languages-framework-1",
+            "label": "Frontend Engineering",
+            "title": "Understand",
+            "description": "Create digital experiences that make an impact. Build responsive, intuitive and high-performance user interfaces using modern frontend technologies. We develop engaging digital experiences with reusable components, scalable architecture and seamless user interactions.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Frontend Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Create digital experiences that make an impact. Build responsive, intuitive and high-performance user interfaces using modern frontend technologies. We develop engaging digital experiences with reusable components, scalable architecture and seamless user interactions.",
+                "tags": [
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Next.js"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your frontend architecture and user experience. We review existing applications, component structures, performance, accessibility and maintainability. Our assessment identifies opportunities to improve responsiveness, code quality and overall application experience.",
+                "tags": [
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Next.js"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a frontend architecture ready for growth. We define the frontend technology stack, component architecture, design system and development standards. Our roadmap covers implementation, performance optimisation, testing and continuous enhancement.",
+                "tags": [
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Next.js"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "React",
+                "tint": "blue"
+              },
+              {
+                "label": "Vue.js",
+                "tint": "peach"
+              },
+              {
+                "label": "TypeScript",
+                "tint": "lavender"
+              },
+              {
+                "label": "Next.js",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-2",
+            "label": "Backend Engineering",
+            "title": "Understand",
+            "description": "Power your applications with reliable backend systems. Develop robust backend services that support complex business operations, data processing and application integrations. We engineer secure, scalable server-side solutions designed for performance and reliability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Backend Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Power your applications with reliable backend systems. Develop robust backend services that support complex business operations, data processing and application integrations. We engineer secure, scalable server-side solutions designed for performance and reliability.",
+                "tags": [
+                  "Python",
+                  "Node.js",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover opportunities to strengthen your backend. We evaluate existing backend architecture, business logic, database interactions, application performance and security. We identify bottlenecks, technical debt and opportunities for better scalability.",
+                "tags": [
+                  "Python",
+                  "Node.js",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer backend systems built for performance. We establish application architecture, service components, database connectivity and integration patterns. Our roadmap covers development, security, performance optimisation, testing and deployment.",
+                "tags": [
+                  "Python",
+                  "Node.js",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Python",
+                "tint": "blue"
+              },
+              {
+                "label": "Node.js",
+                "tint": "peach"
+              },
+              {
+                "label": "Java",
+                "tint": "lavender"
+              },
+              {
+                "label": ".NET",
+                "tint": "pink"
+              },
+              {
+                "label": "TypeScript",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-3",
+            "label": "Full-Stack Development",
+            "title": "Understand",
+            "description": "From user interface to business logic, we build it all. Develop complete digital products by combining frontend experiences, backend services and database integrations. We deliver cohesive applications designed to support evolving business requirements.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Full-Stack Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "From user interface to business logic, we build it all. Develop complete digital products by combining frontend experiences, backend services and database integrations. We deliver cohesive applications designed to support evolving business requirements.",
+                "tags": [
+                  "React",
+                  "Next.js",
+                  "Node.js",
+                  "Python",
+                  "TypeScript",
+                  ".NET"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application across every layer. We examine frontend architecture, backend services, database interactions, APIs and deployment environments. Our assessment identifies integration gaps, performance issues and opportunities to simplify the technology stack.",
+                "tags": [
+                  "React",
+                  "Next.js",
+                  "Node.js",
+                  "Python",
+                  "TypeScript",
+                  ".NET"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Bring every component together into one solution. We define the complete application architecture, technology stack, development workflow and integration strategy. Our roadmap covers frontend, backend, database, testing and production deployment.",
+                "tags": [
+                  "React",
+                  "Next.js",
+                  "Node.js",
+                  "Python",
+                  "TypeScript",
+                  ".NET"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "React",
+                "tint": "blue"
+              },
+              {
+                "label": "Next.js",
+                "tint": "peach"
+              },
+              {
+                "label": "Node.js",
+                "tint": "lavender"
+              },
+              {
+                "label": "Python",
+                "tint": "pink"
+              },
+              {
+                "label": "TypeScript",
+                "tint": "apricot"
+              },
+              {
+                "label": ".NET",
+                "tint": "sky"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-4",
+            "label": "Modern Web Application Development",
+            "title": "Understand",
+            "description": "Create modern web applications built for the future. Develop feature-rich web applications with responsive interfaces, server-side rendering and modern application architectures. We focus on performance, accessibility, search visibility and seamless user experiences.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Modern Web Application Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Create modern web applications built for the future. Develop feature-rich web applications with responsive interfaces, server-side rendering and modern application architectures. We focus on performance, accessibility, search visibility and seamless user experiences.",
+                "tags": [
+                  "Next.js",
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify opportunities to improve your web platform. We evaluate application performance, rendering strategies, frontend architecture, search visibility and scalability. Our assessment identifies the right technologies and architectural improvements for your product.",
+                "tags": [
+                  "Next.js",
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Transform ideas into production-ready applications. We define the application architecture, rendering approach, development standards and deployment strategy. Our roadmap covers implementation, optimisation, integration, testing and ongoing improvements.",
+                "tags": [
+                  "Next.js",
+                  "React",
+                  "Vue.js",
+                  "TypeScript",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Next.js",
+                "tint": "blue"
+              },
+              {
+                "label": "React",
+                "tint": "peach"
+              },
+              {
+                "label": "Vue.js",
+                "tint": "lavender"
+              },
+              {
+                "label": "TypeScript",
+                "tint": "pink"
+              },
+              {
+                "label": "Python",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-5",
+            "label": "API & Microservices Development",
+            "title": "Understand",
+            "description": "Connect systems. Simplify complexity. Enable innovation. Build secure APIs and distributed services that connect applications, platforms and enterprise systems. We develop modular architectures that enable seamless communication and independent service evolution.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "API & Microservices Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Connect systems. Simplify complexity. Enable innovation. Build secure APIs and distributed services that connect applications, platforms and enterprise systems. We develop modular architectures that enable seamless communication and independent service evolution.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your integration and service architecture. We analyse existing APIs, service dependencies, communication patterns, security and performance. We identify integration challenges and opportunities to improve scalability and maintainability.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design connected systems for scalable growth. We define API standards, service boundaries, communication patterns and integration architecture. Our roadmap covers service development, authentication, documentation, testing and deployment.",
+                "tags": [
+                  "Node.js",
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "TypeScript"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Node.js",
+                "tint": "blue"
+              },
+              {
+                "label": "Python",
+                "tint": "peach"
+              },
+              {
+                "label": "Java",
+                "tint": "lavender"
+              },
+              {
+                "label": ".NET",
+                "tint": "pink"
+              },
+              {
+                "label": "TypeScript",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-6",
+            "label": "Enterprise Application Engineering",
+            "title": "Understand",
+            "description": "Build enterprise applications that move business forward. Engineer business-critical applications that support complex workflows, enterprise operations and organisational growth. We develop secure, scalable solutions aligned with your business processes.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Enterprise Application Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build enterprise applications that move business forward. Engineer business-critical applications that support complex workflows, enterprise operations and organisational growth. We develop secure, scalable solutions aligned with your business processes.",
+                "tags": [
+                  "Java",
+                  ".NET",
+                  "Python",
+                  "React",
+                  "Node.js"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your enterprise technology landscape. We evaluate existing systems, business workflows, application architecture, security requirements and integration dependencies. Our assessment identifies modernisation opportunities and areas for operational improvement.",
+                "tags": [
+                  "Java",
+                  ".NET",
+                  "Python",
+                  "React",
+                  "Node.js"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer enterprise solutions with a clear direction. We establish application architecture, integration strategy, security standards and development priorities. Our roadmap focuses on scalability, maintainability, deployment and long-term technology evolution.",
+                "tags": [
+                  "Java",
+                  ".NET",
+                  "Python",
+                  "React",
+                  "Node.js"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Java",
+                "tint": "blue"
+              },
+              {
+                "label": ".NET",
+                "tint": "peach"
+              },
+              {
+                "label": "Python",
+                "tint": "lavender"
+              },
+              {
+                "label": "React",
+                "tint": "pink"
+              },
+              {
+                "label": "Node.js",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "languages-framework-7",
+            "label": "Application Modernisation",
+            "title": "Understand",
+            "description": "Turn legacy applications into modern digital platforms. Modernise outdated applications using contemporary frameworks, improved architectures and scalable technologies. We help businesses reduce technical debt while preserving critical business functionality.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Application Modernisation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Turn legacy applications into modern digital platforms. Modernise outdated applications using contemporary frameworks, improved architectures and scalable technologies. We help businesses reduce technical debt while preserving critical business functionality.",
+                "tags": [
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "Node.js",
+                  "React",
+                  "Next.js"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify what to modernise and where to begin. We evaluate legacy codebases, application dependencies, performance, security and infrastructure. Our assessment identifies risks, technical limitations and opportunities for incremental or complete modernisation.",
+                "tags": [
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "Node.js",
+                  "React",
+                  "Next.js"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "A structured transition to modern technology. We create a phased modernisation roadmap covering framework upgrades, application migration, architecture improvements and integration. Our approach prioritises business continuity while enabling long-term scalability.",
+                "tags": [
+                  "Python",
+                  "Java",
+                  ".NET",
+                  "Node.js",
+                  "React",
+                  "Next.js"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Python",
+                "tint": "blue"
+              },
+              {
+                "label": "Java",
+                "tint": "peach"
+              },
+              {
+                "label": ".NET",
+                "tint": "lavender"
+              },
+              {
+                "label": "Node.js",
+                "tint": "pink"
+              },
+              {
+                "label": "React",
+                "tint": "apricot"
+              },
+              {
+                "label": "Next.js",
+                "tint": "sky"
+              }
+            ]
+          }
+        ],
+        "genai-ai-ml": [
+          {
+            "id": "genai-ai-ml-1",
+            "label": "AI Strategy & Use Case Discovery",
+            "title": "Understand",
+            "description": "Turn AI opportunities into business possibilities. Identify where artificial intelligence can create meaningful business value. We help organisations explore AI opportunities, identify practical use cases and understand how intelligent technologies can transform operations, products and customer experiences.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "AI Strategy & Use Case Discovery",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Turn AI opportunities into business possibilities. Identify where artificial intelligence can create meaningful business value. We help organisations explore AI opportunities, identify practical use cases and understand how intelligent technologies can transform operations, products and customer experiences.",
+                "tags": [
+                  "LangChain",
+                  "Langflow",
+                  "Hugging Face",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover where AI can make the greatest impact. We evaluate your business processes, data readiness, existing technology landscape and automation opportunities. Our assessment identifies viable AI use cases, technical dependencies and potential business benefits.",
+                "tags": [
+                  "LangChain",
+                  "Langflow",
+                  "Hugging Face",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a practical roadmap for AI adoption. We define AI implementation priorities, technology choices, solution architecture and delivery milestones. Our roadmap helps businesses move from experimentation to scalable AI adoption with measurable outcomes.",
+                "tags": [
+                  "LangChain",
+                  "Langflow",
+                  "Hugging Face",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "LangChain",
+                "tint": "blue"
+              },
+              {
+                "label": "Langflow",
+                "tint": "peach"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "lavender"
+              },
+              {
+                "label": "Python",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-2",
+            "label": "Agentic AI & Workflow Automation",
+            "title": "Understand",
+            "description": "Build intelligent agents that do more than respond. Develop AI-powered agents that can reason, interact with tools and execute multi-step business workflows. We create intelligent automation solutions that connect systems, streamline operations and reduce repetitive tasks.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Agentic AI & Workflow Automation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build intelligent agents that do more than respond. Develop AI-powered agents that can reason, interact with tools and execute multi-step business workflows. We create intelligent automation solutions that connect systems, streamline operations and reduce repetitive tasks.",
+                "tags": [
+                  "LangGraph",
+                  "LangChain",
+                  "Langflow",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify workflows ready for intelligent automation. We analyse existing business processes, decision-making requirements, system integrations and automation opportunities. Our assessment identifies suitable agent architectures, workflow complexity and the level of human oversight required.",
+                "tags": [
+                  "LangGraph",
+                  "LangChain",
+                  "Langflow",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design intelligent workflows with controlled execution. We define agent architecture, workflow orchestration, tool integrations and execution controls. Our roadmap covers agent development, testing, monitoring, human approval mechanisms and production deployment.",
+                "tags": [
+                  "LangGraph",
+                  "LangChain",
+                  "Langflow",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "LangGraph",
+                "tint": "blue"
+              },
+              {
+                "label": "LangChain",
+                "tint": "peach"
+              },
+              {
+                "label": "Langflow",
+                "tint": "lavender"
+              },
+              {
+                "label": "Python",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-3",
+            "label": "LLM Application Development",
+            "title": "Understand",
+            "description": "Bring the power of large language models into your products. Build intelligent applications powered by large language models. We develop AI assistants, conversational interfaces, content generation systems and context-aware applications that enhance digital experiences.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "LLM Application Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Bring the power of large language models into your products. Build intelligent applications powered by large language models. We develop AI assistants, conversational interfaces, content generation systems and context-aware applications that enhance digital experiences.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Find the right model and architecture for your application. We evaluate business requirements, model capabilities, data sensitivity, response quality and integration requirements. Our assessment identifies suitable LLMs, application architectures and performance considerations.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer AI applications ready for real-world use. We design the LLM application architecture, model integration, prompt engineering and evaluation strategy. Our roadmap covers development, testing, security, performance optimisation and production deployment.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "LangChain",
+                "tint": "blue"
+              },
+              {
+                "label": "LangGraph",
+                "tint": "peach"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "lavender"
+              },
+              {
+                "label": "Python",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-4",
+            "label": "RAG & Knowledge Systems",
+            "title": "Understand",
+            "description": "Make your business knowledge accessible through AI. Transform enterprise information into intelligent knowledge systems. We build retrieval-augmented generation (RAG) applications that allow users to interact with documents, databases and organisational knowledge using natural language.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "RAG & Knowledge Systems",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Make your business knowledge accessible through AI. Transform enterprise information into intelligent knowledge systems. We build retrieval-augmented generation (RAG) applications that allow users to interact with documents, databases and organisational knowledge using natural language.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your data readiness for intelligent search. We analyse existing data sources, document formats, information quality, access permissions and retrieval requirements. Our assessment identifies the right embedding models, vector storage options and retrieval architecture.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Connect enterprise knowledge with intelligent AI. We design document ingestion pipelines, embedding workflows, vector search and LLM integration. Our roadmap covers knowledge indexing, retrieval optimisation, access control, response evaluation and continuous improvement.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Hugging Face",
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "LangChain",
+                "tint": "blue"
+              },
+              {
+                "label": "LangGraph",
+                "tint": "peach"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "lavender"
+              },
+              {
+                "label": "PostgreSQL",
+                "tint": "pink"
+              },
+              {
+                "label": "pgvector",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-5",
+            "label": "Machine Learning Engineering",
+            "title": "Understand",
+            "description": "Transform data into intelligent predictions. Develop machine learning solutions that uncover patterns, predict outcomes and support better business decisions. We build intelligent models for classification, forecasting, recommendation and predictive analytics.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Machine Learning Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Transform data into intelligent predictions. Develop machine learning solutions that uncover patterns, predict outcomes and support better business decisions. We build intelligent models for classification, forecasting, recommendation and predictive analytics.",
+                "tags": [
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your data and modelling opportunities. We evaluate data availability, quality, feature requirements, existing models and business objectives. Our assessment identifies suitable algorithms, model approaches and opportunities for improving prediction accuracy.",
+                "tags": [
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build, train and optimise intelligent models. We define model architecture, data preparation, training pipelines and evaluation metrics. Our roadmap covers experimentation, model validation, optimisation, deployment and ongoing performance monitoring.",
+                "tags": [
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PyTorch",
+                "tint": "blue"
+              },
+              {
+                "label": "TensorFlow",
+                "tint": "peach"
+              },
+              {
+                "label": "Python",
+                "tint": "lavender"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-6",
+            "label": "Model Deployment & AI Infrastructure",
+            "title": "Understand",
+            "description": "Take AI models from experimentation to production. Deploy and operate AI models in scalable production environments. We build model-serving infrastructure that supports efficient inference, reliable performance and growing application workloads.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Model Deployment & AI Infrastructure",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Take AI models from experimentation to production. Deploy and operate AI models in scalable production environments. We build model-serving infrastructure that supports efficient inference, reliable performance and growing application workloads.",
+                "tags": [
+                  "vLLM",
+                  "Hugging Face",
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your AI infrastructure and performance needs. We assess model requirements, hardware resources, inference workloads, latency expectations and infrastructure costs. Our evaluation identifies opportunities to improve model serving, resource utilisation and operational efficiency.",
+                "tags": [
+                  "vLLM",
+                  "Hugging Face",
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build an AI infrastructure designed to scale. We define deployment architecture, model-serving frameworks, infrastructure requirements and monitoring strategies. Our roadmap covers model optimisation, inference deployment, scaling, security and operational management.",
+                "tags": [
+                  "vLLM",
+                  "Hugging Face",
+                  "PyTorch",
+                  "TensorFlow",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "vLLM",
+                "tint": "blue"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "peach"
+              },
+              {
+                "label": "PyTorch",
+                "tint": "lavender"
+              },
+              {
+                "label": "TensorFlow",
+                "tint": "pink"
+              },
+              {
+                "label": "Python",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "genai-ai-ml-7",
+            "label": "AI Integration & Enablement",
+            "title": "Understand",
+            "description": "Connect AI capabilities to your existing business systems. Integrate intelligent AI capabilities into existing applications, enterprise platforms and business workflows. We help organisations introduce AI without disrupting their existing technology investments.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "AI Integration & Enablement",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Connect AI capabilities to your existing business systems. Integrate intelligent AI capabilities into existing applications, enterprise platforms and business workflows. We help organisations introduce AI without disrupting their existing technology investments.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Langflow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify opportunities to integrate AI into your ecosystem. We evaluate existing applications, APIs, data sources, business workflows and integration requirements. Our assessment identifies suitable AI integration points, technical dependencies and security considerations.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Langflow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Bring intelligent capabilities into your digital ecosystem. We define integration architecture, API connectivity, model access and workflow orchestration. Our roadmap covers implementation, testing, security, deployment and continuous AI enhancement.",
+                "tags": [
+                  "LangChain",
+                  "LangGraph",
+                  "Langflow",
+                  "Python",
+                  "Hugging Face"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "LangChain",
+                "tint": "blue"
+              },
+              {
+                "label": "LangGraph",
+                "tint": "peach"
+              },
+              {
+                "label": "Langflow",
+                "tint": "lavender"
+              },
+              {
+                "label": "Python",
+                "tint": "pink"
+              },
+              {
+                "label": "Hugging Face",
+                "tint": "apricot"
+              }
+            ]
+          }
+        ],
+        "datastores-vector-dbs": [
+          {
+            "id": "datastores-vector-dbs-1",
+            "label": "Database Architecture & Design",
+            "title": "Understand",
+            "description": "Build a strong data foundation for your applications. Design reliable and scalable database architectures that support business-critical applications. We create structured data models and storage strategies that improve data integrity, accessibility and long-term maintainability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Database Architecture & Design",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build a strong data foundation for your applications. Design reliable and scalable database architectures that support business-critical applications. We create structured data models and storage strategies that improve data integrity, accessibility and long-term maintainability.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your existing data architecture. We examine database structures, relationships, data models, workloads and application requirements. Our assessment identifies architectural limitations, data inconsistencies and opportunities to improve scalability and reliability.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design databases engineered for growth. We define database architecture, data modelling standards, indexing strategies and technology choices. Our roadmap covers implementation, data integrity, security, scalability and long-term database management.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PostgreSQL",
+                "tint": "blue"
+              },
+              {
+                "label": "SQL Server",
+                "tint": "peach"
+              },
+              {
+                "label": "Oracle",
+                "tint": "lavender"
+              },
+              {
+                "label": "MongoDB",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-2",
+            "label": "Relational Database Engineering",
+            "title": "Understand",
+            "description": "Power business applications with structured, reliable data. Develop robust relational database solutions that support complex business operations and transactional workloads. We engineer efficient database structures, queries and stored procedures for dependable application performance.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Relational Database Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Power business applications with structured, reliable data. Develop robust relational database solutions that support complex business operations and transactional workloads. We engineer efficient database structures, queries and stored procedures for dependable application performance.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your database health and capabilities. We evaluate database schemas, SQL queries, stored procedures, indexing, execution plans and transactional workloads. Our assessment identifies performance bottlenecks, inefficient queries and opportunities for database improvements.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer efficient and maintainable database systems. We define database schemas, SQL development standards, indexing strategies and optimisation approaches. Our roadmap covers database development, query tuning, security, backup and ongoing maintenance.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PostgreSQL",
+                "tint": "blue"
+              },
+              {
+                "label": "SQL Server",
+                "tint": "peach"
+              },
+              {
+                "label": "Oracle",
+                "tint": "lavender"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-3",
+            "label": "Vector Search & AI Data Solutions",
+            "title": "Understand",
+            "description": "Make your business data ready for intelligent applications. Transform traditional application data into searchable knowledge for AI-powered solutions. We build vector search capabilities that enable semantic discovery, contextual retrieval and retrieval-augmented generation (RAG).",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Vector Search & AI Data Solutions",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Make your business data ready for intelligent applications. Transform traditional application data into searchable knowledge for AI-powered solutions. We build vector search capabilities that enable semantic discovery, contextual retrieval and retrieval-augmented generation (RAG).",
+                "tags": [
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your data for AI-powered discovery. We assess existing data sources, document structures, embedding requirements and retrieval use cases. Our evaluation identifies suitable vector storage strategies, similarity search approaches and opportunities for AI integration.",
+                "tags": [
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Connect enterprise data with intelligent search. We design vector storage architecture, embedding pipelines, similarity search and RAG integration. Our roadmap covers data ingestion, indexing, retrieval optimisation, access controls and continuous improvement.",
+                "tags": [
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PostgreSQL",
+                "tint": "blue"
+              },
+              {
+                "label": "pgvector",
+                "tint": "peach"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-4",
+            "label": "NoSQL & Document Database Engineering",
+            "title": "Understand",
+            "description": "Build flexible data platforms for evolving applications. Develop modern data solutions that support flexible schemas, distributed workloads and dynamic application requirements. We help businesses manage application data efficiently while supporting changing product needs.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "NoSQL & Document Database Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build flexible data platforms for evolving applications. Develop modern data solutions that support flexible schemas, distributed workloads and dynamic application requirements. We help businesses manage application data efficiently while supporting changing product needs.",
+                "tags": [
+                  "MongoDB",
+                  "Redis"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your data models and storage requirements. We analyse existing data structures, access patterns, query workloads, consistency requirements and scalability expectations. Our assessment identifies suitable NoSQL approaches and opportunities to improve data management.",
+                "tags": [
+                  "MongoDB",
+                  "Redis"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design flexible data architectures that scale. We define document models, data access patterns, indexing strategies and deployment architecture. Our roadmap covers implementation, data migration, performance optimisation and operational management.",
+                "tags": [
+                  "MongoDB",
+                  "Redis"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "MongoDB",
+                "tint": "blue"
+              },
+              {
+                "label": "Redis",
+                "tint": "peach"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-5",
+            "label": "Caching & Real-Time Data Management",
+            "title": "Understand",
+            "description": "Deliver faster applications with real-time data access. Improve application responsiveness through intelligent caching and efficient data access strategies. We build solutions for session management, frequently accessed data, real-time processing and low-latency application experiences.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Caching & Real-Time Data Management",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Deliver faster applications with real-time data access. Improve application responsiveness through intelligent caching and efficient data access strategies. We build solutions for session management, frequently accessed data, real-time processing and low-latency application experiences.",
+                "tags": [
+                  "Redis",
+                  "PostgreSQL",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify performance gaps in your data access layer. We examine application response times, database workloads, caching opportunities, data consistency and real-time processing requirements. Our assessment identifies bottlenecks and opportunities to reduce database load.",
+                "tags": [
+                  "Redis",
+                  "PostgreSQL",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Engineer responsive data access for modern applications. We design caching strategies, data expiry policies, invalidation mechanisms and real-time data workflows. Our roadmap focuses on performance, reliability, consistency and efficient resource utilisation.",
+                "tags": [
+                  "Redis",
+                  "PostgreSQL",
+                  "MongoDB"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Redis",
+                "tint": "blue"
+              },
+              {
+                "label": "PostgreSQL",
+                "tint": "peach"
+              },
+              {
+                "label": "MongoDB",
+                "tint": "lavender"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-6",
+            "label": "Database Performance & Optimisation",
+            "title": "Understand",
+            "description": "Make every database operation work harder. Improve database efficiency through query optimisation, indexing and resource management. We help businesses achieve faster response times, efficient resource utilisation and reliable performance under growing workloads.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Database Performance & Optimisation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Make every database operation work harder. Improve database efficiency through query optimisation, indexing and resource management. We help businesses achieve faster response times, efficient resource utilisation and reliable performance under growing workloads.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB",
+                  "Redis"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover what's slowing your databases down. We analyse query execution plans, indexing, database workloads, locks, resource utilisation and configuration. Our assessment identifies performance bottlenecks and opportunities to improve database efficiency.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB",
+                  "Redis"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Optimise performance with measurable improvements. We develop an optimisation roadmap covering query tuning, indexing, database configuration and workload management. Our approach focuses on measurable performance improvements, scalability and operational stability.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB",
+                  "Redis"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PostgreSQL",
+                "tint": "blue"
+              },
+              {
+                "label": "SQL Server",
+                "tint": "peach"
+              },
+              {
+                "label": "Oracle",
+                "tint": "lavender"
+              },
+              {
+                "label": "MongoDB",
+                "tint": "pink"
+              },
+              {
+                "label": "Redis",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "datastores-vector-dbs-7",
+            "label": "Database Modernisation & Migration",
+            "title": "Understand",
+            "description": "Move your data platforms towards modern architecture. Modernise legacy database environments and transition to scalable, maintainable data platforms. We help businesses upgrade database technologies, simplify infrastructure and improve long-term operational efficiency.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Database Modernisation & Migration",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Move your data platforms towards modern architecture. Modernise legacy database environments and transition to scalable, maintainable data platforms. We help businesses upgrade database technologies, simplify infrastructure and improve long-term operational efficiency.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your migration risks and opportunities. We evaluate existing databases, schemas, dependencies, data volumes, application compatibility and performance requirements. Our assessment identifies migration challenges, technology alternatives and modernisation opportunities.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "A structured transition to modern data platforms. We develop a phased database migration and modernisation strategy covering schema conversion, data transfer, validation, application compatibility and cutover. Our approach prioritises data integrity and business continuity.",
+                "tags": [
+                  "PostgreSQL",
+                  "SQL Server",
+                  "Oracle",
+                  "MongoDB"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "PostgreSQL",
+                "tint": "blue"
+              },
+              {
+                "label": "SQL Server",
+                "tint": "peach"
+              },
+              {
+                "label": "Oracle",
+                "tint": "lavender"
+              },
+              {
+                "label": "MongoDB",
+                "tint": "pink"
+              }
+            ]
+          }
+        ],
+        "application-hosting": [
+          {
+            "id": "application-hosting-1",
+            "label": "Cloud Architecture & Infrastructure Design",
+            "title": "Understand",
+            "description": "Build a cloud foundation designed for growth. Design secure, scalable and resilient cloud environments that support modern business applications. We architect cloud infrastructure that balances performance, availability, security and operational efficiency.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Architecture & Infrastructure Design",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build a cloud foundation designed for growth. Design secure, scalable and resilient cloud environments that support modern business applications. We architect cloud infrastructure that balances performance, availability, security and operational efficiency.",
+                "tags": [
+                  "AWS",
+                  "Microsoft Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your cloud readiness and infrastructure needs. We analyse application workloads, infrastructure requirements, security controls, scalability expectations and existing hosting environments. Our assessment identifies architectural gaps and opportunities to improve cloud readiness.",
+                "tags": [
+                  "AWS",
+                  "Microsoft Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design the right cloud architecture for your business. We define cloud architecture, infrastructure components, networking, storage, database services and deployment strategies. Our roadmap covers implementation, security, scalability, monitoring and infrastructure management.",
+                "tags": [
+                  "AWS",
+                  "Microsoft Azure",
+                  "Google Cloud"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Microsoft Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-2",
+            "label": "Cloud Migration & Modernisation",
+            "title": "Understand",
+            "description": "Move beyond traditional infrastructure. Transform existing applications and infrastructure into modern cloud environments. We help businesses migrate workloads, modernise legacy applications and take advantage of cloud-native capabilities.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Migration & Modernisation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Move beyond traditional infrastructure. Transform existing applications and infrastructure into modern cloud environments. We help businesses migrate workloads, modernise legacy applications and take advantage of cloud-native capabilities.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Understand your migration opportunities and challenges. We evaluate existing infrastructure, application dependencies, database requirements, workloads and migration risks. Our assessment identifies suitable migration approaches and opportunities for modernisation.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "A structured journey from legacy systems to cloud. We develop a migration roadmap covering infrastructure provisioning, application migration, database transition, testing and production cutover. Our approach prioritises business continuity, security and minimal disruption.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Docker",
+                "tint": "pink"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-3",
+            "label": "Application Deployment & Hosting",
+            "title": "Understand",
+            "description": "Deploy applications with confidence. Scale without limits. Build reliable application hosting environments that support modern web applications, APIs and enterprise platforms. We establish deployment architectures designed for availability, performance and seamless delivery.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Application Deployment & Hosting",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Deploy applications with confidence. Scale without limits. Build reliable application hosting environments that support modern web applications, APIs and enterprise platforms. We establish deployment architectures designed for availability, performance and seamless delivery.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Vercel",
+                  "Cloudflare"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application hosting environment. We review existing hosting infrastructure, deployment processes, application performance, resource utilisation and availability requirements. Our assessment identifies opportunities to improve reliability and deployment efficiency.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Vercel",
+                  "Cloudflare"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create a reliable path from development to production. We define hosting architecture, environment configurations, deployment pipelines, domain management and monitoring. Our roadmap covers application deployment, scaling, backups and operational support.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Vercel",
+                  "Cloudflare"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Vercel",
+                "tint": "pink"
+              },
+              {
+                "label": "Cloudflare",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-4",
+            "label": "Cloud-Native Application Development",
+            "title": "Understand",
+            "description": "Engineer applications built for the cloud. Develop modern applications that take full advantage of cloud infrastructure and distributed architectures. We build scalable, resilient and independently deployable services designed for evolving business requirements.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud-Native Application Development",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Engineer applications built for the cloud. Develop modern applications that take full advantage of cloud infrastructure and distributed architectures. We build scalable, resilient and independently deployable services designed for evolving business requirements.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application architecture for cloud readiness. We examine application components, dependencies, scalability, deployment models and infrastructure requirements. Our assessment identifies opportunities to adopt cloud-native patterns and improve application resilience.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build applications engineered for cloud environments. We define cloud-native architecture, service boundaries, containerisation and deployment strategies. Our roadmap covers application development, orchestration, automation, monitoring and continuous delivery.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Docker",
+                "tint": "pink"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-5",
+            "label": "Serverless Architecture & Engineering",
+            "title": "Understand",
+            "description": "Focus on innovation, not infrastructure. Build event-driven applications without managing traditional server infrastructure. We develop serverless solutions that improve scalability, operational efficiency and resource utilisation while reducing infrastructure management overhead.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Serverless Architecture & Engineering",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Focus on innovation, not infrastructure. Build event-driven applications without managing traditional server infrastructure. We develop serverless solutions that improve scalability, operational efficiency and resource utilisation while reducing infrastructure management overhead.",
+                "tags": [
+                  "AWS Lambda",
+                  "Azure Functions",
+                  "Google Cloud Functions",
+                  "Serverless"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify workloads suited for serverless computing. We evaluate application workloads, execution patterns, event requirements, integration dependencies and performance expectations. Our assessment identifies suitable serverless opportunities and architectural considerations.",
+                "tags": [
+                  "AWS Lambda",
+                  "Azure Functions",
+                  "Google Cloud Functions",
+                  "Serverless"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Design applications that scale automatically. We define event-driven architecture, function design, API integrations and deployment workflows. Our roadmap covers implementation, monitoring, security, performance and cost management.",
+                "tags": [
+                  "AWS Lambda",
+                  "Azure Functions",
+                  "Google Cloud Functions",
+                  "Serverless"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS Lambda",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure Functions",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud Functions",
+                "tint": "lavender"
+              },
+              {
+                "label": "Serverless",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-6",
+            "label": "Edge Computing & Application Delivery",
+            "title": "Understand",
+            "description": "Bring applications closer to the people who use them. Improve application delivery through distributed edge networks and intelligent content delivery. We optimise application performance, reduce latency and provide faster digital experiences for geographically distributed users.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Edge Computing & Application Delivery",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Bring applications closer to the people who use them. Improve application delivery through distributed edge networks and intelligent content delivery. We optimise application performance, reduce latency and provide faster digital experiences for geographically distributed users.",
+                "tags": [
+                  "Cloudflare",
+                  "AWS CloudFront",
+                  "Vercel",
+                  "Serverless"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify opportunities to improve global application performance. We evaluate application response times, content delivery, network dependencies, caching strategies and traffic patterns. Our assessment identifies performance bottlenecks and opportunities for edge optimisation.",
+                "tags": [
+                  "Cloudflare",
+                  "AWS CloudFront",
+                  "Vercel",
+                  "Serverless"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Deliver faster and more resilient digital experiences. We define CDN architecture, caching policies, edge deployment strategies and traffic management. Our roadmap covers content optimisation, security, performance monitoring and continuous delivery improvements.",
+                "tags": [
+                  "Cloudflare",
+                  "AWS CloudFront",
+                  "Vercel",
+                  "Serverless"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Cloudflare",
+                "tint": "blue"
+              },
+              {
+                "label": "AWS CloudFront",
+                "tint": "peach"
+              },
+              {
+                "label": "Vercel",
+                "tint": "lavender"
+              },
+              {
+                "label": "Serverless",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "application-hosting-7",
+            "label": "Cloud Security & Cost Optimisation",
+            "title": "Understand",
+            "description": "Secure your cloud. Optimise every resource. Build secure and cost-efficient cloud environments through infrastructure governance, access management and resource optimisation. We help businesses strengthen cloud security while making better use of their infrastructure investments.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Security & Cost Optimisation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Secure your cloud. Optimise every resource. Build secure and cost-efficient cloud environments through infrastructure governance, access management and resource optimisation. We help businesses strengthen cloud security while making better use of their infrastructure investments.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Cloudflare"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover security gaps and unnecessary cloud spending. We evaluate identity and access management, network security, infrastructure configurations, resource utilisation and cloud spending. Our assessment identifies security risks, inefficient resources and optimisation opportunities.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Cloudflare"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Establish a secure and cost-efficient cloud strategy. We develop a roadmap covering security controls, access policies, infrastructure optimisation, monitoring and governance. Our approach focuses on operational resilience, cost visibility and continuous improvement.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Cloudflare"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Cloudflare",
+                "tint": "pink"
+              }
+            ]
+          }
+        ],
+        "devops-sre": [
+          {
+            "id": "devops-sre-1",
+            "label": "DevOps Strategy & Transformation",
+            "title": "Understand",
+            "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "DevOps Strategy & Transformation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your engineering and delivery practices. We review development workflows, release processes, infrastructure management, automation maturity and operational dependencies. Our assessment identifies bottlenecks, manual processes and opportunities to improve delivery efficiency.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a roadmap for continuous engineering improvement. We define DevOps architecture, automation priorities, tooling standards and implementation milestones. Our roadmap covers CI/CD adoption, infrastructure automation, deployment practices and continuous improvement.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Docker",
+                "tint": "blue"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "peach"
+              },
+              {
+                "label": "Terraform",
+                "tint": "lavender"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-2",
+            "label": "CI/CD Pipeline Automation",
+            "title": "Understand",
+            "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "CI/CD Pipeline Automation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover opportunities to improve your release process. We evaluate source control practices, build pipelines, testing automation, deployment workflows and release management. Our assessment identifies manual dependencies, delivery bottlenecks and opportunities for automation.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create a seamless path from code to production. We design CI/CD pipelines covering automated builds, code validation, testing, containerisation and deployment. Our roadmap establishes release workflows, environment management, approval controls and deployment automation.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "GitHub Actions",
+                "tint": "blue"
+              },
+              {
+                "label": "Docker",
+                "tint": "peach"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "lavender"
+              },
+              {
+                "label": "Terraform",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-3",
+            "label": "Containerisation & Orchestration",
+            "title": "Understand",
+            "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Containerisation & Orchestration",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application deployment architecture. We examine application dependencies, container readiness, deployment environments, resource requirements and orchestration needs. Our assessment identifies opportunities to improve portability, resource utilisation and application scalability.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a scalable container infrastructure. We define container architecture, image management, Kubernetes configurations and deployment strategies. Our roadmap covers containerisation, orchestration, service management, scaling and operational monitoring.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Docker",
+                "tint": "blue"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "peach"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-4",
+            "label": "Infrastructure as Code (IaC)",
+            "title": "Understand",
+            "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Infrastructure as Code (IaC)",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your infrastructure provisioning practices. We review existing infrastructure configurations, provisioning workflows, environment consistency and resource dependencies. Our assessment identifies manual processes, configuration drift and opportunities for infrastructure automation.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build repeatable infrastructure deployment workflows. We define infrastructure modules, environment configurations, state management and automation pipelines. Our roadmap covers provisioning, version control, infrastructure validation and continuous infrastructure management.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Terraform",
+                "tint": "blue"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "peach"
+              },
+              {
+                "label": "AWS",
+                "tint": "lavender"
+              },
+              {
+                "label": "Azure",
+                "tint": "pink"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-5",
+            "label": "Cloud Infrastructure Automation",
+            "title": "Understand",
+            "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Infrastructure Automation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify gaps in your cloud operations. We evaluate cloud infrastructure, provisioning workflows, resource configurations, access management and operational processes. Our assessment identifies opportunities to improve automation, consistency, security and resource utilisation.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create an automated and scalable cloud environment. We design infrastructure automation workflows, reusable configurations and deployment standards. Our roadmap covers cloud provisioning, environment management, security controls, monitoring and operational automation.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Terraform",
+                "tint": "pink"
+              },
+              {
+                "label": "Docker",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-6",
+            "label": "Monitoring & Observability",
+            "title": "Understand",
+            "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Monitoring & Observability",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover what is happening across your systems. We evaluate existing monitoring coverage, application metrics, infrastructure health, logging and alerting practices. Our assessment identifies visibility gaps, performance bottlenecks and opportunities for proactive issue detection.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a proactive monitoring and alerting ecosystem. We define monitoring architecture, key performance indicators, dashboards, alerting rules and operational reporting. Our roadmap covers metrics collection, visualisation, alert management and continuous observability improvements.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Prometheus",
+                "tint": "blue"
+              },
+              {
+                "label": "Grafana",
+                "tint": "peach"
+              },
+              {
+                "label": "Docker",
+                "tint": "lavender"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "devops-sre-7",
+            "label": "Site Reliability Engineering (SRE)",
+            "title": "Understand",
+            "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Site Reliability Engineering (SRE)",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate the reliability of your production environments. We examine service availability, incident history, performance metrics, deployment risks and operational processes. Our assessment identifies reliability gaps, operational risks and opportunities to strengthen system resilience.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build reliable systems with measurable service objectives. We establish service-level indicators, service-level objectives, alerting strategies and incident management practices. Our roadmap covers reliability improvements, capacity planning, automated recovery and continuous operational enhancement.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Prometheus",
+                "tint": "blue"
+              },
+              {
+                "label": "Grafana",
+                "tint": "peach"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "lavender"
+              },
+              {
+                "label": "Docker",
+                "tint": "pink"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "apricot"
+              }
+            ]
+          }
+        ],
+        "data-engineering": [
+          {
+            "id": "data-engineering-1",
+            "label": "DevOps Strategy & Transformation",
+            "title": "Understand",
+            "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "DevOps Strategy & Transformation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your engineering and delivery practices. We review development workflows, release processes, infrastructure management, automation maturity and operational dependencies. Our assessment identifies bottlenecks, manual processes and opportunities to improve delivery efficiency.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a roadmap for continuous engineering improvement. We define DevOps architecture, automation priorities, tooling standards and implementation milestones. Our roadmap covers CI/CD adoption, infrastructure automation, deployment practices and continuous improvement.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform",
+                  "GitHub Actions"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Docker",
+                "tint": "blue"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "peach"
+              },
+              {
+                "label": "Terraform",
+                "tint": "lavender"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-2",
+            "label": "CI/CD Pipeline Automation",
+            "title": "Understand",
+            "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "CI/CD Pipeline Automation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover opportunities to improve your release process. We evaluate source control practices, build pipelines, testing automation, deployment workflows and release management. Our assessment identifies manual dependencies, delivery bottlenecks and opportunities for automation.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create a seamless path from code to production. We design CI/CD pipelines covering automated builds, code validation, testing, containerisation and deployment. Our roadmap establishes release workflows, environment management, approval controls and deployment automation.",
+                "tags": [
+                  "GitHub Actions",
+                  "Docker",
+                  "Kubernetes",
+                  "Terraform"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "GitHub Actions",
+                "tint": "blue"
+              },
+              {
+                "label": "Docker",
+                "tint": "peach"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "lavender"
+              },
+              {
+                "label": "Terraform",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-3",
+            "label": "Containerisation & Orchestration",
+            "title": "Understand",
+            "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Containerisation & Orchestration",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your application deployment architecture. We examine application dependencies, container readiness, deployment environments, resource requirements and orchestration needs. Our assessment identifies opportunities to improve portability, resource utilisation and application scalability.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a scalable container infrastructure. We define container architecture, image management, Kubernetes configurations and deployment strategies. Our roadmap covers containerisation, orchestration, service management, scaling and operational monitoring.",
+                "tags": [
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Docker",
+                "tint": "blue"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "peach"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-4",
+            "label": "Infrastructure as Code (IaC)",
+            "title": "Understand",
+            "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Infrastructure as Code (IaC)",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your infrastructure provisioning practices. We review existing infrastructure configurations, provisioning workflows, environment consistency and resource dependencies. Our assessment identifies manual processes, configuration drift and opportunities for infrastructure automation.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build repeatable infrastructure deployment workflows. We define infrastructure modules, environment configurations, state management and automation pipelines. Our roadmap covers provisioning, version control, infrastructure validation and continuous infrastructure management.",
+                "tags": [
+                  "Terraform",
+                  "GitHub Actions",
+                  "AWS",
+                  "Azure",
+                  "Google Cloud"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Terraform",
+                "tint": "blue"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "peach"
+              },
+              {
+                "label": "AWS",
+                "tint": "lavender"
+              },
+              {
+                "label": "Azure",
+                "tint": "pink"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-5",
+            "label": "Cloud Infrastructure Automation",
+            "title": "Understand",
+            "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Infrastructure Automation",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Identify gaps in your cloud operations. We evaluate cloud infrastructure, provisioning workflows, resource configurations, access management and operational processes. Our assessment identifies opportunities to improve automation, consistency, security and resource utilisation.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create an automated and scalable cloud environment. We design infrastructure automation workflows, reusable configurations and deployment standards. Our roadmap covers cloud provisioning, environment management, security controls, monitoring and operational automation.",
+                "tags": [
+                  "AWS",
+                  "Azure",
+                  "Google Cloud",
+                  "Terraform",
+                  "Docker"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "AWS",
+                "tint": "blue"
+              },
+              {
+                "label": "Azure",
+                "tint": "peach"
+              },
+              {
+                "label": "Google Cloud",
+                "tint": "lavender"
+              },
+              {
+                "label": "Terraform",
+                "tint": "pink"
+              },
+              {
+                "label": "Docker",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-6",
+            "label": "Monitoring & Observability",
+            "title": "Understand",
+            "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Monitoring & Observability",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Discover what is happening across your systems. We evaluate existing monitoring coverage, application metrics, infrastructure health, logging and alerting practices. Our assessment identifies visibility gaps, performance bottlenecks and opportunities for proactive issue detection.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build a proactive monitoring and alerting ecosystem. We define monitoring architecture, key performance indicators, dashboards, alerting rules and operational reporting. Our roadmap covers metrics collection, visualisation, alert management and continuous observability improvements.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Docker",
+                  "Kubernetes"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Prometheus",
+                "tint": "blue"
+              },
+              {
+                "label": "Grafana",
+                "tint": "peach"
+              },
+              {
+                "label": "Docker",
+                "tint": "lavender"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-7",
+            "label": "Site Reliability Engineering (SRE)",
+            "title": "Understand",
+            "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Site Reliability Engineering (SRE)",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate the reliability of your production environments. We examine service availability, incident history, performance metrics, deployment risks and operational processes. Our assessment identifies reliability gaps, operational risks and opportunities to strengthen system resilience.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build reliable systems with measurable service objectives. We establish service-level indicators, service-level objectives, alerting strategies and incident management practices. Our roadmap covers reliability improvements, capacity planning, automated recovery and continuous operational enhancement.",
+                "tags": [
+                  "Prometheus",
+                  "Grafana",
+                  "Kubernetes",
+                  "Docker",
+                  "GitHub Actions"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/products",
+            "technologies": [
+              {
+                "label": "Prometheus",
+                "tint": "blue"
+              },
+              {
+                "label": "Grafana",
+                "tint": "peach"
+              },
+              {
+                "label": "Kubernetes",
+                "tint": "lavender"
+              },
+              {
+                "label": "Docker",
+                "tint": "pink"
+              },
+              {
+                "label": "GitHub Actions",
+                "tint": "apricot"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "eng-carousel",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { LightHeroSectionData } from "@/types/content";
@@ -13,6 +13,26 @@ export function LightHeroSection({ data }: { data: LightHeroSectionData }) {
   const initialTab =
     data.subTabs?.find((t) => t.active)?.id ?? data.subTabs?.[0]?.id ?? "";
   const [activeTab, setActiveTab] = useState(initialTab);
+
+  useEffect(() => {
+    if (data.variant !== "engineering" || typeof window === "undefined") return;
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (tabParam && data.subTabs?.some((t) => t.id === tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [data.variant, data.subTabs]);
+
+  const handleEngineeringTabClick = (tabId: string) => {
+    setActiveTab(tabId);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tabId);
+      window.history.replaceState({}, "", url.toString());
+      window.dispatchEvent(
+        new CustomEvent("engineering-tab-change", { detail: tabId })
+      );
+    }
+  };
 
   if (data.variant === "products") {
     const subtitleLines = data.subtitle.split("\n");
@@ -152,7 +172,7 @@ export function LightHeroSection({ data }: { data: LightHeroSectionData }) {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => handleEngineeringTabClick(tab.id)}
                     className={`engineering-tab ${isSelected ? "active" : ""}`}
                   >
                     {tab.label}
@@ -192,7 +212,7 @@ export function LightHeroSection({ data }: { data: LightHeroSectionData }) {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => handleEngineeringTabClick(tab.id)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                       isSelected
                         ? "bg-[#E2F5E7] font-semibold text-[#0E7A4B]"

@@ -17,7 +17,7 @@ export function ProductDeepDiveSection({
   const activeTab = product.tabs[tabIdx] ?? product.tabs[0];
   const restLines = data.titleRest.split("\n");
 
-  const metricsToShow = activeTab?.metrics ?? product.metrics;
+  const metricsToShow = activeTab?.metrics ?? product.metrics ?? [];
 
   return (
     <section className="product-showcase" id={data.id}>
@@ -125,9 +125,20 @@ export function ProductDeepDiveSection({
                 aria-live="polite"
               >
                 <h4 className="dashboard-panel-heading">{activeTab.heading}</h4>
-                <p className="dashboard-panel-description">{activeTab.body}</p>
+                {activeTab.body && (
+                  <p className="dashboard-panel-description">{activeTab.body}</p>
+                )}
 
-                {activeTab.features && activeTab.features.length > 0 ? (
+                {activeTab.highlights && activeTab.highlights.length > 0 ? (
+                  <div className="dashboard-highlights">
+                    <h5>Key Highlights</h5>
+                    <ul>
+                      {activeTab.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : activeTab.features && activeTab.features.length > 0 ? (
                   <div className="dashboard-feature-list">
                     {activeTab.features.map((feat) => (
                       <div key={feat.title} className="dashboard-feature">

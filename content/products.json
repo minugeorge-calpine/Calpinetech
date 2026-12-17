@@ -5,8 +5,8 @@
     "description": "From intelligent hiring to enterprise compliance, our products turn complex business challenges into simple, scalable solutions.",
     "keywords": [
       "HRTray",
-      "Infrata",
-      "Pinglance",
+      "FlyBuilds",
+      "Pineglance",
       "Calpine Products",
       "Enterprise AI SaaS"
     ]
@@ -18,17 +18,7 @@
       "variant": "products",
       "titleLine1": "Products Built to",
       "titleLine2Highlight": "Solve Real Challenges",
-      "subtitle": "From intelligent hiring to enterprise compliance, our products turn complex\nbusiness challenges into simple, scalable solutions.",
-      "primaryCta": {
-        "label": "Explore Our Products",
-        "href": "#product-showcase",
-        "variant": "primary"
-      },
-      "secondaryCta": {
-        "label": "Talk to Our Team",
-        "href": "/contact",
-        "variant": "outline"
-      }
+      "subtitle": "From intelligent hiring to enterprise compliance, our products turn complex\nbusiness challenges into simple, scalable solutions."
     },
     {
       "id": "product-showcase",
@@ -41,403 +31,401 @@
           "id": "hrtray",
           "number": "01",
           "name": "HRTray",
-          "eyebrow": "INTELLIGENT HIRING · AI-POWERED MODULE",
-          "summary": "Screen applications against job descriptions, rank what's worth reading, and guide recruiters through every stage of the hire.",
-          "tags": ["Gen AI", "ML", "NLP"],
+          "eyebrow": "AI-POWERED RECRUITMENT · INTELLIGENT TALENT DISCOVERY",
+          "summary": "Transform recruitment with AI-driven resume screening. HRTray analyses applications, matches candidates to job requirements, and helps recruiters identify the right talent faster with less manual effort.",
+          "tags": [
+            "Generative AI",
+            "Machine Learning",
+            "NLP",
+            "Semantic Search"
+          ],
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
             {
               "id": "overview",
               "label": "Overview",
-              "heading": "What HRTray does",
-              "body": "HRTray turns recruitment into a faster, more structured workflow. It screens applications against job descriptions, ranks relevant candidates, and helps recruiters make hiring decisions with less manual effort.",
-              "metrics": [
-                { "value": "68%", "label": "Less time spent screening" },
-                { "value": "94%", "label": "Screening accuracy" },
-                { "value": "75%", "label": "Faster application processing" }
+              "heading": "Smarter Recruitment. Better Talent Decisions.",
+              "body": "HRTray simplifies recruitment through intelligent resume screening and candidate matching. Using Artificial Intelligence, Machine Learning, Natural Language Processing and semantic search, it analyses applications against job requirements to identify the most relevant candidates. From receiving applications to shortlisting qualified talent, HRTray reduces repetitive screening work, improves recruitment efficiency and enables HR teams to focus on finding the right people.",
+              "highlights": [
+                "AI-powered resume screening and candidate matching.",
+                "Intelligent candidate ranking based on job requirements.",
+                "Automated application processing.",
+                "Website career-page integration.",
+                "Candidate feedback and recruiter notifications.",
+                "Reduced manual screening effort."
               ]
             },
             {
               "id": "features",
               "label": "Features",
-              "heading": "Recruitment features",
-              "body": "Tools designed to make candidate screening clearer, faster and more consistent.",
+              "heading": "Intelligent Tools for Modern Recruitment",
+              "body": "",
               "features": [
                 {
                   "title": "AI Resume Screening",
-                  "description": "Compare candidate profiles with job requirements."
+                  "description": "Automatically analyse large volumes of resumes and identify candidates whose qualifications and experience align with job descriptions."
                 },
                 {
-                  "title": "Smart Candidate Ranking",
-                  "description": "Prioritize applications by role relevance."
+                  "title": "Intelligent Candidate Matching",
+                  "description": "Leverage Machine Learning, NLP and semantic search to evaluate candidate relevance beyond simple keyword matching."
                 },
                 {
-                  "title": "Recruitment Workflow",
-                  "description": "Organize candidate review and next steps."
+                  "title": "Automated Candidate Ranking",
+                  "description": "Organise applicants based on their suitability for a role, helping recruiters prioritise the most relevant profiles."
                 },
                 {
-                  "title": "Candidate Insights",
-                  "description": "Review key skills and experience in context."
+                  "title": "Recruitment Website Integration",
+                  "description": "Integrate HRTray with your organisation's career page to streamline applications and receive qualified candidate profiles."
+                },
+                {
+                  "title": "Real-Time Notifications & Feedback",
+                  "description": "Keep recruiters informed about shortlisted candidates and provide applicants with timely selection feedback."
+                },
+                {
+                  "title": "Continuous Learning",
+                  "description": "Use recruiter feedback to improve screening recommendations and make the candidate selection process more effective over time."
                 }
               ]
             },
             {
               "id": "usecase",
               "label": "Use Case",
-              "heading": "How teams use HRTray",
-              "body": "A structured workflow from job requirements to candidate shortlisting.",
+              "heading": "Designed for Every Recruitment Environment",
+              "body": "",
               "steps": [
                 {
                   "number": "01",
-                  "title": "Define the role",
-                  "description": "Set the job requirements and essential skills."
+                  "title": "Enterprise Recruitment",
+                  "description": "Manage high-volume recruitment across departments and multiple job openings. Automate initial screening and help talent acquisition teams focus on qualified applicants."
                 },
                 {
                   "number": "02",
-                  "title": "Review applications",
-                  "description": "Analyze resumes against the role criteria."
+                  "title": "Small & Medium Businesses",
+                  "description": "Simplify hiring without extensive recruitment resources. Identify suitable candidates faster and reduce the administrative effort involved in reviewing applications."
                 },
                 {
                   "number": "03",
-                  "title": "Build a shortlist",
-                  "description": "Prioritize relevant candidates for recruiter review."
+                  "title": "Placement & Recruitment Consultants",
+                  "description": "Screen candidate databases against multiple job requirements, identify relevant profiles and improve the efficiency of candidate shortlisting."
+                },
+                {
+                  "number": "04",
+                  "title": "HR Training & Placement Centres",
+                  "description": "Evaluate candidate profiles against employment opportunities and streamline the process of connecting trained candidates with potential employers."
                 }
               ]
             },
             {
               "id": "results",
               "label": "Results",
-              "heading": "Hiring workflow insights",
-              "body": "Illustrative metrics showing the outcomes recruitment teams can monitor.",
-              "metrics": [
-                { "value": "68%", "label": "Screening time saved" },
-                { "value": "94%", "label": "Screening accuracy" },
-                { "value": "75%", "label": "Faster processing" }
+              "heading": "Recruitment That Delivers Better Outcomes",
+              "body": "HRTray transforms traditional recruitment into a more intelligent, structured and efficient process.",
+              "features": [
+                {
+                  "title": "Faster Screening",
+                  "description": "Process large volumes of applications with automated resume analysis, reducing the time spent on manual screening."
+                },
+                {
+                  "title": "Better Candidate Discovery",
+                  "description": "Identify relevant candidates through intelligent matching that considers skills, qualifications and job requirements."
+                },
+                {
+                  "title": "Reduced Recruitment Workload",
+                  "description": "Minimise repetitive administrative tasks and allow recruiters to concentrate on candidate engagement and hiring decisions."
+                },
+                {
+                  "title": "More Efficient Hiring Workflow",
+                  "description": "Streamline the journey from application collection to candidate shortlisting through integrated recruitment tools."
+                },
+                {
+                  "title": "Scalable Recruitment Operations",
+                  "description": "Support growing recruitment requirements across organisations of different sizes and recruitment environments."
+                },
+                {
+                  "title": "Data-Driven Decisions",
+                  "description": "Provide recruiters with structured candidate insights to support more informed shortlisting decisions."
+                }
               ]
             }
           ],
-          "metrics": [
-            { "value": "68%", "label": "Less time spent screening" },
-            { "value": "94%", "label": "Screening accuracy" },
-            { "value": "75%", "label": "Faster application processing" }
-          ]
+          "metrics": []
         },
         {
-          "id": "infrata",
+          "id": "flybuilds",
           "number": "02",
-          "name": "Infrata",
-          "eyebrow": "INFRASTRUCTURE · INTELLIGENT OPERATIONS",
-          "summary": "Bring infrastructure information into one clearer workflow. Help teams monitor operations, organize system insights, and identify issues that need attention.",
-          "tags": ["Analytics", "Automation", "Cloud"],
+          "name": "FlyBuilds",
+          "eyebrow": "MOBILE APP DISTRIBUTION · SIMPLIFIED BUILD SHARING",
+          "summary": "Share, distribute and manage Android and iOS app builds effortlessly. FlyBuilds simplifies app testing with secure sharing links, iOS device provisioning, version management and real-time download tracking — bringing developers, testers and clients together.",
+          "tags": [
+            "Mobile DevOps",
+            "App Distribution",
+            "Android",
+            "iOS"
+          ],
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
             {
               "id": "overview",
               "label": "Overview",
-              "heading": "What Infrata does",
-              "body": "Infrata helps teams bring infrastructure information together, monitor important signals, and turn operational data into practical next steps.",
-              "metrics": [
-                { "value": "24/7", "label": "System visibility" },
-                { "value": "360°", "label": "Operations overview" },
-                { "value": "Live", "label": "Status monitoring" }
+              "heading": "Test Early. Ship Better. Fly with Every Build.",
+              "body": "FlyBuilds makes mobile application distribution simple, fast and collaborative. It provides developers and teams with a central platform to upload, manage and securely share Android APK and iOS IPA builds. From generating shareable links and managing app versions to registering iOS testing devices and tracking downloads, FlyBuilds streamlines the entire build distribution process. Whether you're sharing development builds with internal teams, collecting feedback from testers or delivering releases to clients, FlyBuilds keeps everyone connected and working with the right build.",
+              "highlights": [
+                "Seamless Android APK and iOS IPA distribution.",
+                "Automated iOS device registration with UDID support.",
+                "Secure, shareable links and QR codes.",
+                "Centralised application version management.",
+                "Download analytics and activity tracking.",
+                "Team collaboration and access permissions."
               ]
             },
             {
               "id": "features",
               "label": "Features",
-              "heading": "Infrastructure features",
-              "body": "A central place to understand systems, operations and important changes.",
+              "heading": "Everything You Need to Distribute App Builds",
+              "body": "",
               "features": [
                 {
-                  "title": "System Monitoring",
-                  "description": "Review system health and operational signals."
+                  "title": "Cross-Platform Build Distribution",
+                  "description": "Upload and distribute Android APK and iOS IPA files through a single platform. Simplify build sharing across devices, teams and testing environments."
                 },
                 {
-                  "title": "Operational Insights",
-                  "description": "Bring important metrics into a clearer view."
+                  "title": "Automated iOS Device Provisioning",
+                  "description": "Simplify iOS testing with automatic device registration. Testers can register their own devices and install development builds without manually collecting UDIDs."
                 },
                 {
-                  "title": "Issue Tracking",
-                  "description": "Organize issues that require follow-up."
+                  "title": "Smart Version Management",
+                  "description": "Keep all your application builds organised in one place. Upload multiple versions, track updates and ensure teams and stakeholders have access to the right build."
                 },
                 {
-                  "title": "Status Reporting",
-                  "description": "Summarize infrastructure conditions for teams."
+                  "title": "Secure Sharing & Access Control",
+                  "description": "Generate shareable links and QR codes with configurable permissions, expiration dates and access limits. Control who can view, download or upload builds."
+                },
+                {
+                  "title": "Download Analytics & Activity Tracking",
+                  "description": "Monitor build downloads, track user activity and access detailed download logs. Gain visibility into build distribution and team engagement."
+                },
+                {
+                  "title": "Team Collaboration & Notifications",
+                  "description": "Invite developers, testers and stakeholders through email. Manage team-level permissions and receive email and Slack notifications about build uploads and updates."
                 }
               ]
             },
             {
               "id": "usecase",
               "label": "Use Case",
-              "heading": "How teams use Infrata",
-              "body": "A practical workflow for understanding infrastructure conditions.",
+              "heading": "Built for Every Stage of Mobile App Development",
+              "body": "",
               "steps": [
                 {
                   "number": "01",
-                  "title": "Connect system information",
-                  "description": "Bring relevant operational data together."
+                  "title": "Development & QA Teams",
+                  "description": "Share development builds instantly, distribute updates and streamline testing across Android and iOS devices. Keep developers and QA teams aligned throughout the development lifecycle."
                 },
                 {
                   "number": "02",
-                  "title": "Monitor key signals",
-                  "description": "Review system conditions and changes."
+                  "title": "Product Managers & Team Leads",
+                  "description": "Distribute application builds to internal teams, coordinate testing activities and collect feedback. Maintain visibility into build versions, downloads and development progress."
                 },
                 {
                   "number": "03",
-                  "title": "Coordinate action",
-                  "description": "Prioritize follow-up based on operational needs."
+                  "title": "Clients & Stakeholders",
+                  "description": "Share app builds with clients, reviewers and business stakeholders through simple links or QR codes. Enable easy installation and feedback without requiring technical knowledge."
+                },
+                {
+                  "number": "04",
+                  "title": "Agencies & Enterprises",
+                  "description": "Manage multiple applications, development teams and client projects through centralised build distribution. Control access, streamline collaboration and scale mobile app delivery."
                 }
               ]
             },
             {
               "id": "results",
               "label": "Results",
-              "heading": "Operational insights",
-              "body": "Example indicators for an infrastructure monitoring dashboard.",
-              "metrics": [
-                { "value": "24/7", "label": "Monitoring visibility" },
-                { "value": "360°", "label": "System overview" },
-                { "value": "Live", "label": "Status updates" }
+              "heading": "Deliver Better Builds. Faster.",
+              "body": "FlyBuilds removes the complexity of mobile app distribution, helping development teams spend less time managing build delivery and more time building great applications.",
+              "features": [
+                {
+                  "title": "Faster Build Distribution",
+                  "description": "Share Android and iOS application builds instantly through secure links and QR codes, eliminating cumbersome manual distribution processes."
+                },
+                {
+                  "title": "Simplified iOS Testing",
+                  "description": "Reduce the complexity of registering testing devices with automated UDID provisioning and a streamlined installation process."
+                },
+                {
+                  "title": "Better Team Collaboration",
+                  "description": "Bring developers, testers, product managers and clients together with centralised build sharing and configurable access permissions."
+                },
+                {
+                  "title": "Complete Build Visibility",
+                  "description": "Track downloads, monitor activity and maintain visibility into application versions and distribution progress."
+                },
+                {
+                  "title": "Reduced Operational Effort",
+                  "description": "Minimise repetitive tasks associated with sharing builds, managing testers and coordinating application updates."
+                },
+                {
+                  "title": "More Efficient Release Cycles",
+                  "description": "Accelerate the journey from development to testing and stakeholder review with a streamlined mobile app distribution workflow."
+                }
               ]
             }
           ],
-          "metrics": [
-            { "value": "24/7", "label": "System visibility" },
-            { "value": "360°", "label": "Operations overview" },
-            { "value": "Live", "label": "Status monitoring" }
-          ]
+          "metrics": []
         },
         {
-          "id": "pinglance",
+          "id": "pineglance",
           "number": "03",
-          "name": "Pinglance",
-          "eyebrow": "BUSINESS WORKFLOWS · CONNECTED EXPERIENCES",
-          "summary": "Simplify everyday business interactions with a connected workflow for requests, communication, and tracking important updates.",
-          "tags": ["Workflows", "Insights", "Productivity"],
+          "name": "Pineglance",
+          "eyebrow": "AI-POWERED EVENT PHOTO SHARING · SMART PHOTO DISCOVERY",
+          "summary": "Transform event photography with intelligent photo discovery and instant sharing. Pineglance uses AI-powered face recognition to automatically organise event photos, helping guests find and access their pictures through personalised links and QR codes.",
+          "tags": [
+            "Generative AI",
+            "Computer Vision",
+            "Face Recognition",
+            "Cloud Technology"
+          ],
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
             {
               "id": "overview",
               "label": "Overview",
-              "heading": "What Pinglance does",
-              "body": "Pinglance brings key interactions and workflow updates into one organized experience, helping teams track requests, stay informed, and coordinate their next steps.",
-              "metrics": [
-                { "value": "One", "label": "Connected workspace" },
-                { "value": "Live", "label": "Activity visibility" },
-                { "value": "Clear", "label": "Request tracking" }
+              "heading": "Every Moment Captured. Every Memory Found.",
+              "body": "Pineglance transforms the way event photos are organised, discovered and shared. Powered by AI face recognition, it automatically groups event photographs by individuals, allowing guests to find their pictures with nothing more than a selfie. Designed for photographers, event organisers and private hosts, Pineglance eliminates the hassle of manually sorting and distributing thousands of photographs. From uploading event galleries to delivering personalised photo collections through WhatsApp, shareable links and QR codes, Pineglance makes every captured moment easy to find and enjoy.",
+              "highlights": [
+                "AI-powered face recognition and photo discovery.",
+                "Automatic photo organisation and grouping.",
+                "Personalised photo galleries for every guest.",
+                "Instant sharing through WhatsApp and QR codes.",
+                "Private and secure album sharing.",
+                "Custom branding and dedicated subdomains."
               ]
             },
             {
               "id": "features",
               "label": "Features",
-              "heading": "Workflow features",
-              "body": "Organize everyday work and make important tasks easier to understand.",
+              "heading": "Intelligent Features for Effortless Photo Sharing",
+              "body": "",
               "features": [
                 {
-                  "title": "Request Tracking",
-                  "description": "Keep requests organized from start to finish."
+                  "title": "AI-Powered Face Recognition",
+                  "description": "Automatically detect and recognise faces across large event galleries. Help guests discover their photographs without manually browsing through hundreds or thousands of images."
                 },
                 {
-                  "title": "Activity Updates",
-                  "description": "See changes and important workflow events."
+                  "title": "Smart Photo Grouping",
+                  "description": "Automatically organise photographs based on recognised individuals. Create personalised collections that make finding and accessing event memories effortless."
                 },
                 {
-                  "title": "Team Coordination",
-                  "description": "Make ownership and next steps easier to follow."
+                  "title": "Selfie-Based Photo Discovery",
+                  "description": "Let guests find their event photographs simply by uploading a selfie. Pineglance identifies matching faces and presents their personalised photo collection."
                 },
                 {
-                  "title": "Progress Overview",
-                  "description": "Review active and completed work."
+                  "title": "Instant WhatsApp & QR Code Sharing",
+                  "description": "Make photo delivery effortless with personalised links and QR codes. Share event galleries directly through WhatsApp, allowing guests to access their pictures without installing an application."
+                },
+                {
+                  "title": "Private & Secure Photo Galleries",
+                  "description": "Protect event memories with password-protected albums, controlled access and secure gallery sharing. Allow guests to access their personalised collections privately."
+                },
+                {
+                  "title": "Custom Branding & Studio Subdomains",
+                  "description": "Create a professional photo-sharing experience with your own studio branding. Add your logo, customise gallery identity and use a dedicated subdomain to strengthen your brand with every delivery."
                 }
               ]
             },
             {
               "id": "usecase",
               "label": "Use Case",
-              "heading": "How teams use Pinglance",
-              "body": "A simple approach to coordinating work and tracking progress.",
+              "heading": "Made for Every Event. Designed for Every Memory.",
+              "body": "",
               "steps": [
                 {
                   "number": "01",
-                  "title": "Create a request",
-                  "description": "Record the request and its relevant details."
+                  "title": "Professional Photographers",
+                  "description": "Simplify post-event workflows by automatically organising thousands of photographs. Deliver personalised galleries to clients and guests, reduce manual sorting and create a professional branded photo-sharing experience."
                 },
                 {
                   "number": "02",
-                  "title": "Coordinate the work",
-                  "description": "Track updates and the next action."
+                  "title": "Event Organisers",
+                  "description": "Make event photo distribution effortless. Allow attendees to discover their pictures through selfies and QR codes, improving engagement and delivering a memorable experience."
                 },
                 {
                   "number": "03",
-                  "title": "Review completion",
-                  "description": "Confirm status and keep a clear record."
+                  "title": "Corporate & Institutional Events",
+                  "description": "Simplify photo discovery and sharing across conferences, corporate gatherings, college festivals and public events. Help participants find their photographs without searching through entire event galleries."
+                },
+                {
+                  "number": "04",
+                  "title": "Private Hosts & Celebrations",
+                  "description": "Make weddings, birthdays, family gatherings and personal celebrations more memorable. Share event photographs with guests through personalised galleries, making every captured moment easy to find and enjoy."
                 }
               ]
             },
             {
               "id": "results",
               "label": "Results",
-              "heading": "Workflow performance",
-              "body": "Example indicators for understanding activity across a connected workspace.",
-              "metrics": [
-                { "value": "One", "label": "Central workspace" },
-                { "value": "Live", "label": "Activity updates" },
-                { "value": "Clear", "label": "Progress tracking" }
+              "heading": "From Thousands of Photos to Personalised Memories.",
+              "body": "Pineglance turns traditional event photo distribution into an intelligent, automated and personalised experience.",
+              "features": [
+                {
+                  "title": "Less Manual Work",
+                  "description": "Eliminate time-consuming manual photo sorting and tagging through AI-powered face recognition and automatic grouping."
+                },
+                {
+                  "title": "Instant Photo Discovery",
+                  "description": "Help guests find their photographs in seconds using a simple selfie instead of browsing through entire event galleries."
+                },
+                {
+                  "title": "Faster Photo Delivery",
+                  "description": "Deliver personalised photo collections through WhatsApp, QR codes and shareable links without complicated distribution processes."
+                },
+                {
+                  "title": "Better Guest Engagement",
+                  "description": "Create an interactive photo-sharing experience that encourages guests to discover, access and enjoy their event memories."
+                },
+                {
+                  "title": "Stronger Photographer Branding",
+                  "description": "Build a professional client experience through custom logos, branded galleries and dedicated studio subdomains."
+                },
+                {
+                  "title": "Private & Controlled Sharing",
+                  "description": "Give guests access to their own photo collections through personalised links and controlled album access, helping maintain privacy throughout the sharing experience."
+                }
               ]
             }
           ],
-          "metrics": [
-            { "value": "One", "label": "Connected workspace" },
-            { "value": "Live", "label": "Activity visibility" },
-            { "value": "Clear", "label": "Request tracking" }
-          ]
+          "metrics": []
         }
       ]
     },
     {
       "id": "our-approach",
       "type": "dark-cards",
-      "eyebrow": "OUR APPROACH",
-      "titlePrefix": "We Don't Build Technology",
-      "titleLine2": "For Technology's Sake.",
-      "subtitle": "We start with the problem, understand the people behind it, and build focused\nproducts that make complex work simpler.",
+      "eyebrow": "OUR PRODUCT PHILOSOPHY",
+      "titlePrefix": "We Build Products That Make Work Better.",
+      "subtitle": "Every great product starts with a real-world need. We turn complex challenges into intuitive, scalable software products that simplify processes, empower people, and help businesses move forward.",
       "align": "left",
       "cards": [
         {
           "id": "app-1",
           "number": "01",
           "title": "Solve the Problem",
-          "description": "Start with a real business challenge — not a feature roadmap or trend. Every product begins with a deep understanding of what's broken."
+          "description": "We identify everyday business challenges and build products around meaningful solutions. Every product starts with a clear purpose: making something difficult simpler, faster, or better."
         },
         {
           "id": "app-2",
           "number": "02",
-          "title": "Build with Intelligence",
-          "description": "Use AI and automation where they create meaningful value. We apply machine learning and generative AI to compress effort and surface insight."
+          "title": "Make Technology Work Smarter",
+          "description": "We bring together thoughtful engineering, intelligent automation, and modern technologies to create products that improve efficiency, reduce complexity, and deliver lasting value."
         },
         {
           "id": "app-3",
           "number": "03",
-          "title": "Design for Reality",
-          "description": "Create products that fit naturally into existing workflows. We design for adoption, not admiration."
-        }
-      ]
-    },
-    {
-      "id": "prod-intelligence",
-      "type": "tech-expertise",
-      "variant": "intelligence",
-      "titlePrefix": "",
-      "titleHighlight": "Intelligence",
-      "titleSuffix": "Behind Every Product.",
-      "subtitle": "Machine Intelligence Architecture powering Calpine's enterprise product suite.",
-      "categories": [
-        {
-          "id": "ai-ml",
-          "label": "AI / ML",
-          "panelTitle": "Machine Intelligence Architecture",
-          "technologies": [
-            { "name": "PyTorch / JAX", "shortCode": "Neural Networks", "accentColor": "#7C3AED" },
-            { "name": "Vector Search", "shortCode": "Pinecone & Milvus", "accentColor": "#0284C7" },
-            { "name": "LangChain", "shortCode": "Orchestration & RAG", "accentColor": "#D97706" },
-            { "name": "ONNX Runtime", "shortCode": "Edge Optimization", "accentColor": "#059669" },
-            { "name": "Python AI", "shortCode": "FastAPI & Ray", "accentColor": "#4F46E5" },
-            { "name": "AutoGPT / CrewAI", "shortCode": "Agent Workflows", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "generative-ai",
-          "label": "Generative AI",
-          "panelTitle": "Generative AI Solutions",
-          "technologies": [
-            { "name": "GPT Models", "shortCode": "Text Generation", "accentColor": "#7C3AED" },
-            { "name": "Claude", "shortCode": "Reasoning & Analysis", "accentColor": "#0284C7" },
-            { "name": "Gemini", "shortCode": "Multimodal AI", "accentColor": "#D97706" },
-            { "name": "Stable Diffusion", "shortCode": "Image Generation", "accentColor": "#059669" },
-            { "name": "Hugging Face", "shortCode": "Open Models", "accentColor": "#4F46E5" },
-            { "name": "RAG Systems", "shortCode": "Knowledge Retrieval", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "nlp",
-          "label": "NLP",
-          "panelTitle": "Natural Language Processing",
-          "technologies": [
-            { "name": "Transformers", "shortCode": "Language Models", "accentColor": "#7C3AED" },
-            { "name": "Text Analytics", "shortCode": "Text Understanding", "accentColor": "#0284C7" },
-            { "name": "NER", "shortCode": "Entity Recognition", "accentColor": "#D97706" },
-            { "name": "Sentiment AI", "shortCode": "Opinion Analysis", "accentColor": "#059669" },
-            { "name": "Embeddings", "shortCode": "Semantic Search", "accentColor": "#4F46E5" },
-            { "name": "Speech AI", "shortCode": "Speech Processing", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "datastores",
-          "label": "Datastores & Vector DBs",
-          "panelTitle": "Data & Vector Infrastructure",
-          "technologies": [
-            { "name": "PostgreSQL", "shortCode": "Relational Data", "accentColor": "#7C3AED" },
-            { "name": "Pinecone", "shortCode": "Vector Search", "accentColor": "#0284C7" },
-            { "name": "MongoDB", "shortCode": "Document Database", "accentColor": "#D97706" },
-            { "name": "Redis", "shortCode": "In-Memory Cache", "accentColor": "#059669" },
-            { "name": "Weaviate", "shortCode": "Vector Database", "accentColor": "#4F46E5" },
-            { "name": "Elasticsearch", "shortCode": "Search & Analytics", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "automation",
-          "label": "Automation & Agents",
-          "panelTitle": "Intelligent Automation & Agents",
-          "technologies": [
-            { "name": "LangGraph", "shortCode": "Agent Orchestration", "accentColor": "#7C3AED" },
-            { "name": "CrewAI", "shortCode": "Multi-Agent Systems", "accentColor": "#0284C7" },
-            { "name": "n8n", "shortCode": "Workflow Automation", "accentColor": "#D97706" },
-            { "name": "AutoGen", "shortCode": "Agent Collaboration", "accentColor": "#059669" },
-            { "name": "Tool Calling", "shortCode": "Task Execution", "accentColor": "#4F46E5" },
-            { "name": "RPA", "shortCode": "Process Automation", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "cloud",
-          "label": "Cloud & Infrastructure",
-          "panelTitle": "Cloud & Infrastructure",
-          "technologies": [
-            { "name": "AWS", "shortCode": "Cloud Services", "accentColor": "#7C3AED" },
-            { "name": "Azure", "shortCode": "Cloud Platform", "accentColor": "#0284C7" },
-            { "name": "Docker", "shortCode": "Containerization", "accentColor": "#D97706" },
-            { "name": "Kubernetes", "shortCode": "Orchestration", "accentColor": "#059669" },
-            { "name": "Terraform", "shortCode": "Infrastructure as Code", "accentColor": "#4F46E5" },
-            { "name": "CI / CD", "shortCode": "Deployment Pipelines", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "engineering",
-          "label": "Product Engineering",
-          "panelTitle": "Product Engineering Ecosystem",
-          "technologies": [
-            { "name": "React", "shortCode": "Frontend Development", "accentColor": "#7C3AED" },
-            { "name": "Node.js", "shortCode": "Backend Services", "accentColor": "#0284C7" },
-            { "name": ".NET", "shortCode": "Application Services", "accentColor": "#D97706" },
-            { "name": "Python", "shortCode": "Backend & AI", "accentColor": "#059669" },
-            { "name": "REST APIs", "shortCode": "System Integration", "accentColor": "#4F46E5" },
-            { "name": "Microservices", "shortCode": "Scalable Systems", "accentColor": "#E11D48" }
-          ]
-        },
-        {
-          "id": "ux",
-          "label": "UX & Design Systems",
-          "panelTitle": "UX & Design Systems",
-          "technologies": [
-            { "name": "Figma", "shortCode": "Interface Design", "accentColor": "#7C3AED" },
-            { "name": "Design Tokens", "shortCode": "Visual Consistency", "accentColor": "#0284C7" },
-            { "name": "UI Components", "shortCode": "Reusable Patterns", "accentColor": "#D97706" },
-            { "name": "Accessibility", "shortCode": "Inclusive Design", "accentColor": "#059669" },
-            { "name": "Prototyping", "shortCode": "Interactive Flows", "accentColor": "#4F46E5" },
-            { "name": "Design Systems", "shortCode": "Scalable UI", "accentColor": "#E11D48" }
-          ]
+          "title": "Design for Real-World Impact",
+          "description": "Great technology should fit naturally into people's lives and workflows. We focus on intuitive experiences, practical functionality, and scalable solutions that grow with changing needs."
         }
       ]
     },
