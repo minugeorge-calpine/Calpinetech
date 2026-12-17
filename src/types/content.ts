@@ -461,6 +461,8 @@ export interface FeatureCarouselSectionData {
     titleLine1: string;
     titleLine2: string;
     description: string;
+    ctaLabel?: string;
+    ctaHref?: string;
     image: string;
     alt: string;
   }[];

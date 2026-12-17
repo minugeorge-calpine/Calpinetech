@@ -343,8 +343,8 @@
               "id": "pe-discovery",
               "number": "01.",
               "title": "Product Discovery & Strategy",
-              "image": "/assets/image/consulting-tab-sec.png",
-              "imageAlt": "Product discovery and strategy roadmap",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Product discovery, business strategy and product planning",
               "steps": [
                 {
                   "heading": "Understand the Vision",
@@ -365,8 +365,8 @@
               "id": "pe-architecture",
               "number": "02.",
               "title": "Product Architecture & Design",
-              "image": "/assets/image/product-tab.png",
-              "imageAlt": "Scalable product architecture and design",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Product architecture, system design and user experience design",
               "steps": [
                 {
                   "heading": "Define the Architecture",
@@ -387,8 +387,8 @@
               "id": "pe-web",
               "number": "03.",
               "title": "Web Application Development",
-              "image": "/assets/image/webapp.png",
-              "imageAlt": "Modern responsive web application development",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Web application development and responsive frontend engineering",
               "steps": [
                 {
                   "heading": "Design & Structure",
@@ -409,8 +409,8 @@
               "id": "pe-mobile",
               "number": "04.",
               "title": "Mobile Application Development",
-              "image": "/assets/image/mobil-app.png",
-              "imageAlt": "Cross-platform mobile application development",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Mobile application development for iOS and Android",
               "steps": [
                 {
                   "heading": "Plan the Experience",
@@ -428,33 +428,33 @@
               "takeaway": "Feature-rich mobile applications delivering seamless experiences across iOS and Android."
             },
             {
-              "id": "pe-embedded",
+              "id": "pe-backend",
               "number": "05.",
-              "title": "Embedded & Application Engineering",
-              "image": "/assets/image/bakentapi.png",
-              "imageAlt": "Embedded systems, backend services and secure API engineering",
+              "title": "Backend & API Engineering",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Backend engineering, API development and system integration",
               "steps": [
                 {
-                  "heading": "Design Core Systems",
-                  "description": "Define application logic, embedded firmware interfaces, database structures, service architecture and integration patterns."
+                  "heading": "Design Backend Systems",
+                  "description": "Define application logic, database structures, service architecture and integration patterns."
                 },
                 {
                   "heading": "Build & Connect",
-                  "description": "Develop secure APIs, backend services and integrations with connected hardware, third-party platforms and enterprise systems."
+                  "description": "Develop secure APIs, backend services and integrations with third-party platforms and enterprise systems."
                 },
                 {
                   "heading": "Scale & Optimize",
                   "description": "Improve performance, data processing, security and system reliability as business demands grow."
                 }
               ],
-              "takeaway": "Reliable embedded and backend systems built for integration, performance and scale."
+              "takeaway": "Reliable backend systems and secure APIs built for integration, performance and scale."
             },
             {
               "id": "pe-qa",
               "number": "06.",
               "title": "Quality Engineering & Testing",
-              "image": "/assets/image/quality.png",
-              "imageAlt": "Automated quality engineering and testing",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Software quality engineering, testing and automation",
               "steps": [
                 {
                   "heading": "Define Quality Standards",
@@ -470,6 +470,28 @@
                 }
               ],
               "takeaway": "Thoroughly validated software with improved reliability, performance and release confidence."
+            },
+            {
+              "id": "pe-modernization",
+              "number": "07.",
+              "title": "Product Modernization & Scaling",
+              "image": "/assets/image/product-consulting.png",
+              "imageAlt": "Product modernization, legacy application transformation and scaling",
+              "steps": [
+                {
+                  "heading": "Assess Existing Systems",
+                  "description": "Evaluate application architecture, technology limitations, performance issues and modernization opportunities."
+                },
+                {
+                  "heading": "Modernize & Transform",
+                  "description": "Upgrade legacy applications, improve system architecture and introduce modern engineering practices."
+                },
+                {
+                  "heading": "Scale With Confidence",
+                  "description": "Optimize infrastructure, improve application performance and establish a foundation for continuous product evolution."
+                }
+              ],
+              "takeaway": "A modernized technology foundation designed for better performance and future business growth."
             }
           ],
           "industries": {
@@ -498,8 +520,9 @@
             ]
           },
           "process": {
-            "titlePrefix": "From Idea to",
-            "titleHighlight": "Product",
+            "titlePrefix": "A",
+            "titleHighlight": "Clear Way",
+            "titleSuffix": "Forward.",
             "steps": [
               {
                 "id": "pe-p1",
@@ -565,21 +588,21 @@
           "benefits": [
             {
               "id": "db-b1",
-              "title": "Create With\nPurpose",
+              "title": "Create With Purpose",
               "description": "Align brand identity and design decisions with your business vision and market positioning.",
               "icon": "target",
               "iconColor": "#7C3AED"
             },
             {
               "id": "db-b2",
-              "title": "Design Around\nPeople",
+              "title": "Design Around People",
               "description": "Create intuitive digital experiences that reflect real user needs and expectations.",
               "icon": "users",
               "iconColor": "#2563EB"
             },
             {
               "id": "db-b3",
-              "title": "Build Brand\nRecognition",
+              "title": "Build Brand Recognition",
               "description": "Establish a consistent visual identity across digital platforms and customer touchpoints.",
               "icon": "sparkles",
               "iconColor": "#0E7A4B"
@@ -587,14 +610,14 @@
           ],
           "servicesHeadingLine1": "Our Design &",
           "servicesHeadingHighlight": "Branding Services",
-          "servicesSubtitle": "Strategic brand positioning, visual identity, UI/UX and web design.",
+          "servicesSubtitle": "Building meaningful brands and digital experiences.",
           "services": [
             {
               "id": "db-strategy",
               "number": "01.",
               "title": "Brand Strategy & Positioning",
-              "image": "/assets/image/design.png",
-              "imageAlt": "Brand strategy and positioning workshop",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "Brand strategy, business positioning and brand direction",
               "steps": [
                 {
                   "heading": "Understand Your Business",
@@ -615,8 +638,8 @@
               "id": "db-identity",
               "number": "02.",
               "title": "Brand Identity & Logo Design",
-              "image": "/assets/image/design-branding.png",
-              "imageAlt": "Brand identity and logo design system",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "Brand identity, logo design and visual branding",
               "steps": [
                 {
                   "heading": "Discover Your Identity",
@@ -637,8 +660,8 @@
               "id": "db-uiux",
               "number": "03.",
               "title": "UI/UX Strategy & Design",
-              "image": "/assets/image/ui-ux-bg.png",
-              "imageAlt": "UI/UX strategy, wireframes and interactive prototypes",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "UI UX strategy, user research and interface design",
               "steps": [
                 {
                   "heading": "Understand Your Users",
@@ -659,8 +682,8 @@
               "id": "db-web",
               "number": "04.",
               "title": "Website Design & Development",
-              "image": "/assets/image/webapp.png",
-              "imageAlt": "Responsive website design and development",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "Website design, responsive development and digital experiences",
               "steps": [
                 {
                   "heading": "Define the Experience",
@@ -681,8 +704,8 @@
               "id": "db-marketing",
               "number": "05.",
               "title": "Digital & Marketing Design",
-              "image": "/assets/image/digitalmarketing-bg.png",
-              "imageAlt": "Digital creatives and marketing design assets",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "Digital marketing creatives, campaign visuals and social media design",
               "steps": [
                 {
                   "heading": "Plan the Communication",
@@ -703,8 +726,8 @@
               "id": "db-refresh",
               "number": "06.",
               "title": "Brand Refresh & Redesign",
-              "image": "/assets/image/product-exp.png",
-              "imageAlt": "Brand refresh and visual redesign",
+              "image": "/assets/image/design-brand.png",
+              "imageAlt": "Brand refresh, visual identity redesign and brand transformation",
               "steps": [
                 {
                   "heading": "Evaluate Your Brand",
@@ -748,34 +771,35 @@
             ]
           },
           "process": {
-            "titlePrefix": "How We Bring",
-            "titleHighlight": "Brands to Life",
+            "titlePrefix": "A",
+            "titleHighlight": "Clear Way",
+            "titleSuffix": "Forward.",
             "steps": [
               {
                 "id": "db-p1",
                 "title": "Discover",
-                "description": "Understand your business, audience and objectives.",
+                "description": "Understand your business, audience, market and brand objectives.",
                 "icon": "compass",
                 "tint": "peach"
               },
               {
                 "id": "db-p2",
                 "title": "Define",
-                "description": "Establish positioning and experience strategy.",
+                "description": "Establish brand positioning, design direction and experience strategy.",
                 "icon": "target",
                 "tint": "blue"
               },
               {
                 "id": "db-p3",
-                "title": "Design & Refine",
-                "description": "Create visual identities and validate usability.",
+                "title": "Design",
+                "description": "Create visual identities, interfaces and digital experiences.",
                 "icon": "sparkles",
                 "tint": "sky"
               },
               {
                 "id": "db-p4",
-                "title": "Deliver",
-                "description": "Provide final assets, guidelines and support.",
+                "title": "Refine",
+                "description": "Validate designs through feedback, usability and consistency reviews.",
                 "icon": "layers",
                 "tint": "green"
               }
@@ -843,7 +867,7 @@
               "id": "dm-strategy",
               "number": "01.",
               "title": "Digital Marketing Strategy",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Digital marketing strategy, market research and growth planning",
               "steps": [
                 {
@@ -865,7 +889,7 @@
               "id": "dm-seo",
               "number": "02.",
               "title": "Search Engine Optimization (SEO)",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Search engine optimization, keyword research and organic growth",
               "steps": [
                 {
@@ -887,7 +911,7 @@
               "id": "dm-performance",
               "number": "03.",
               "title": "Performance Marketing & Paid Advertising",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Performance marketing, paid advertising and digital campaigns",
               "steps": [
                 {
@@ -909,7 +933,7 @@
               "id": "dm-content",
               "number": "04.",
               "title": "Content Marketing Strategy",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Content marketing strategy, editorial planning and content distribution",
               "steps": [
                 {
@@ -931,7 +955,7 @@
               "id": "dm-social",
               "number": "05.",
               "title": "Social Media Marketing",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Social media marketing, audience engagement and brand communication",
               "steps": [
                 {
@@ -953,7 +977,7 @@
               "id": "dm-automation",
               "number": "06.",
               "title": "Marketing Automation & Lead Generation",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Marketing automation, lead generation and customer engagement workflows",
               "steps": [
                 {
@@ -975,7 +999,7 @@
               "id": "dm-analytics",
               "number": "07.",
               "title": "Marketing Analytics & Optimization",
-              "image": "/assets/image/ai-consulting-img.png",
+              "image": "/assets/image/digital-marketing-tab.png",
               "imageAlt": "Marketing analytics, performance tracking and data-driven optimization",
               "steps": [
                 {

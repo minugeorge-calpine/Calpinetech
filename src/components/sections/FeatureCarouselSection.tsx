@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import type { FeatureCarouselSectionData } from "@/types/content";
 
 export function FeatureCarouselSection({
@@ -41,6 +42,16 @@ export function FeatureCarouselSection({
                     {slide.titleLine2}
                   </h2>
                   <p>{slide.description}</p>
+                  {slide.ctaLabel && slide.ctaHref && (
+                    <Link
+                      href={slide.ctaHref}
+                      className="btn-primary"
+                      style={{ marginTop: "18px" }}
+                    >
+                      <span>{slide.ctaLabel}</span>
+                      <span className="build-arrow">→</span>
+                    </Link>
+                  )}
                 </div>
 
                 <div className="engineering-feature-image">

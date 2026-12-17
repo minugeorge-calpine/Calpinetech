@@ -3698,15 +3698,19 @@
           "titleLine1": "Simpler Releases",
           "titleLine2": "Stronger Systems",
           "description": "Connect your infrastructure, delivery pipelines and monitoring.",
-          "image": "/assets/image/engineering.png",
+          "ctaLabel": "View related projects",
+          "ctaHref": "/products",
+          "image": "/assets/image/Isometric-Delivery-Pipeline-Graphic.png",
           "alt": "Cloud infrastructure and DevOps systems"
         },
         {
           "id": "slide-2",
-          "titleLine1": "Build Faster",
-          "titleLine2": "Scale Smarter",
-          "description": "Streamline development workflows and build scalable, reliable applications.",
-          "image": "/assets/image/enterprise-cloude.png",
+          "titleLine1": "Faster Deployments.",
+          "titleLine2": "Fewer Bottlenecks.",
+          "description": "Automate your development pipeline, streamline testing, and deliver software updates with greater speed and confidence.",
+          "ctaLabel": "View related projects",
+          "ctaHref": "/products",
+          "image": "/assets/image/faster-deploy.png",
           "alt": "Automated software deployment"
         },
         {
@@ -3714,7 +3718,9 @@
           "titleLine1": "Reliable Systems",
           "titleLine2": "Built for Growth",
           "description": "Improve system visibility, performance and reliability with intelligent monitoring.",
-          "image": "/assets/image/productmonit.png",
+          "ctaLabel": "View related projects",
+          "ctaHref": "/products",
+          "image": "/assets/image/reliability.png",
           "alt": "System monitoring and performance analytics"
         }
       ]
