@@ -36,27 +36,27 @@
             "titleHighlight": "AI potential",
             "titleSuffix": "into",
             "titleLine2": "business progress.",
-            "description": "We build focused products that combine AI, engineering and\nthoughtful design to solve meaningful problems that matter most."
+            "description": "We help businesses identify, design and implement practical AI solutions that\nautomate operations, unlock insights and create new opportunities for growth."
           },
           "benefits": [
             {
               "id": "ai-b1",
-              "title": "Reduce Repetitive\nWork",
-              "description": "Automate routine tasks so your\nteams can focus on what matters.",
+              "title": "Work Smarter",
+              "description": "Automate repetitive tasks and simplify complex business workflows with intelligent AI solutions.",
               "icon": "layers",
               "iconColor": "#2563EB"
             },
             {
               "id": "ai-b2",
-              "title": "Support Better\nDecisions",
-              "description": "Turn your data into clearer, faster\ninsights.",
+              "title": "Make Better Decisions",
+              "description": "Transform business data into meaningful insights with AI-powered analysis and intelligence.",
               "icon": "bar-chart",
               "iconColor": "#EA580C"
             },
             {
               "id": "ai-b3",
-              "title": "Invest With\nClarity",
-              "description": "Prioritize opportunities that deliver\nreal value.",
+              "title": "Innovate With Confidence",
+              "description": "Identify valuable AI opportunities and turn them into secure, scalable business solutions.",
               "icon": "shield",
               "iconColor": "#0E7A4B"
             }
@@ -229,19 +229,19 @@
                 "id": "ai-ind-1",
                 "icon": "shield",
                 "title": "Healthcare & Life Sciences",
-                "description": "Explore document search, administrative support and data review, with attention to privacy and oversight."
+                "description": "Intelligent document processing, knowledge discovery and administrative automation."
               },
               {
                 "id": "ai-ind-2",
                 "icon": "cpu",
                 "title": "Manufacturing & Operations",
-                "description": "Assess opportunities in quality inspection, maintenance planning and operational knowledge access."
+                "description": "Predictive maintenance, quality inspection and operational intelligence."
               },
               {
                 "id": "ai-ind-3",
                 "icon": "globe",
                 "title": "Retail & E-commerce",
-                "description": "Explore product discovery, customer support and demand forecasting."
+                "description": "Intelligent product discovery, customer support and demand forecasting."
               }
             ]
           },
@@ -252,29 +252,29 @@
             "steps": [
               {
                 "id": "ai-p1",
-                "title": "Understand",
-                "description": "Your goals, systems\nand readiness.",
+                "title": "Discover",
+                "description": "Understand business goals, challenges and AI opportunities.",
                 "icon": "compass",
                 "tint": "peach"
               },
               {
                 "id": "ai-p2",
                 "title": "Prioritize",
-                "description": "Opportunities with\npractical value.",
+                "description": "Identify high-value AI use cases based on feasibility and impact.",
                 "icon": "target",
                 "tint": "blue"
               },
               {
                 "id": "ai-p3",
                 "title": "Validate",
-                "description": "Test ideas before\nscaling.",
+                "description": "Test selected ideas through prototypes and proof of concepts.",
                 "icon": "shield",
                 "tint": "sky"
               },
               {
                 "id": "ai-p4",
                 "title": "Plan",
-                "description": "A roadmap your team can\nact on.",
+                "description": "Define an actionable AI adoption and implementation roadmap.",
                 "icon": "layers",
                 "tint": "green"
               }
@@ -282,11 +282,11 @@
             "takeawaysTitle": "What You'll Take Away",
             "takeaways": [
               "AI readiness assessment",
-              "Prioritized use case shortlist",
-              "AI strategy and implementation roadmap",
-              "Governance recommendations",
+              "Prioritized AI use-case shortlist",
+              "AI solution architecture and roadmap",
+              "AI governance recommendations",
               "Change management and adoption plan",
-              "Pilot findings, where included"
+              "Proof-of-concept findings"
             ]
           },
           "relatedTabs": [
@@ -310,27 +310,27 @@
           "hero": {
             "titlePrefix": "From Product Vision to",
             "titleHighlight": "Engineering Excellence.",
-            "description": "We build focused products that combine AI, engineering and\nthoughtful design to solve meaningful problems that matter most."
+            "description": "We help businesses transform ideas into successful digital products through strategic product thinking, robust architecture and end-to-end software engineering."
           },
           "benefits": [
             {
               "id": "pe-b1",
-              "title": "Build With\nPurpose",
-              "description": "Translate business requirements\ninto well-defined product solutions.",
+              "title": "Build With Purpose",
+              "description": "Translate business requirements into clear product strategies and practical engineering solutions.",
               "icon": "target",
               "iconColor": "#2563EB"
             },
             {
               "id": "pe-b2",
-              "title": "Engineer for\nScale",
-              "description": "Develop flexible architectures that\nsupport evolving needs.",
+              "title": "Engineer for Scale",
+              "description": "Create flexible, secure architectures designed to support growing users, data and business demands.",
               "icon": "layers",
               "iconColor": "#EA580C"
             },
             {
               "id": "pe-b3",
-              "title": "Deliver With\nConfidence",
-              "description": "Improve product quality through\nstructured development and testing.",
+              "title": "Deliver With Confidence",
+              "description": "Build reliable products through modern development practices, quality engineering and continuous improvement.",
               "icon": "shield",
               "iconColor": "#0E7A4B"
             }
@@ -504,28 +504,28 @@
               {
                 "id": "pe-p1",
                 "title": "Discover",
-                "description": "Understand product vision,\nuser needs and requirements.",
+                "description": "Understand product vision, user needs and requirements.",
                 "icon": "compass",
                 "tint": "peach"
               },
               {
                 "id": "pe-p2",
                 "title": "Architect",
-                "description": "Define technical architecture\nand technology choices.",
+                "description": "Define technical architecture and technology choices.",
                 "icon": "layers",
                 "tint": "blue"
               },
               {
                 "id": "pe-p3",
                 "title": "Build & Validate",
-                "description": "Develop prototypes and\nvalidate product experiences.",
+                "description": "Develop prototypes and validate product experiences.",
                 "icon": "cpu",
                 "tint": "sky"
               },
               {
                 "id": "pe-p4",
                 "title": "Launch & Scale",
-                "description": "Establish deployment, quality\nand growth strategies.",
+                "description": "Establish deployment, quality and growth strategies.",
                 "icon": "zap",
                 "tint": "green"
               }
@@ -560,27 +560,27 @@
           "hero": {
             "titlePrefix": "Design Experiences",
             "titleHighlight": "That Make Your Brand Matter.",
-            "description": "We build focused products that combine AI, engineering and\nthoughtful design to solve meaningful problems that matter most."
+            "description": "We create distinctive brand identities and intuitive digital experiences that connect businesses with their audiences and turn ideas into meaningful interactions."
           },
           "benefits": [
             {
               "id": "db-b1",
               "title": "Create With\nPurpose",
-              "description": "Connect business objectives with\nmeaningful design decisions.",
+              "description": "Align brand identity and design decisions with your business vision and market positioning.",
               "icon": "target",
               "iconColor": "#7C3AED"
             },
             {
               "id": "db-b2",
               "title": "Design Around\nPeople",
-              "description": "Build intuitive experiences around\nreal user needs and behaviours.",
+              "description": "Create intuitive digital experiences that reflect real user needs and expectations.",
               "icon": "users",
               "iconColor": "#2563EB"
             },
             {
               "id": "db-b3",
               "title": "Build Brand\nRecognition",
-              "description": "Establish a consistent identity across\nevery customer touchpoint.",
+              "description": "Establish a consistent visual identity across digital platforms and customer touchpoints.",
               "icon": "sparkles",
               "iconColor": "#0E7A4B"
             }
@@ -754,28 +754,28 @@
               {
                 "id": "db-p1",
                 "title": "Discover",
-                "description": "Understand your business,\naudience and objectives.",
+                "description": "Understand your business, audience and objectives.",
                 "icon": "compass",
                 "tint": "peach"
               },
               {
                 "id": "db-p2",
                 "title": "Define",
-                "description": "Establish positioning and\nexperience strategy.",
+                "description": "Establish positioning and experience strategy.",
                 "icon": "target",
                 "tint": "blue"
               },
               {
                 "id": "db-p3",
                 "title": "Design & Refine",
-                "description": "Create visual identities\nand validate usability.",
+                "description": "Create visual identities and validate usability.",
                 "icon": "sparkles",
                 "tint": "sky"
               },
               {
                 "id": "db-p4",
                 "title": "Deliver",
-                "description": "Provide final assets,\nguidelines and support.",
+                "description": "Provide final assets, guidelines and support.",
                 "icon": "layers",
                 "tint": "green"
               }
@@ -801,6 +801,279 @@
               "title": "Product Engineering Consulting",
               "description": "Build what's next with applied technology.",
               "linkLabel": "Explore product engineering"
+            }
+          ]
+        },
+        {
+          "id": "digital-marketing",
+          "tabLabel": "Digital Marketing Consulting",
+          "hero": {
+            "titlePrefix": "Grow Your Digital Presence.",
+            "titleHighlight": "Accelerate Your Business.",
+            "description": "We help businesses reach the right audiences, strengthen their online presence and generate meaningful growth through strategic, data-driven digital marketing."
+          },
+          "benefits": [
+            {
+              "id": "dm-b1",
+              "title": "Reach the Right Audience",
+              "description": "Connect your brand with relevant audiences through targeted digital channels and search visibility.",
+              "icon": "target",
+              "iconColor": "#2563EB"
+            },
+            {
+              "id": "dm-b2",
+              "title": "Turn Engagement Into Growth",
+              "description": "Create meaningful customer interactions that generate qualified leads and conversions.",
+              "icon": "trending-up",
+              "iconColor": "#EA580C"
+            },
+            {
+              "id": "dm-b3",
+              "title": "Measure What Matters",
+              "description": "Use marketing analytics and performance insights to continuously improve campaign effectiveness.",
+              "icon": "bar-chart",
+              "iconColor": "#0E7A4B"
+            }
+          ],
+          "servicesHeadingLine1": "Our Digital Marketing",
+          "servicesHeadingHighlight": "Services",
+          "servicesSubtitle": "Strategic, data-driven digital marketing to grow your presence.",
+          "services": [
+            {
+              "id": "dm-strategy",
+              "number": "01.",
+              "title": "Digital Marketing Strategy",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Digital marketing strategy, market research and growth planning",
+              "steps": [
+                {
+                  "heading": "Understand Your Market",
+                  "description": "Analyse your business, target audience, competitors and existing digital presence to identify growth opportunities."
+                },
+                {
+                  "heading": "Define Your Strategy",
+                  "description": "Select the right marketing channels, audience segments, messaging and campaign priorities."
+                },
+                {
+                  "heading": "Plan for Growth",
+                  "description": "Establish measurable objectives, marketing budgets and an actionable execution roadmap."
+                }
+              ],
+              "takeaway": "A comprehensive digital marketing strategy, channel roadmap and measurable growth objectives."
+            },
+            {
+              "id": "dm-seo",
+              "number": "02.",
+              "title": "Search Engine Optimization (SEO)",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Search engine optimization, keyword research and organic growth",
+              "steps": [
+                {
+                  "heading": "Audit & Discover",
+                  "description": "Evaluate website performance, search visibility, technical issues and keyword opportunities."
+                },
+                {
+                  "heading": "Optimize & Improve",
+                  "description": "Enhance website structure, content, page experience and technical SEO to improve search rankings."
+                },
+                {
+                  "heading": "Monitor & Grow",
+                  "description": "Track search performance, analyse traffic trends and continuously improve organic visibility."
+                }
+              ],
+              "takeaway": "An actionable SEO roadmap, optimized website structure and strategy for sustainable organic growth."
+            },
+            {
+              "id": "dm-performance",
+              "number": "03.",
+              "title": "Performance Marketing & Paid Advertising",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Performance marketing, paid advertising and digital campaigns",
+              "steps": [
+                {
+                  "heading": "Identify Your Audience",
+                  "description": "Define customer segments, campaign objectives and targeting opportunities."
+                },
+                {
+                  "heading": "Launch Targeted Campaigns",
+                  "description": "Plan and manage paid advertising across search, social media and relevant digital platforms."
+                },
+                {
+                  "heading": "Optimize Campaign Performance",
+                  "description": "Monitor campaign results, improve targeting and refine budgets to increase effectiveness."
+                }
+              ],
+              "takeaway": "A paid advertising strategy, campaign structure and performance measurement framework."
+            },
+            {
+              "id": "dm-content",
+              "number": "04.",
+              "title": "Content Marketing Strategy",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Content marketing strategy, editorial planning and content distribution",
+              "steps": [
+                {
+                  "heading": "Understand Your Audience",
+                  "description": "Identify audience interests, information needs and content discovery patterns."
+                },
+                {
+                  "heading": "Develop Content Strategy",
+                  "description": "Create content themes, editorial plans and distribution strategies aligned with business goals."
+                },
+                {
+                  "heading": "Create & Distribute",
+                  "description": "Develop and distribute relevant content across websites, blogs and digital channels."
+                }
+              ],
+              "takeaway": "A content strategy, editorial calendar and distribution plan aligned with your business objectives."
+            },
+            {
+              "id": "dm-social",
+              "number": "05.",
+              "title": "Social Media Marketing",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Social media marketing, audience engagement and brand communication",
+              "steps": [
+                {
+                  "heading": "Define Your Social Presence",
+                  "description": "Identify relevant platforms, audience segments and brand communication priorities."
+                },
+                {
+                  "heading": "Create & Engage",
+                  "description": "Develop engaging content, manage social interactions and build consistent brand communication."
+                },
+                {
+                  "heading": "Measure & Improve",
+                  "description": "Monitor audience engagement, campaign performance and opportunities to grow your social presence."
+                }
+              ],
+              "takeaway": "A social media strategy, content calendar and audience engagement roadmap."
+            },
+            {
+              "id": "dm-automation",
+              "number": "06.",
+              "title": "Marketing Automation & Lead Generation",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Marketing automation, lead generation and customer engagement workflows",
+              "steps": [
+                {
+                  "heading": "Map Customer Journeys",
+                  "description": "Understand how prospects discover, evaluate and engage with your business."
+                },
+                {
+                  "heading": "Automate Engagement",
+                  "description": "Design automated email campaigns, lead nurturing workflows and customer communication processes."
+                },
+                {
+                  "heading": "Improve Conversions",
+                  "description": "Connect marketing platforms, track lead progression and optimize conversion opportunities."
+                }
+              ],
+              "takeaway": "A marketing automation strategy, lead nurturing workflows and conversion improvement roadmap."
+            },
+            {
+              "id": "dm-analytics",
+              "number": "07.",
+              "title": "Marketing Analytics & Optimization",
+              "image": "/assets/image/ai-consulting-img.png",
+              "imageAlt": "Marketing analytics, performance tracking and data-driven optimization",
+              "steps": [
+                {
+                  "heading": "Measure Performance",
+                  "description": "Establish meaningful KPIs and track performance across digital marketing channels."
+                },
+                {
+                  "heading": "Understand Customer Behaviour",
+                  "description": "Analyse audience engagement, website interactions and conversion patterns."
+                },
+                {
+                  "heading": "Optimize & Improve",
+                  "description": "Use performance insights to refine campaigns, improve customer journeys and maximize marketing effectiveness."
+                }
+              ],
+              "takeaway": "A marketing measurement framework, performance dashboard and data-driven optimization strategy."
+            }
+          ],
+          "industries": {
+            "titlePrefix": "Explore What",
+            "titleHighlight": "Digital Marketing",
+            "titleSuffix": "Could Do In Your Industry.",
+            "cards": [
+              {
+                "id": "dm-ind-1",
+                "icon": "cpu",
+                "title": "Technology & SaaS",
+                "description": "Lead generation, content marketing and customer acquisition."
+              },
+              {
+                "id": "dm-ind-2",
+                "icon": "globe",
+                "title": "Retail & E-commerce",
+                "description": "Product visibility, paid campaigns and conversion optimization."
+              },
+              {
+                "id": "dm-ind-3",
+                "icon": "shield",
+                "title": "Professional Services",
+                "description": "Brand visibility, targeted outreach and qualified lead generation."
+              }
+            ]
+          },
+          "process": {
+            "titlePrefix": "A",
+            "titleHighlight": "Clear Way",
+            "titleSuffix": "Forward.",
+            "steps": [
+              {
+                "id": "dm-p1",
+                "title": "Discover",
+                "description": "Understand your business goals, audience and existing digital presence.",
+                "icon": "compass",
+                "tint": "peach"
+              },
+              {
+                "id": "dm-p2",
+                "title": "Strategize",
+                "description": "Define marketing channels, campaigns and measurable objectives.",
+                "icon": "target",
+                "tint": "blue"
+              },
+              {
+                "id": "dm-p3",
+                "title": "Execute",
+                "description": "Launch SEO, content, advertising and engagement campaigns.",
+                "icon": "layers",
+                "tint": "sky"
+              },
+              {
+                "id": "dm-p4",
+                "title": "Optimize",
+                "description": "Analyse performance and continuously improve results.",
+                "icon": "trending-up",
+                "tint": "green"
+              }
+            ],
+            "takeawaysTitle": "What You'll Take Away",
+            "takeaways": [
+              "Digital presence and marketing audit",
+              "Target audience and channel strategy",
+              "SEO and content recommendations",
+              "Digital campaign strategy and execution plan",
+              "Marketing performance and analytics framework"
+            ]
+          },
+          "relatedTabs": [
+            {
+              "tabId": "product-engineering",
+              "title": "Product Engineering Consulting",
+              "description": "Build what's next with applied technology.",
+              "linkLabel": "Explore product engineering"
+            },
+            {
+              "tabId": "design-brand",
+              "title": "Design & Brand Consulting",
+              "description": "Create clearer, more human experiences.",
+              "linkLabel": "Explore Design & Branding"
             }
           ]
         }

@@ -41,7 +41,9 @@ span,
 a,
 h3,
 button,
-h4 {
+h4,
+h5,
+li {
     font-family: "Hanken Grotesk", sans-serif;
 }
 
@@ -5340,7 +5342,7 @@ span {
     box-sizing: border-box;
 }
 
-/* Main container â€” 1200px */
+/* Main container — 1200px */
 
 .clear-way-container {
     width: 100%;
@@ -5771,7 +5773,7 @@ span {
 
 /* =========================================
    PRODUCTS PAGE HERO
-   Scoped styles â€” existing navbar untouched
+   Scoped styles — existing navbar untouched
 ========================================= */
 
 .products-hero {
@@ -5806,7 +5808,7 @@ span {
     box-sizing: border-box;
 }
 
-/* Main content â€” standard 1200px width */
+/* Main content — standard 1200px width */
 
 .products-hero-container {
     width: 100%;
@@ -6587,7 +6589,7 @@ span {
 }
 
 .approach-header p {
-    max-width: 720px;
+    max-width: 900px;
     margin: 0;
     color: #f5f7f5 !important;
     font-size: 18px;
@@ -7217,7 +7219,7 @@ span {
     text-align: center;
 }
 
-/* Main heading â€” same scale as Consulting */
+/* Main heading — same scale as Consulting */
 
 .engineering-hero-content h1 {
     max-width: 900px;
@@ -16841,7 +16843,7 @@ span {
 }
 
 /* =========================================================
-   RESPONSIVE STYLES â€” KEEP AT THE END
+   RESPONSIVE STYLES — KEEP AT THE END
 ========================================================= */
 @media (max-width: 768px) {
     .chairman-message {
@@ -16892,7 +16894,7 @@ span {
 }
 
 /* =========================================
-   RESPONSIVE STYLES â€” KEEP AT THE END
+   RESPONSIVE STYLES — KEEP AT THE END
 ========================================= */
 @media (max-width: 900px) {
     .people-gallery {
@@ -17017,7 +17019,7 @@ span {
 }
 
 /* =========================================
-   RESPONSIVE STYLES â€” KEEP AT THE END
+   RESPONSIVE STYLES — KEEP AT THE END
 ========================================= */
 @media (max-width: 1024px) {
     .contact-section {
@@ -21412,7 +21414,7 @@ span {
 
 /* =========================================================
    CALPINE GROUP HERO ANIMATION
-   Separate stylesheet â€” scoped to .calpine-hero-animation
+   Separate stylesheet — scoped to .calpine-hero-animation
    ========================================================= */
 
 .hero.hero-new.home-bg {
@@ -22134,13 +22136,6 @@ span {
     display: block;
 }
 
-.tech-expertise-icon img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-}
-
 .tech-expertise-card h4 {
     margin: 0;
     color: #202421;
@@ -22148,13 +22143,6 @@ span {
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
-}
-
-.tech-expertise-card p {
-    margin: -6px 0 0;
-    color: #666b64;
-    font-size: 12px;
-    line-height: 1.35;
 }
 
 /* =========================================
@@ -22354,11 +22342,6 @@ span {
         height: 24px;
     }
 
-    .tech-expertise-icon img {
-        width: 100%;
-        height: 100%;
-    }
-
     .tech-expertise-card h4 {
         font-size: 12px;
     }
@@ -22389,7 +22372,36 @@ span {
     }
 
 }
+/* =========================================================
+   PRODUCTS DASHBOARD KEY HIGHLIGHTS (Overview tab)
+========================================================= */
 
+.dashboard-highlights {
+    margin-top: 14px;
+}
+
+.dashboard-highlights h5 {
+    margin: 0 0 8px;
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #46513F;
+}
+
+.dashboard-highlights ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dashboard-highlights li {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #7A8476;
+}
 /* Keep active hero RAG chatbox unclipped */
 .hero.hero-new.home-bg.hero-chat-open {
     height: auto !important;

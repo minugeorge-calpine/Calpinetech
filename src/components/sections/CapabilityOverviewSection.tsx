@@ -35,9 +35,35 @@ export function CapabilityOverviewSection({
   const { activeTheme } = useTheme();
   const isDefaultEmerald = activeTheme.id === "default";
 
-  const [selectedId, setSelectedId] = useState(data.items[0]?.id ?? "");
+  const [activeEngTab, setActiveEngTab] = useState<string | null>(null);
+  const itemsForView =
+    data.variant === "engineering" && activeEngTab && data.tabItems?.[activeEngTab]
+      ? data.tabItems[activeEngTab]
+      : data.items;
+
+  const [selectedId, setSelectedId] = useState(itemsForView[0]?.id ?? "");
   const [stepIdx, setStepIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (data.variant !== "engineering" || typeof window === "undefined") return;
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (tabParam && data.tabItems?.[tabParam]) {
+      setActiveEngTab(tabParam);
+      setSelectedId(data.tabItems[tabParam][0]?.id ?? "");
+      setStepIdx(0);
+    }
+    const handler = (event: Event) => {
+      const tabId = (event as CustomEvent<string>).detail;
+      if (tabId && data.tabItems?.[tabId]) {
+        setActiveEngTab(tabId);
+        setSelectedId(data.tabItems[tabId][0]?.id ?? "");
+        setStepIdx(0);
+      }
+    };
+    window.addEventListener("engineering-tab-change", handler);
+    return () => window.removeEventListener("engineering-tab-change", handler);
+  }, [data.variant, data.tabItems]);
 
   useEffect(() => {
     if (data.variant !== "labs" || paused || data.items.length <= 1) return;
@@ -52,7 +78,7 @@ export function CapabilityOverviewSection({
   }, [data.variant, data.items, paused]);
 
   const activeItem =
-    data.items.find((item) => item.id === selectedId) ?? data.items[0];
+    itemsForView.find((item) => item.id === selectedId) ?? itemsForView[0];
   if (!activeItem) return null;
 
   if (data.variant === "labs") {
@@ -146,7 +172,7 @@ export function CapabilityOverviewSection({
               <span>{data.headingHighlight}</span>
             </h2>
             <div className="capability-list">
-              {data.items.map((item, idx) => {
+              {itemsForView.map((item, idx) => {
                 const isSelected = item.id === activeItem.id;
                 return (
                   <button

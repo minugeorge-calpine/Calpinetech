@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ConsultingHubSectionData } from "@/types/content";
-import { SafeImage } from "@/components/ui/SafeImage";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 const BENEFIT_ICON_CLASSES = ["icon-blue", "icon-orange", "icon-green"] as const;
@@ -144,6 +143,8 @@ export function ConsultingHubSection({
 
   const [activeTabId, setActiveTabId] = useState(data.tabs[0]?.id ?? "");
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [isChanging, setIsChanging] = useState(false);
+  const [isMobileAccordion, setIsMobileAccordion] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [wrapperMinHeight, setWrapperMinHeight] = useState<number | undefined>(
@@ -152,6 +153,9 @@ export function ConsultingHubSection({
 
   const tabsWrapperRef = useRef<HTMLDivElement>(null);
   const tabsBarRef = useRef<HTMLDivElement>(null);
+  const isStickyRef = useRef(false);
+  const changeTimerRef = useRef<number | null>(null);
+  const serviceTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   // Sync with ?tab=... query parameter on mount / navigation
   useEffect(() => {
@@ -164,7 +168,17 @@ export function ConsultingHubSection({
     }
   }, [data.tabs]);
 
-  // Sticky consulting hero tabs matching consulting.html
+  // Mobile accordion breakpoint matching consulting.html (max-width: 700px)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 700px)");
+    const update = () => setIsMobileAccordion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Sticky consulting hero tabs matching consulting.html (no jitter)
   useEffect(() => {
     const wrapper = tabsWrapperRef.current;
     const tabsEl = tabsBarRef.current;
@@ -183,13 +197,17 @@ export function ConsultingHubSection({
       const wrapperTop = wrapper.getBoundingClientRect().top;
 
       if (wrapperTop >= stickyTop || currentScrollY <= 0) {
+        isStickyRef.current = false;
         setIsSticky(false);
         setIsHidden(false);
       } else if (currentScrollY > lastScrollY) {
+        isStickyRef.current = true;
         setIsSticky(true);
         setIsHidden(false);
       } else if (currentScrollY < lastScrollY) {
-        setIsHidden((prev) => (isSticky ? true : prev));
+        if (isStickyRef.current) {
+          setIsHidden(true);
+        }
       }
       lastScrollY = currentScrollY;
     };
@@ -202,7 +220,15 @@ export function ConsultingHubSection({
       window.removeEventListener("resize", updateHeight);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [isSticky]);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (changeTimerRef.current !== null) {
+        window.clearTimeout(changeTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeTab =
     data.tabs.find((t) => t.id === activeTabId) ?? data.tabs[0];
@@ -214,6 +240,7 @@ export function ConsultingHubSection({
   const switchTab = (nextTabId: string) => {
     setActiveTabId(nextTabId);
     setActiveServiceIdx(0);
+    setIsChanging(false);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.set("tab", nextTabId);
@@ -221,6 +248,87 @@ export function ConsultingHubSection({
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  const selectService = (nextIndex: number) => {
+    if (nextIndex === activeServiceIdx) return;
+    if (changeTimerRef.current !== null) {
+      window.clearTimeout(changeTimerRef.current);
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced || isMobileAccordion) {
+      setActiveServiceIdx(nextIndex);
+      setIsChanging(false);
+      return;
+    }
+
+    setIsChanging(true);
+    changeTimerRef.current = window.setTimeout(() => {
+      setActiveServiceIdx(nextIndex);
+      setIsChanging(false);
+    }, 150);
+  };
+
+  const handleServiceKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>
+  ) => {
+    const total = activeTab.services.length;
+    if (total === 0) return;
+
+    let nextIndex = activeServiceIdx;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (activeServiceIdx + 1) % total;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (activeServiceIdx - 1 + total) % total;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = total - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectService(nextIndex);
+    serviceTabRefs.current[nextIndex]?.focus();
+  };
+
+  const servicePanelNode = activeService ? (
+    <article
+      className={`ai-service-panel ${isChanging ? "is-changing" : ""}`}
+      id="service-panel"
+      role="tabpanel"
+      aria-labelledby={`service-tab-${activeServiceIdx}`}
+      tabIndex={0}
+    >
+      <div className="ai-service-image">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          id="aiServiceImage"
+          src={activeService.image}
+          alt={activeService.imageAlt}
+          loading="lazy"
+        />
+      </div>
+
+      <div className="ai-service-details" id="aiServiceDetails">
+        {activeService.steps.map((step) => (
+          <div key={step.heading} className="ai-service-step">
+            <h3>{step.heading}</h3>
+            <p>{step.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="ai-service-takeaway">
+        <span>WHAT YOU TAKE AWAY</span>
+        <p id="aiServiceTakeaway">{activeService.takeaway}</p>
+      </div>
+    </article>
+  ) : null;
 
   return (
     <div id={data.id}>
@@ -230,9 +338,9 @@ export function ConsultingHubSection({
         style={
           !isDefaultEmerald
             ? {
-              background:
-                "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
-            }
+                background:
+                  "linear-gradient(180deg, var(--theme-accent-soft) 0%, var(--theme-bg) 100%)",
+              }
             : undefined
         }
       >
@@ -249,8 +357,9 @@ export function ConsultingHubSection({
               id="consultingHeroTabs"
               role="tablist"
               aria-label="Consulting Practices"
-              className={`consulting-hero-tabs ${isSticky ? "is-sticky" : ""} ${isHidden ? "is-hidden" : ""
-                }`}
+              className={`consulting-hero-tabs ${isSticky ? "is-sticky" : ""} ${
+                isHidden ? "is-hidden" : ""
+              }`}
             >
               {data.tabs.map((tab) => {
                 const selected = tab.id === activeTab.id;
@@ -262,6 +371,7 @@ export function ConsultingHubSection({
                     aria-selected={selected}
                     onClick={() => switchTab(tab.id)}
                     className={`consulting-hero-tab ${selected ? "active" : ""}`}
+                    style={{ cursor: "pointer" }}
                   >
                     {tab.tabLabel}
                   </button>
@@ -297,8 +407,9 @@ export function ConsultingHubSection({
           {activeTab.benefits.map((benefit, idx) => (
             <article key={benefit.id} className="consulting-benefit-card">
               <div
-                className={`consulting-benefit-icon ${BENEFIT_ICON_CLASSES[idx % BENEFIT_ICON_CLASSES.length]
-                  }`}
+                className={`consulting-benefit-icon ${
+                  BENEFIT_ICON_CLASSES[idx % BENEFIT_ICON_CLASSES.length]
+                }`}
               >
                 <BenefitSvg index={idx} />
               </div>
@@ -316,8 +427,7 @@ export function ConsultingHubSection({
           <div className="ai-services-left">
             <div className="ai-services-heading">
               <h2>
-                {activeTab.servicesHeadingLine1}
-                <br />
+                {activeTab.servicesHeadingLine1} <br />
                 <span>{activeTab.servicesHeadingHighlight}</span>
               </h2>
               <p>{activeTab.servicesSubtitle}</p>
@@ -331,56 +441,35 @@ export function ConsultingHubSection({
               {activeTab.services.map((svc, idx) => {
                 const selected = idx === activeServiceIdx;
                 return (
-                  <button
-                    key={svc.id}
-                    id={`service-tab-${idx}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls="service-panel"
-                    onClick={() => setActiveServiceIdx(idx)}
-                    className={`ai-service-tab ${selected ? "active" : ""}`}
-                  >
-                    <span>{svc.title}</span>
-                    <span className="ai-tab-arrow">↗</span>
-                  </button>
+                  <React.Fragment key={svc.id}>
+                    <button
+                      ref={(el) => {
+                        serviceTabRefs.current[idx] = el;
+                      }}
+                      id={`service-tab-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-expanded={selected}
+                      aria-controls="service-panel"
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => selectService(idx)}
+                      onKeyDown={handleServiceKeyDown}
+                      className={`ai-service-tab ${selected ? "active" : ""}`}
+                    >
+                      <span>{svc.title}</span>
+                      <span className="ai-tab-arrow">↗</span>
+                    </button>
+                    {isMobileAccordion && selected && servicePanelNode}
+                  </React.Fragment>
                 );
               })}
             </div>
           </div>
 
-          {/* RIGHT: DYNAMIC SERVICE CONTENT */}
-          {activeService && (
-            <div className="ai-services-right">
-              <article
-                className="ai-service-panel"
-                id="service-panel"
-                role="tabpanel"
-                aria-labelledby={`service-tab-${activeServiceIdx}`}
-                key={`${activeTab.id}-${activeService.id}`}
-              >
-                <div className="ai-service-image">
-                  <SafeImage
-                    src={activeService.image}
-                    alt={activeService.imageAlt}
-                  />
-                </div>
-
-                <div className="ai-service-details" id="aiServiceDetails">
-                  {activeService.steps.map((step) => (
-                    <div key={step.heading} className="ai-service-step">
-                      <h3>{step.heading}</h3>
-                      <p>{step.description}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="ai-service-takeaway">
-                  <span>WHAT YOU TAKE AWAY</span>
-                  <p id="aiServiceTakeaway">{activeService.takeaway}</p>
-                </div>
-              </article>
-            </div>
+          {/* RIGHT: DYNAMIC SERVICE CONTENT (Desktop) */}
+          {!isMobileAccordion && servicePanelNode && (
+            <div className="ai-services-right">{servicePanelNode}</div>
           )}
         </div>
       </section>
@@ -427,14 +516,15 @@ export function ConsultingHubSection({
               {activeTab.process.steps.map((step, idx) => (
                 <article
                   key={step.id}
-                  className={`clear-way-card ${PROCESS_CARD_CLASSES[step.tint] ?? "plan-card"
-                    }`}
+                  className={`clear-way-card ${
+                    PROCESS_CARD_CLASSES[step.tint] ?? "plan-card"
+                  }`}
                 >
                   <div className="clear-way-icon">
                     <ProcessSvg index={idx} />
                   </div>
                   <h3>{step.title}</h3>
-                  <p className="whitespace-pre-line">{step.description}</p>
+                  <p>{renderWithBreaks(step.description)}</p>
                 </article>
               ))}
             </div>
