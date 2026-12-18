@@ -40,22 +40,17 @@
       {
         "title": "SERVICES",
         "links": [
-          { "label": "Consulting", "href": "/consulting" },
+          { "label": "AI Consulting", "href": "/consulting?tab=ai-consulting" },
           { "label": "Product Engineering", "href": "/consulting?tab=product-engineering" },
           { "label": "Design & Branding", "href": "/consulting?tab=design-brand" },
-          { "label": "Digital Transformation", "href": "/services" },
-          { "label": "Hardware Consulting", "href": "/engineering" },
           { "label": "Digital Marketing", "href": "/consulting?tab=digital-marketing" }
         ]
       },
       {
         "title": "QUICK LINKS",
         "links": [
-          { "label": "Consulting", "href": "/consulting" },
           { "label": "Products", "href": "/products" },
           { "label": "Labs", "href": "/labs" },
-          { "label": "Capabilities", "href": "/engineering" },
-          { "label": "Compliance", "href": "/faq#security" },
           { "label": "Process", "href": "/our-process" },
           { "label": "Case Studies", "href": "/case-study" },
           { "label": "Insights", "href": "/insights" },
