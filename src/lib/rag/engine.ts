@@ -312,7 +312,7 @@ function getContentFingerprint(): string {
     }
   }
 
-  return entries.join("|");
+  return `v2|${entries.join("|")}`;
 }
 
 const QUERY_STOP_WORDS = new Set([
