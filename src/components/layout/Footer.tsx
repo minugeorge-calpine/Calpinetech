@@ -184,11 +184,17 @@ export function Footer({ config }: { config: NavigationConfig }) {
 
         <div className="footer-bottom-right">
           <div className="footer-legal">
-            {config.footer.legalLinks.map((link) => (
-              <Link key={link.label} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
+            {config.footer.legalLinks.map((link) =>
+              link.href ? (
+                <Link key={link.label} href={link.href}>
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.label} style={{ cursor: "default" }}>
+                  {link.label}
+                </a>
+              )
+            )}
           </div>
 
           {config.footer.socials.length > 0 && (

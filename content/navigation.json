@@ -73,8 +73,8 @@
     ],
     "copyright": "© 2026 Calpine. All rights reserved.",
     "legalLinks": [
-      { "label": "Privacy Policy", "href": "/faq#privacy" },
-      { "label": "Terms of Service", "href": "/faq#security" }
+      { "label": "Privacy Policy", "href": "" },
+      { "label": "Terms of Service", "href": "" }
     ]
   },
   "aiAssistant": {
