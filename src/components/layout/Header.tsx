@@ -7,7 +7,16 @@ import type { NavigationConfig } from "@/types/content";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { DynamicIcon } from "@/components/ui/Icon";
 
-const MENU_PANELS = [
+type MenuItem = { title: string; desc: string; href?: string };
+
+const MENU_PANELS: {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  col1: MenuItem[];
+  col2: MenuItem[];
+}[] = [
   {
     id: "process",
     label: "Process",
@@ -15,13 +24,13 @@ const MENU_PANELS = [
     description:
       "How we bring consulting, AI, engineering and design together to solve real problems.",
     col1: [
-      { title: "Discover", desc: "Research, systems audit & strategic vision.", href: "/about" },
-      { title: "Design & Prototype", desc: "Rapid iteration & functional architectures.", href: "/consulting?tab=design-brand" },
-      { title: "Test & Validate", desc: "Real-world benchmarking & QA loops.", href: "/engineering" },
+      { title: "Discover", desc: "Research, systems audit & strategic vision.", href: "/our-process" },
+      { title: "Design & Prototype", desc: "Rapid iteration & functional architectures.", href: "/our-process" },
+      { title: "Test & Validate", desc: "Real-world benchmarking & QA loops.", href: "/our-process" },
     ],
     col2: [
-      { title: "Strategize with AI", desc: "LLM roadmaps & automated workflows.", href: "/consulting?tab=ai-consulting" },
-      { title: "Build with AI", desc: "Agentic systems & production pipelines.", href: "/labs" },
+      { title: "Strategize with AI", desc: "LLM roadmaps & automated workflows." },
+      { title: "Build with AI", desc: "Agentic systems & production pipelines." },
     ],
   },
   {
@@ -31,13 +40,13 @@ const MENU_PANELS = [
     description:
       "Explore how we turn complex challenges into practical solutions through technology, engineering and innovation.",
     col1: [
-      { title: "Client Success Stories", desc: "Real-world projects demonstrating measurable business impact.", href: "/products" },
-      { title: "AI Implementations", desc: "Explore how AI transforms workflows and business operations.", href: "/consulting?tab=ai-consulting" },
-      { title: "Engineering Solutions", desc: "Practical engineering solutions built to solve complex challenges.", href: "/engineering" },
+      { title: "Client Success Stories", desc: "Real-world projects demonstrating measurable business impact.", href: "/case-study" },
+      { title: "AI Implementations", desc: "Explore how AI transforms workflows and business operations.", href: "/case-study" },
+      { title: "Engineering Solutions", desc: "Practical engineering solutions built to solve complex challenges.", href: "/case-study" },
     ],
     col2: [
-      { title: "Digital Transformation", desc: "Modernizing systems, processes and digital experiences.", href: "/services" },
-      { title: "Industry Applications", desc: "Technology-driven solutions across diverse industries.", href: "/products" },
+      { title: "Digital Transformation", desc: "Modernizing systems, processes and digital experiences.", href: "/case-study" },
+      { title: "Industry Applications", desc: "Technology-driven solutions across diverse industries.", href: "/case-study" },
     ],
   },
   {
@@ -47,14 +56,14 @@ const MENU_PANELS = [
     description:
       "Perspectives on AI, engineering, technology, and design that turn emerging ideas into real-world impact.",
     col1: [
-      { title: "Articles", desc: "Ideas, perspectives, and practical approaches to solving complex business challenges.", href: "/faq" },
-      { title: "Life Sciences", desc: "Discover how technology and engineering enable innovation across life sciences.", href: "/products" },
-      { title: "Research & Trends", desc: "Understand emerging trends and the technologies shaping tomorrow.", href: "/labs" },
+      { title: "Articles", desc: "Ideas, perspectives, and practical approaches to solving complex business challenges.", href: "/insights" },
+      { title: "Life Sciences", desc: "Discover how technology and engineering enable innovation across life sciences.", href: "/insights" },
+      { title: "Research & Trends", desc: "Understand emerging trends and the technologies shaping tomorrow.", href: "/insights" },
     ],
     col2: [
-      { title: "AI & Technology", desc: "Explore AI innovations, intelligent systems, automation, and emerging technologies.", href: "/consulting?tab=ai-consulting" },
-      { title: "Design & Innovation", desc: "Explore human-centred design, product thinking, and digital experiences.", href: "/consulting?tab=design-brand" },
-      { title: "Case Studies", desc: "See how ideas become measurable outcomes through real-world projects.", href: "/products" },
+      { title: "AI & Technology", desc: "Explore AI innovations, intelligent systems, automation, and emerging technologies.", href: "/insights" },
+      { title: "Design & Innovation", desc: "Explore human-centred design, product thinking, and digital experiences.", href: "/insights" },
+      { title: "Case Studies", desc: "See how ideas become measurable outcomes through real-world projects.", href: "/insights" },
     ],
   },
   {
@@ -65,8 +74,8 @@ const MENU_PANELS = [
       "How we bring consulting, AI, engineering and design together to solve real problems.",
     col1: [
       { title: "Who We Are", desc: "A technology and innovation partner helping businesses transform ideas into practical, scalable solutions.", href: "/about" },
-      { title: "Our Expertise", desc: "Consulting, AI, software engineering, life sciences, and digital product innovation.", href: "/services" },
-      { title: "Careers", desc: "Join a collaborative team exploring new technologies and building what's next.", href: "/contact" },
+      { title: "Our Expertise", desc: "Consulting, AI, software engineering, life sciences, and digital product innovation.", href: "/about" },
+      { title: "Careers", desc: "Join a collaborative team exploring new technologies and building what's next.", href: "/openings" },
     ],
     col2: [
       { title: "What Drives Us", desc: "Curiosity, collaboration, and a commitment to solving problems that matter.", href: "/about" },
@@ -82,7 +91,7 @@ const MENU_PANELS = [
       "Have a challenge to solve or an idea to explore? Let's connect the right expertise to your next opportunity.",
     col1: [
       { title: "Start a Project", desc: "Discuss your goals and explore how we can help bring your next idea to life.", href: "/contact" },
-      { title: "AI & Technology Consulting", desc: "Explore AI adoption, intelligent automation, and technology-led transformation.", href: "/consulting" },
+      { title: "AI & Technology Consulting", desc: "Explore AI adoption, intelligent automation, and technology-led transformation.", href: "/contact" },
     ],
     col2: [
       { title: "Partnerships", desc: "Build new opportunities through collaboration, shared expertise, and long-term partnerships.", href: "/contact" },
@@ -130,6 +139,8 @@ export function Header({ config }: { config: NavigationConfig }) {
   const currentPanel =
     MENU_PANELS.find((p) => p.id === activePanel) ?? MENU_PANELS[0];
 
+  const isHome = pathname === "/";
+
   return (
     <>
       {showFestiveBanner && (
@@ -152,6 +163,7 @@ export function Header({ config }: { config: NavigationConfig }) {
       )}
 
       <header
+        id={!isHome ? "inner-page-navbar" : undefined}
         className={`navbar ${navbarHidden ? "navbar-hidden" : ""}`}
         style={showFestiveBanner ? { top: "34px" } : undefined}
       >
@@ -202,6 +214,7 @@ export function Header({ config }: { config: NavigationConfig }) {
               aria-label="Open menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(true)}
+              suppressHydrationWarning
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -270,32 +283,46 @@ export function Header({ config }: { config: NavigationConfig }) {
               <div className="menu-divider" />
               <div className="process-grid">
                 <div className="process-column">
-                  {currentPanel.col1.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <div className="process-item">
+                  {currentPanel.col1.map((item) =>
+                    item.href ? (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <div className="process-item">
+                          <h3>{item.title}</h3>
+                          <p>{item.desc}</p>
+                        </div>
+                      </Link>
+                    ) : (
+                      <div key={item.title} className="process-item">
                         <h3>{item.title}</h3>
                         <p>{item.desc}</p>
                       </div>
-                    </Link>
-                  ))}
+                    )
+                  )}
                 </div>
                 <div className="process-column">
-                  {currentPanel.col2.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <div className="process-item">
+                  {currentPanel.col2.map((item) =>
+                    item.href ? (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <div className="process-item">
+                          <h3>{item.title}</h3>
+                          <p>{item.desc}</p>
+                        </div>
+                      </Link>
+                    ) : (
+                      <div key={item.title} className="process-item">
                         <h3>{item.title}</h3>
                         <p>{item.desc}</p>
                       </div>
-                    </Link>
-                  ))}
+                    )
+                  )}
                 </div>
               </div>
 

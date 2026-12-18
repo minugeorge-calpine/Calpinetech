@@ -8,7 +8,7 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FestivalDecorationLayer } from "@/components/decorations/FestivalDecorationLayer";
-import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
+// import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 // import { AISearchAssistant } from "@/components/ai/AISearchAssistant";
 
 export const metadata: Metadata = {
@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   },
   description:
     "Dynamic, JSON-driven corporate website platform for Calpine Tech with configurable festival themes and grounded AI RAG search.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -59,7 +62,7 @@ export default function RootLayout({
           <Header config={navConfig} />
           <main className="relative z-10 flex-1">{children}</main>
           <Footer config={navConfig} />
-          <ThemeSwitcher />
+          {/* <ThemeSwitcher /> */}
           {/* <AISearchAssistant config={navConfig.aiAssistant} /> */}
         </ThemeProvider>
       </body>

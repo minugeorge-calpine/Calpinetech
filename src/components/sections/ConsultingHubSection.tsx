@@ -491,7 +491,7 @@ export function ConsultingHubSection({
                 </div>
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
-                <Link href="/products" className="ai-industry-link">
+                <Link href="/case-study" className="ai-industry-link">
                   View Case study <span aria-hidden="true">→</span>
                 </Link>
               </article>

@@ -1,83 +1,101 @@
 {
   "slug": "contact",
   "seo": {
-    "title": "Contact Us | Calpine Tech",
-    "description": "Get in touch with Calpine Tech's solution architects and global offices in Kochi, Bengaluru, Austin, and London.",
-    "keywords": ["Contact Calpine Tech", "Enterprise Consulting", "Kochi Office", "Austin Office"]
+    "title": "Contact Us · Connect With Our Experts | Calpine Tech",
+    "description": "We bring consulting, engineering, AI and design together to turn complex challenges into practical solutions.",
+    "keywords": [
+      "Contact Calpine Tech",
+      "Connect With Our Experts",
+      "Kochi Office",
+      "Trivandrum Office",
+      "USA Office",
+      "Australia Office"
+    ]
   },
   "sections": [
     {
       "id": "contact-hero",
-      "type": "hero",
-      "variant": "page",
-      "badge": "Get In Touch",
-      "title": "Start a Conversation With",
-      "highlightedText": "Our Architects",
-      "subtitle": "Whether you are planning a cloud migration, building an AI-powered platform, or scaling an engineering roadmap, we are ready to help."
+      "type": "light-hero",
+      "variant": "labs",
+      "eyebrow": "ABOUT CALPINE",
+      "titleLine1": "Connect With",
+      "titleLine2Highlight": "Our Experts.",
+      "subtitle": "We bring consulting, engineering, AI and design together to turn complex challenges into practical solutions."
     },
     {
-      "id": "contact-main",
+      "id": "contact",
       "type": "contact",
-      "eyebrow": "Contact Calpine Tech",
-      "title": "Tell Us About Your Project",
-      "subtitle": "Complete the form below and a principal solution architect will respond within one business day.",
+      "eyebrow": "CONNECT WITH US",
+      "title": "Discover Digital Transformation",
+      "subtitle": "Please feel free to share your thoughts and we can discuss it over a cup of tea.",
       "form": {
-        "nameLabel": "Full Name",
-        "emailLabel": "Work Email",
+        "nameLabel": "First Name",
+        "emailLabel": "Email",
         "companyLabel": "Company / Organization",
-        "serviceLabel": "Primary Area of Interest",
+        "serviceLabel": "Enquiry Type",
         "serviceOptions": [
-          "Cloud & DevOps Engineering",
-          "Applied AI & RAG Search",
-          "Custom Product Engineering",
-          "Enterprise Modernization",
-          "Cybersecurity & Quality Engineering",
-          "Architecture Advisory"
+          "Get a Quote",
+          "Partnership",
+          "General Enquiry"
         ],
-        "messageLabel": "Project Goals & Timeline",
-        "submitLabel": "Send Inquiry",
-        "successTitle": "Thank you — your inquiry has been received.",
-        "successMessage": "A Calpine Tech solution architect will review your details and reach out within 1 business day."
+        "messageLabel": "Tell Us More",
+        "submitLabel": "Send Enquiry",
+        "successTitle": "Thank you — your enquiry has been received.",
+        "successMessage": "Our team will review your details and reach out within 24 hours."
       },
       "directContact": {
-        "email": "hello@calpinetech.com",
-        "phone": "+91 484 401 9200",
-        "responseTime": "Within 1 business day (Mon–Fri, 9:00 AM – 6:30 PM IST / EST / GMT)"
+        "email": "info@calpinetech.com",
+        "phone": "+91-484-406-0306",
+        "responseTime": "24h turnaround time · 100% strict NDA backed"
       },
       "offices": [
         {
-          "city": "Kochi (Global HQ)",
+          "city": "USA",
+          "country": "United States",
+          "address": "UVJ Technologies LLC, 3200 College Park Drive, Unit 117, Round Rock, Texas 78665",
+          "phone": "+1-650-523-2925",
+          "email": "info@calpinetech.com",
+          "hours": "Mon–Fri, 9:00 AM – 6:00 PM CST"
+        },
+        {
+          "city": "INDIA, Kochi",
           "country": "India",
-          "address": "Tower B, 5th Floor, Infopark Phase II, Kakkanad, Kochi, Kerala 682042",
-          "phone": "+91 484 401 9200",
-          "email": "kochi@calpinetech.com",
+          "address": "UVJ Technologies Pvt. Ltd (A Calpine Group Company), 1st Floor, Thapasya Building InfoPark, Kochi, India-682042",
+          "phone": "+91-484-406-0306",
+          "email": "info@calpinetech.com",
           "hours": "Mon–Fri, 9:00 AM – 6:30 PM IST"
         },
         {
-          "city": "Bengaluru",
+          "city": "INDIA, Trivandrum",
           "country": "India",
-          "address": "Prestige Tech Park, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560103",
-          "phone": "+91 80 4128 7400",
-          "email": "bengaluru@calpinetech.com",
-          "hours": "Mon–Fri, 9:30 AM – 6:30 PM IST"
+          "address": "UVJ Technologies Pvt Ltd, Ground Floor, Carnival Technopark, Technopark Phase-1, Kazhakkootam, Trivandrum - 695 581",
+          "phone": "+91-484-406-0306",
+          "email": "info@calpinetech.com",
+          "hours": "Mon–Fri, 9:00 AM – 6:30 PM IST"
         },
         {
-          "city": "Austin",
-          "country": "United States",
-          "address": "401 Congress Ave, Suite 1540, Austin, TX 78701",
-          "phone": "+1 (512) 555-0194",
-          "email": "us@calpinetech.com",
-          "hours": "Mon–Fri, 8:30 AM – 5:30 PM CST"
-        },
-        {
-          "city": "London",
-          "country": "United Kingdom",
-          "address": "30 St Mary Axe, Level 14, London EC3A 8BF",
-          "phone": "+44 20 7946 0821",
-          "email": "uk@calpinetech.com",
-          "hours": "Mon–Fri, 9:00 AM – 5:30 PM GMT"
+          "city": "Australia",
+          "country": "Australia",
+          "address": "Calpine Technologies Australia Pvt Ltd: 35, Herriotts Blvd, Glen Waverley, VIC 3150, Australia",
+          "phone": "+91-484-406-0306",
+          "email": "info@calpinetech.com",
+          "hours": "Mon–Fri, 9:00 AM – 5:30 PM AEST"
         }
       ]
+    },
+    {
+      "id": "contact-cta",
+      "type": "split-cta",
+      "titleLine1": "Let's Build Something",
+      "titleLine2": "",
+      "titleHighlight": "Better",
+      "cardEyebrow": "READY TO START?",
+      "cardTitle": "Join thousands of businesses powering their future with Calpine.",
+      "cta": {
+        "label": "Let’s connect",
+        "href": "/contact",
+        "variant": "primary"
+      }
     }
   ]
 }

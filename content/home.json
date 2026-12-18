@@ -126,7 +126,7 @@
             "Annex 11"
           ],
           "ctaLabel": "Visit Product ↗",
-          "ctaHref": "/products",
+          "ctaHref": "https://flybuilds.com/",
           "image": "/assets/image/fly-builds.svg",
           "alt": "Flybuilds"
         },
@@ -141,7 +141,7 @@
             "Intrusion Detection"
           ],
           "ctaLabel": "Visit Product ↗",
-          "ctaHref": "/products",
+          "ctaHref": "https://pineglance.com",
           "image": "/assets/image/pine-glanz.png",
           "alt": "Pineglance"
         },
@@ -157,7 +157,7 @@
             "NLP"
           ],
           "ctaLabel": "Visit Product ↗",
-          "ctaHref": "/products",
+          "ctaHref": "https://hrtray.com",
           "image": "/assets/image/hr-tray.png",
           "alt": "HR Tray"
         }
@@ -439,14 +439,14 @@
         "description": "Build weeks, open engineering talks, and a delivery team that ships together — this is what a visit here actually looks like.",
         "image": "/assets/image/culture-image.png",
         "alt": "Team working together",
-        "href": "/about"
+        "href": "/life-at-calpine"
       },
       "csr": {
         "title": "CSR Activities",
         "description": "Prathyarpana, our group's ongoing CSR programme — sports coaching, digital literacy, and school support around Ernakulam.",
         "image": "/assets/image/csr-activity.png",
         "alt": "CSR activities with students",
-        "href": "/about#about-values"
+        "href": "/life-at-calpine#csr"
       },
       "rooted": {
         "title": "Rooted in Kerala.",

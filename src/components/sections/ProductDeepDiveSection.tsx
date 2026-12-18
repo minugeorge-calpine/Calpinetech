@@ -81,6 +81,18 @@ export function ProductDeepDiveSection({
                 <span key={tag}>{tag}</span>
               ))}
             </div>
+            {product.ctaHref && (
+              <div style={{ marginTop: "24px" }}>
+                <a
+                  href={product.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  {product.ctaLabel ?? "Visit Product ↗"}
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Interactive dashboard */}

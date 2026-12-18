@@ -148,6 +148,7 @@ export function ThemeSwitcher() {
         onClick={() => setOpen((prev) => !prev)}
         className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--theme-text)] shadow-lg transition-transform hover:-translate-y-0.5"
         aria-label="Open Theme Switcher"
+        suppressHydrationWarning
       >
         <Sparkles className="h-3.5 w-3.5 text-[var(--theme-primary)]" />
         <span>Theme: {activeTheme.name}</span>

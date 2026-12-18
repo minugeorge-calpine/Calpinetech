@@ -39,6 +39,8 @@
             "NLP",
             "Semantic Search"
           ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "https://hrtray.com",
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
@@ -163,6 +165,8 @@
             "Android",
             "iOS"
           ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "https://flybuilds.com/",
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
@@ -287,6 +291,8 @@
             "Face Recognition",
             "Cloud Technology"
           ],
+          "ctaLabel": "Visit Product ↗",
+          "ctaHref": "https://pineglance.com",
           "image": "/assets/image/product-tab.png",
           "alt": "Product dashboard preview",
           "tabs": [
