@@ -430,32 +430,80 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
           break;
         }
         case "capability-overview": {
-          for (const item of section.items) {
-            const techList = (item.technologies ?? []).map((t) => t.label).join(", ");
-            const text = `${item.label} (${item.title}): ${item.description}${
+          const indexCapabilityItem = (
+            item: (typeof section.items)[number],
+            tabId?: string
+          ) => {
+            const stepsText = (item.steps ?? [])
+              .map((s) => `${s.title}: ${s.description}`)
+              .join(" ");
+            const allTags = Array.from(
+              new Set([
+                ...(item.technologies ?? []).map((t) => t.label),
+                ...(item.steps ?? []).flatMap((s) => s.tags ?? []),
+              ])
+            );
+            const techList = allTags.join(", ");
+            const body = stepsText || item.description;
+            const tabLabel = tabId
+              ? tabId
+                  .split("-")
+                  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                  .join(" ")
+              : "";
+            const text = `${tabLabel ? `${tabLabel} — ` : ""}${item.label}: ${body}${
               techList ? ` Technologies: ${techList}.` : ""
             }`;
             chunks.push({
-              id: `${page.slug}-${section.id}-${item.id}`,
-              title: `${item.label} — ${pageLabel}`,
-              sourceLabel: `${pageLabel} · ${item.label}`,
-              sourceUrl: `${pageUrl}#${section.id}`,
+              id: `${page.slug}-${section.id}-${tabId ? `${tabId}-` : ""}${item.id}`,
+              title: `${item.label} — ${tabLabel || pageLabel}`,
+              sourceLabel: tabLabel
+                ? `${pageLabel} · ${tabLabel} · ${item.label}`
+                : `${pageLabel} · ${item.label}`,
+              sourceUrl: tabId
+                ? `${pageUrl}?tab=${tabId}#${section.id}`
+                : `${pageUrl}#${section.id}`,
               category: page.slug === "labs" ? "Company" : "Services",
               content: text,
               keywords: extractKeywords(text),
             });
+          };
+
+          if (section.tabItems && Object.keys(section.tabItems).length > 0) {
+            for (const [tabId, items] of Object.entries(section.tabItems)) {
+              for (const item of items) {
+                indexCapabilityItem(item, tabId);
+              }
+            }
+          } else {
+            for (const item of section.items) {
+              indexCapabilityItem(item);
+            }
           }
           break;
         }
         case "product-deep-dive": {
           for (const prod of section.items) {
-            const metricsText = prod.metrics
+            const metricsText = (prod.metrics ?? [])
               .map((m) => `${m.value} ${m.label}`)
               .join(", ");
             const tabsText = prod.tabs
-              .map((t) => `${t.label} — ${t.heading}: ${t.body}`)
+              .map((t) => {
+                const extra = [
+                  ...(t.highlights ?? []),
+                  ...(t.features ?? []).map(
+                    (f) => `${f.title}: ${f.description}`
+                  ),
+                  ...(t.steps ?? []).map(
+                    (s) => `${s.title}: ${s.description}`
+                  ),
+                ].join(" ");
+                return `${t.label} — ${t.heading}: ${t.body} ${extra}`.trim();
+              })
               .join(" ");
-            const text = `${prod.name} (${prod.eyebrow}): ${prod.summary} ${tabsText} Impact metrics: ${metricsText}. Tags: ${prod.tags.join(", ")}.`;
+            const text = `${prod.name} (${prod.eyebrow}): ${prod.summary} ${tabsText}${
+              metricsText ? ` Impact metrics: ${metricsText}.` : ""
+            } Tags: ${prod.tags.join(", ")}.`;
             chunks.push({
               id: `${page.slug}-${section.id}-${prod.id}`,
               title: `${prod.name} — ${prod.eyebrow}`,
