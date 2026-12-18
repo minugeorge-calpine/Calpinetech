@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getPageContent } from "@/lib/content-loader";
-import { SectionRenderer } from "@/components/sections/SectionRenderer";
+import { AboutUsPageContent } from "@/components/sections/AboutUsPageContent";
 
 export function generateMetadata(): Metadata {
   const page = getPageContent("about");
@@ -13,6 +13,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function AboutPage() {
-  const page = getPageContent("about");
-  return <SectionRenderer sections={page.sections} />;
+  return <AboutUsPageContent />;
 }

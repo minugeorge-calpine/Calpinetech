@@ -582,6 +582,8 @@ export interface ProductDeepDiveItem {
   eyebrow: string;
   summary: string;
   tags: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
   image: string;
   alt: string;
   tabs: {

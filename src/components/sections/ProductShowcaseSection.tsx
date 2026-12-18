@@ -100,9 +100,20 @@ export function ProductShowcaseSection({
                       ))}
                     </div>
 
-                    <Link className="visit btn-primary" href={p.ctaHref}>
-                      {p.ctaLabel}
-                    </Link>
+                    {p.ctaHref.startsWith("http") ? (
+                      <a
+                        className="visit btn-primary"
+                        href={p.ctaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {p.ctaLabel}
+                      </a>
+                    ) : (
+                      <Link className="visit btn-primary" href={p.ctaHref}>
+                        {p.ctaLabel}
+                      </Link>
+                    )}
                   </div>
 
                   {/* eslint-disable-next-line @next/next/no-img-element */}

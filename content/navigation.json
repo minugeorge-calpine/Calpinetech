@@ -27,7 +27,7 @@
     },
     "secondaryCta": {
       "label": "View Case study",
-      "href": "/products",
+      "href": "/case-study",
       "variant": "outline"
     },
     "badge": {
@@ -56,9 +56,9 @@
           { "label": "Labs", "href": "/labs" },
           { "label": "Capabilities", "href": "/engineering" },
           { "label": "Compliance", "href": "/faq#security" },
-          { "label": "Process", "href": "/about" },
-          { "label": "Case Studies", "href": "/products" },
-          { "label": "Insights", "href": "/faq" },
+          { "label": "Process", "href": "/our-process" },
+          { "label": "Case Studies", "href": "/case-study" },
+          { "label": "Insights", "href": "/insights" },
           { "label": "About", "href": "/about" }
         ]
       },
