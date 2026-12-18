@@ -3240,449 +3240,477 @@
         "data-engineering": [
           {
             "id": "data-engineering-1",
-            "label": "DevOps Strategy & Transformation",
+            "label": "Data Engineering Strategy & Architecture",
             "title": "Understand",
-            "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+            "description": "Build a modern data foundation for your business. Design scalable data architectures that connect enterprise systems, applications and analytical platforms. We help businesses establish reliable data ecosystems that support reporting, analytics, automation and data-driven decision-making.",
             "image": "/assets/image/cloude-img.png",
-            "imageAlt": "DevOps Strategy & Transformation",
+            "imageAlt": "Data Engineering Strategy & Architecture",
             "steps": [
               {
                 "label": "Understand",
                 "title": "Understand",
-                "description": "Transform software delivery through engineering excellence. Establish modern DevOps practices that connect development and operations teams. We help organisations improve collaboration, automate delivery workflows and establish engineering processes that accelerate software releases.",
+                "description": "Build a modern data foundation for your business. Design scalable data architectures that connect enterprise systems, applications and analytical platforms. We help businesses establish reliable data ecosystems that support reporting, analytics, automation and data-driven decision-making.",
                 "tags": [
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform",
-                  "GitHub Actions"
+                  "Snowflake",
+                  "BigQuery",
+                  "Kafka",
+                  "Airbyte",
+                  "dbt",
+                  "Airflow"
                 ]
               },
               {
                 "label": "Assess",
                 "title": "Assess",
-                "description": "Evaluate your engineering and delivery practices. We review development workflows, release processes, infrastructure management, automation maturity and operational dependencies. Our assessment identifies bottlenecks, manual processes and opportunities to improve delivery efficiency.",
+                "description": "Evaluate your existing data landscape. We analyse data sources, infrastructure, integration patterns, data volumes and analytical requirements. Our assessment identifies architectural gaps, data silos, scalability challenges and opportunities to modernise your data ecosystem.",
                 "tags": [
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform",
-                  "GitHub Actions"
+                  "Snowflake",
+                  "BigQuery",
+                  "Kafka",
+                  "Airbyte",
+                  "dbt",
+                  "Airflow"
                 ]
               },
               {
                 "label": "Plan",
                 "title": "Plan",
-                "description": "Build a roadmap for continuous engineering improvement. We define DevOps architecture, automation priorities, tooling standards and implementation milestones. Our roadmap covers CI/CD adoption, infrastructure automation, deployment practices and continuous improvement.",
+                "description": "Create a roadmap for a scalable data platform. We define data architecture, technology selection, ingestion strategies, transformation workflows and storage platforms. Our roadmap covers implementation, governance, automation, monitoring and continuous improvement.",
                 "tags": [
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform",
-                  "GitHub Actions"
+                  "Snowflake",
+                  "BigQuery",
+                  "Kafka",
+                  "Airbyte",
+                  "dbt",
+                  "Airflow"
                 ]
               }
             ],
             "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
+            "caseStudyHref": "/case-study",
             "technologies": [
               {
-                "label": "Docker",
+                "label": "Snowflake",
                 "tint": "blue"
               },
               {
-                "label": "Kubernetes",
+                "label": "BigQuery",
                 "tint": "peach"
               },
               {
-                "label": "Terraform",
+                "label": "Kafka",
                 "tint": "lavender"
               },
               {
-                "label": "GitHub Actions",
+                "label": "Airbyte",
                 "tint": "pink"
+              },
+              {
+                "label": "dbt",
+                "tint": "apricot"
+              },
+              {
+                "label": "Airflow",
+                "tint": "sky"
               }
             ]
           },
           {
             "id": "data-engineering-2",
-            "label": "CI/CD Pipeline Automation",
+            "label": "Data Integration & Ingestion",
             "title": "Understand",
-            "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+            "description": "Connect your data. Unlock its potential. Bring data together from databases, applications, APIs and enterprise systems. We build reliable data ingestion solutions that eliminate silos and establish a consistent flow of information across business platforms.",
             "image": "/assets/image/cloude-img.png",
-            "imageAlt": "CI/CD Pipeline Automation",
+            "imageAlt": "Data Integration & Ingestion",
             "steps": [
               {
                 "label": "Understand",
                 "title": "Understand",
-                "description": "Accelerate software delivery with automated pipelines. Build automated software delivery workflows that streamline code integration, testing and deployment. We help engineering teams release applications faster while improving consistency, quality and deployment reliability.",
+                "description": "Connect your data. Unlock its potential. Bring data together from databases, applications, APIs and enterprise systems. We build reliable data ingestion solutions that eliminate silos and establish a consistent flow of information across business platforms.",
                 "tags": [
-                  "GitHub Actions",
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform"
+                  "Airbyte",
+                  "Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               },
               {
                 "label": "Assess",
                 "title": "Assess",
-                "description": "Discover opportunities to improve your release process. We evaluate source control practices, build pipelines, testing automation, deployment workflows and release management. Our assessment identifies manual dependencies, delivery bottlenecks and opportunities for automation.",
+                "description": "Identify gaps in your data connectivity. We evaluate existing data sources, integration mechanisms, connector availability, data formats and ingestion frequency. Our assessment identifies integration challenges and opportunities to improve data accessibility and reliability.",
                 "tags": [
-                  "GitHub Actions",
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform"
+                  "Airbyte",
+                  "Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               },
               {
                 "label": "Plan",
                 "title": "Plan",
-                "description": "Create a seamless path from code to production. We design CI/CD pipelines covering automated builds, code validation, testing, containerisation and deployment. Our roadmap establishes release workflows, environment management, approval controls and deployment automation.",
+                "description": "Build seamless data integration pipelines. We define source connectivity, ingestion architecture, incremental loading strategies and data transfer workflows. Our roadmap covers connector configuration, validation, error handling, scheduling and monitoring.",
                 "tags": [
-                  "GitHub Actions",
-                  "Docker",
-                  "Kubernetes",
-                  "Terraform"
+                  "Airbyte",
+                  "Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               }
             ],
             "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
+            "caseStudyHref": "/case-study",
             "technologies": [
               {
-                "label": "GitHub Actions",
+                "label": "Airbyte",
                 "tint": "blue"
               },
               {
-                "label": "Docker",
+                "label": "Kafka",
                 "tint": "peach"
               },
               {
-                "label": "Kubernetes",
+                "label": "Python",
                 "tint": "lavender"
               },
               {
-                "label": "Terraform",
-                "tint": "pink"
-              }
-            ]
-          },
-          {
-            "id": "data-engineering-3",
-            "label": "Containerisation & Orchestration",
-            "title": "Understand",
-            "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
-            "image": "/assets/image/cloude-img.png",
-            "imageAlt": "Containerisation & Orchestration",
-            "steps": [
-              {
-                "label": "Understand",
-                "title": "Understand",
-                "description": "Package applications. Simplify deployment. Scale confidently. Modernise application deployment through containerisation and orchestration. We help businesses package applications into portable environments and manage distributed workloads with consistency, scalability and reliability.",
-                "tags": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              },
-              {
-                "label": "Assess",
-                "title": "Assess",
-                "description": "Evaluate your application deployment architecture. We examine application dependencies, container readiness, deployment environments, resource requirements and orchestration needs. Our assessment identifies opportunities to improve portability, resource utilisation and application scalability.",
-                "tags": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              },
-              {
-                "label": "Plan",
-                "title": "Plan",
-                "description": "Build a scalable container infrastructure. We define container architecture, image management, Kubernetes configurations and deployment strategies. Our roadmap covers containerisation, orchestration, service management, scaling and operational monitoring.",
-                "tags": [
-                  "Docker",
-                  "Kubernetes"
-                ]
-              }
-            ],
-            "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
-            "technologies": [
-              {
-                "label": "Docker",
-                "tint": "blue"
-              },
-              {
-                "label": "Kubernetes",
-                "tint": "peach"
-              }
-            ]
-          },
-          {
-            "id": "data-engineering-4",
-            "label": "Infrastructure as Code (IaC)",
-            "title": "Understand",
-            "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
-            "image": "/assets/image/cloude-img.png",
-            "imageAlt": "Infrastructure as Code (IaC)",
-            "steps": [
-              {
-                "label": "Understand",
-                "title": "Understand",
-                "description": "Manage infrastructure through code, not manual effort. Automate infrastructure provisioning and management through reusable code. We help organisations establish consistent, version-controlled infrastructure environments that improve deployment reliability and operational efficiency.",
-                "tags": [
-                  "Terraform",
-                  "GitHub Actions",
-                  "AWS",
-                  "Azure",
-                  "Google Cloud"
-                ]
-              },
-              {
-                "label": "Assess",
-                "title": "Assess",
-                "description": "Evaluate your infrastructure provisioning practices. We review existing infrastructure configurations, provisioning workflows, environment consistency and resource dependencies. Our assessment identifies manual processes, configuration drift and opportunities for infrastructure automation.",
-                "tags": [
-                  "Terraform",
-                  "GitHub Actions",
-                  "AWS",
-                  "Azure",
-                  "Google Cloud"
-                ]
-              },
-              {
-                "label": "Plan",
-                "title": "Plan",
-                "description": "Build repeatable infrastructure deployment workflows. We define infrastructure modules, environment configurations, state management and automation pipelines. Our roadmap covers provisioning, version control, infrastructure validation and continuous infrastructure management.",
-                "tags": [
-                  "Terraform",
-                  "GitHub Actions",
-                  "AWS",
-                  "Azure",
-                  "Google Cloud"
-                ]
-              }
-            ],
-            "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
-            "technologies": [
-              {
-                "label": "Terraform",
-                "tint": "blue"
-              },
-              {
-                "label": "GitHub Actions",
-                "tint": "peach"
-              },
-              {
-                "label": "AWS",
-                "tint": "lavender"
-              },
-              {
-                "label": "Azure",
+                "label": "Snowflake",
                 "tint": "pink"
               },
               {
-                "label": "Google Cloud",
+                "label": "BigQuery",
                 "tint": "apricot"
               }
             ]
           },
           {
-            "id": "data-engineering-5",
-            "label": "Cloud Infrastructure Automation",
+            "id": "data-engineering-3",
+            "label": "Data Pipeline Development & Automation",
             "title": "Understand",
-            "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+            "description": "Turn complex data flows into automated pipelines. Build automated data pipelines that move, process and deliver information across enterprise systems. We develop reliable workflows that reduce manual intervention and ensure consistent data availability.",
             "image": "/assets/image/cloude-img.png",
-            "imageAlt": "Cloud Infrastructure Automation",
+            "imageAlt": "Data Pipeline Development & Automation",
             "steps": [
               {
                 "label": "Understand",
                 "title": "Understand",
-                "description": "Automate cloud infrastructure for operational efficiency. Build automated cloud environments that support reliable application deployment and scalable operations. We streamline infrastructure provisioning, configuration management and resource administration across cloud platforms.",
+                "description": "Turn complex data flows into automated pipelines. Build automated data pipelines that move, process and deliver information across enterprise systems. We develop reliable workflows that reduce manual intervention and ensure consistent data availability.",
                 "tags": [
-                  "AWS",
-                  "Azure",
-                  "Google Cloud",
-                  "Terraform",
-                  "Docker"
+                  "Python",
+                  "Airbyte",
+                  "Airflow",
+                  "Kafka",
+                  "dbt"
                 ]
               },
               {
                 "label": "Assess",
                 "title": "Assess",
-                "description": "Identify gaps in your cloud operations. We evaluate cloud infrastructure, provisioning workflows, resource configurations, access management and operational processes. Our assessment identifies opportunities to improve automation, consistency, security and resource utilisation.",
+                "description": "Evaluate your data pipeline performance and reliability. We examine existing pipelines, processing logic, data dependencies, execution schedules and failure handling. Our assessment identifies bottlenecks, data quality issues and opportunities for pipeline automation.",
                 "tags": [
-                  "AWS",
-                  "Azure",
-                  "Google Cloud",
-                  "Terraform",
-                  "Docker"
+                  "Python",
+                  "Airbyte",
+                  "Airflow",
+                  "Kafka",
+                  "dbt"
                 ]
               },
               {
                 "label": "Plan",
                 "title": "Plan",
-                "description": "Create an automated and scalable cloud environment. We design infrastructure automation workflows, reusable configurations and deployment standards. Our roadmap covers cloud provisioning, environment management, security controls, monitoring and operational automation.",
+                "description": "Engineer reliable pipelines from source to destination. We design pipeline architecture, ingestion workflows, transformation steps and scheduling mechanisms. Our roadmap covers incremental processing, automated validation, error recovery and operational monitoring.",
                 "tags": [
-                  "AWS",
-                  "Azure",
-                  "Google Cloud",
-                  "Terraform",
-                  "Docker"
+                  "Python",
+                  "Airbyte",
+                  "Airflow",
+                  "Kafka",
+                  "dbt"
                 ]
               }
             ],
             "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
+            "caseStudyHref": "/case-study",
             "technologies": [
               {
-                "label": "AWS",
+                "label": "Python",
                 "tint": "blue"
               },
               {
-                "label": "Azure",
+                "label": "Airbyte",
                 "tint": "peach"
               },
               {
-                "label": "Google Cloud",
+                "label": "Airflow",
                 "tint": "lavender"
               },
               {
-                "label": "Terraform",
+                "label": "Kafka",
                 "tint": "pink"
               },
               {
-                "label": "Docker",
+                "label": "dbt",
+                "tint": "apricot"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-4",
+            "label": "Cloud Data Warehousing",
+            "title": "Understand",
+            "description": "Build a central foundation for business intelligence. Transform distributed business data into centralised analytical platforms. We design cloud data warehouses that enable faster reporting, scalable analytics and consistent access to business information.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Cloud Data Warehousing",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Build a central foundation for business intelligence. Transform distributed business data into centralised analytical platforms. We design cloud data warehouses that enable faster reporting, scalable analytics and consistent access to business information.",
+                "tags": [
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "dbt"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your data warehouse architecture. We analyse existing warehouse structures, data models, query performance, storage requirements and analytical workloads. Our assessment identifies opportunities to improve warehouse efficiency, scalability and cost management.",
+                "tags": [
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "dbt"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Create a scalable cloud data warehouse. We define warehouse architecture, data organisation, modelling standards and workload management strategies. Our roadmap covers data migration, transformation, optimisation, security and integration with BI platforms.",
+                "tags": [
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "dbt"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/case-study",
+            "technologies": [
+              {
+                "label": "Snowflake",
+                "tint": "blue"
+              },
+              {
+                "label": "BigQuery",
+                "tint": "peach"
+              },
+              {
+                "label": "SQL",
+                "tint": "lavender"
+              },
+              {
+                "label": "dbt",
+                "tint": "pink"
+              }
+            ]
+          },
+          {
+            "id": "data-engineering-5",
+            "label": "Data Transformation & Modelling",
+            "title": "Understand",
+            "description": "Transform raw data into trusted business insights. Convert raw and fragmented data into structured, reliable and analytics-ready information. We develop modular data transformation workflows that establish consistency, improve data quality and support business intelligence.",
+            "image": "/assets/image/cloude-img.png",
+            "imageAlt": "Data Transformation & Modelling",
+            "steps": [
+              {
+                "label": "Understand",
+                "title": "Understand",
+                "description": "Transform raw data into trusted business insights. Convert raw and fragmented data into structured, reliable and analytics-ready information. We develop modular data transformation workflows that establish consistency, improve data quality and support business intelligence.",
+                "tags": [
+                  "dbt",
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Assess",
+                "title": "Assess",
+                "description": "Evaluate your data quality and transformation processes. We examine existing data models, transformation logic, business rules, data lineage and validation practices. Our assessment identifies inconsistencies, duplication and opportunities to improve data reliability.",
+                "tags": [
+                  "dbt",
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "Python"
+                ]
+              },
+              {
+                "label": "Plan",
+                "title": "Plan",
+                "description": "Build maintainable and trusted data models. We define transformation architecture, dimensional models, testing standards and documentation practices. Our roadmap covers modular transformations, data validation, lineage, version control and continuous quality improvement.",
+                "tags": [
+                  "dbt",
+                  "Snowflake",
+                  "BigQuery",
+                  "SQL",
+                  "Python"
+                ]
+              }
+            ],
+            "caseStudyLabel": "View case study",
+            "caseStudyHref": "/case-study",
+            "technologies": [
+              {
+                "label": "dbt",
+                "tint": "blue"
+              },
+              {
+                "label": "Snowflake",
+                "tint": "peach"
+              },
+              {
+                "label": "BigQuery",
+                "tint": "lavender"
+              },
+              {
+                "label": "SQL",
+                "tint": "pink"
+              },
+              {
+                "label": "Python",
                 "tint": "apricot"
               }
             ]
           },
           {
             "id": "data-engineering-6",
-            "label": "Monitoring & Observability",
+            "label": "Real-Time Data Streaming",
             "title": "Understand",
-            "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+            "description": "Make business data available as events happen. Enable real-time data movement and processing across distributed applications. We build event-driven data architectures that support live analytics, operational monitoring and time-sensitive business decisions.",
             "image": "/assets/image/cloude-img.png",
-            "imageAlt": "Monitoring & Observability",
+            "imageAlt": "Real-Time Data Streaming",
             "steps": [
               {
                 "label": "Understand",
                 "title": "Understand",
-                "description": "Gain visibility into every layer of your application. Monitor infrastructure and application performance through comprehensive observability solutions. We help engineering teams understand system behaviour, identify performance issues and maintain visibility across production environments.",
+                "description": "Make business data available as events happen. Enable real-time data movement and processing across distributed applications. We build event-driven data architectures that support live analytics, operational monitoring and time-sensitive business decisions.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Docker",
-                  "Kubernetes"
+                  "Apache Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               },
               {
                 "label": "Assess",
                 "title": "Assess",
-                "description": "Discover what is happening across your systems. We evaluate existing monitoring coverage, application metrics, infrastructure health, logging and alerting practices. Our assessment identifies visibility gaps, performance bottlenecks and opportunities for proactive issue detection.",
+                "description": "Evaluate your real-time data processing requirements. We analyse event sources, data volumes, latency expectations, processing patterns and integration dependencies. Our assessment identifies suitable streaming architectures and opportunities for real-time data processing.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Docker",
-                  "Kubernetes"
+                  "Apache Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               },
               {
                 "label": "Plan",
                 "title": "Plan",
-                "description": "Build a proactive monitoring and alerting ecosystem. We define monitoring architecture, key performance indicators, dashboards, alerting rules and operational reporting. Our roadmap covers metrics collection, visualisation, alert management and continuous observability improvements.",
+                "description": "Build reliable real-time data streaming systems. We define event architecture, streaming pipelines, data processing logic and destination integrations. Our roadmap covers event ingestion, processing, monitoring, fault tolerance and scalable deployment.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Docker",
-                  "Kubernetes"
+                  "Apache Kafka",
+                  "Python",
+                  "Snowflake",
+                  "BigQuery"
                 ]
               }
             ],
             "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
+            "caseStudyHref": "/case-study",
             "technologies": [
               {
-                "label": "Prometheus",
+                "label": "Apache Kafka",
                 "tint": "blue"
               },
               {
-                "label": "Grafana",
+                "label": "Python",
                 "tint": "peach"
               },
               {
-                "label": "Docker",
+                "label": "Snowflake",
                 "tint": "lavender"
               },
               {
-                "label": "Kubernetes",
+                "label": "BigQuery",
                 "tint": "pink"
               }
             ]
           },
           {
             "id": "data-engineering-7",
-            "label": "Site Reliability Engineering (SRE)",
+            "label": "Data Orchestration & Workflow Automation",
             "title": "Understand",
-            "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+            "description": "Coordinate complex data workflows with confidence. Automate and manage data workflows across multiple systems and platforms. We build orchestrated pipelines that manage dependencies, execution schedules and data processing activities with greater operational control.",
             "image": "/assets/image/cloude-img.png",
-            "imageAlt": "Site Reliability Engineering (SRE)",
+            "imageAlt": "Data Orchestration & Workflow Automation",
             "steps": [
               {
                 "label": "Understand",
                 "title": "Understand",
-                "description": "Engineer reliability into every production system. Improve application availability, performance and operational resilience through modern SRE practices. We help businesses establish reliability standards and build systems that remain dependable as workloads grow.",
+                "description": "Coordinate complex data workflows with confidence. Automate and manage data workflows across multiple systems and platforms. We build orchestrated pipelines that manage dependencies, execution schedules and data processing activities with greater operational control.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Kubernetes",
-                  "Docker",
-                  "GitHub Actions"
+                  "Apache Airflow",
+                  "dbt",
+                  "Airbyte",
+                  "Python"
                 ]
               },
               {
                 "label": "Assess",
                 "title": "Assess",
-                "description": "Evaluate the reliability of your production environments. We examine service availability, incident history, performance metrics, deployment risks and operational processes. Our assessment identifies reliability gaps, operational risks and opportunities to strengthen system resilience.",
+                "description": "Identify opportunities to improve workflow management. We evaluate existing pipeline schedules, task dependencies, execution failures, retry mechanisms and monitoring practices. Our assessment identifies workflow inefficiencies and opportunities to improve orchestration reliability.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Kubernetes",
-                  "Docker",
-                  "GitHub Actions"
+                  "Apache Airflow",
+                  "dbt",
+                  "Airbyte",
+                  "Python"
                 ]
               },
               {
                 "label": "Plan",
                 "title": "Plan",
-                "description": "Build reliable systems with measurable service objectives. We establish service-level indicators, service-level objectives, alerting strategies and incident management practices. Our roadmap covers reliability improvements, capacity planning, automated recovery and continuous operational enhancement.",
+                "description": "Create automated and dependable data workflows. We design workflow architecture, task dependencies, scheduling strategies and failure recovery mechanisms. Our roadmap covers orchestration development, pipeline monitoring, automated retries and operational optimisation.",
                 "tags": [
-                  "Prometheus",
-                  "Grafana",
-                  "Kubernetes",
-                  "Docker",
-                  "GitHub Actions"
+                  "Apache Airflow",
+                  "dbt",
+                  "Airbyte",
+                  "Python"
                 ]
               }
             ],
             "caseStudyLabel": "View case study",
-            "caseStudyHref": "/products",
+            "caseStudyHref": "/case-study",
             "technologies": [
               {
-                "label": "Prometheus",
+                "label": "Apache Airflow",
                 "tint": "blue"
               },
               {
-                "label": "Grafana",
+                "label": "dbt",
                 "tint": "peach"
               },
               {
-                "label": "Kubernetes",
+                "label": "Airbyte",
                 "tint": "lavender"
               },
               {
-                "label": "Docker",
+                "label": "Python",
                 "tint": "pink"
-              },
-              {
-                "label": "GitHub Actions",
-                "tint": "apricot"
               }
             ]
           }
