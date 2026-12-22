@@ -76,7 +76,7 @@ const MENU_PANELS: {
     ],
     col2: [
       { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights/technology-trends" },
-      { title: "Digital Transformation", desc: "Strategies for evolving businesses through technology.", href: "/insights" },
+      { title: "Digital Transformation", desc: "Strategies for evolving businesses through technology.", href: "/insights/digital-transformation" },
     ],
     cta: {
       title: "Stay ahead of what's next.",
