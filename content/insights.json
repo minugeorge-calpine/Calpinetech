@@ -1,0 +1,710 @@
+{
+  "hub": {
+    "metaTitle": "Insights & Perspectives | Calpine Technologies",
+    "metaDescription": "Explore the ideas, technologies, and strategies shaping tomorrow across AI, digital transformation, life sciences, and product design.",
+    "hero": {
+      "eyebrow": "INSIGHTS & PERSPECTIVES",
+      "heading": {
+        "before": "Ideas that move ",
+        "highlight": "Business forward."
+      },
+      "description": "Explore the ideas, technologies, and strategies shaping tomorrow. Discover new perspectives on AI, digital transformation, life sciences, and design that help businesses turn complexity into opportunity."
+    },
+    "featured": {
+      "titleLine1": "Beyond Automation: Building",
+      "titleHighlight": "Smarter Businesses",
+      "titleSuffix": " With AI",
+      "description": "Discover how businesses can integrate intelligent technologies into everyday workflows to improve efficiency, enable smarter decisions, and unlock new opportunities across legacy operational landscapes.",
+      "buttonLabel": "View insight",
+      "buttonHref": "#ideas-exploring",
+      "image": "/assets/image/ai-computing.png",
+      "imageAlt": "Calpine Group AI computing technology",
+      "imageLabel": "Executive Briefing #01"
+    },
+    "perspectives": {
+      "heading": {
+        "before": "Perspectives For A ",
+        "highlight": "Changing World."
+      },
+      "subtitle": "Consulting that starts with the problem, not the technology.",
+      "cards": [
+        {
+          "cardClass": "perspective-card perspective-ai",
+          "icon": "/assets/image/insight-box-1.png",
+          "title": "AI & Technology",
+          "description": "Discover how AI, modern software, and emerging technologies are transforming businesses from the architecture up."
+        },
+        {
+          "cardClass": "perspective-card perspective-life",
+          "icon": "/assets/image/insight-box-2.png",
+          "title": "Life Sciences",
+          "description": "Explore digital laboratory solutions, data integrity frameworks, and connected clinical research workflows."
+        },
+        {
+          "cardClass": "perspective-card perspective-design",
+          "icon": "/assets/image/insight-box-3.png",
+          "title": "Design & Experience",
+          "description": "Discover how thoughtful UX, cognitive ergonomics, and human-centered design create resilient customer platforms."
+        },
+        {
+          "cardClass": "perspective-card perspective-digital",
+          "icon": "/assets/image/insight-box-4.png",
+          "title": "Digital Transformation",
+          "description": "Learn how core modernization, API fabrics, and resilient cloud architectures sustain enterprise longevity."
+        }
+      ]
+    },
+    "ideas": {
+      "heading": {
+        "before": "Ideas Worth ",
+        "highlight": "Exploring."
+      },
+      "subtitle": "Explore the latest perspectives, practical guides, and emerging trends across technology, business, and digital innovation.",
+      "filters": [
+        { "id": "all", "label": "All" },
+        { "id": "ai", "label": "AI & Technology" },
+        { "id": "life", "label": "Life Sciences" },
+        { "id": "design", "label": "Design & Experience" },
+        { "id": "digital", "label": "Digital Transformation" }
+      ],
+      "articles": [
+        {
+          "id": "ai-experiments",
+          "filterCategory": "ai",
+          "image": "/assets/image/ai-computing.png",
+          "imageAlt": "AI server infrastructure",
+          "badge": "AI & TECHNOLOGY",
+          "category": "COGNITIVE SYSTEMS",
+          "readTime": "6 min read",
+          "title": "From AI Experiments to Real Business Impact",
+          "description": "How forward-looking organizations transcend sandboxes to operationalize multi-agent LLM directly into institutional core processes."
+        },
+        {
+          "id": "connected-labs",
+          "filterCategory": "life",
+          "image": "/assets/image/lab-operation.png",
+          "imageAlt": "Modern pharmaceutical laboratory",
+          "badge": "LIFE SCIENCES",
+          "category": "LAB OPERATIONS",
+          "readTime": "7 min read",
+          "title": "Building Smarter, More Connected Laboratories",
+          "description": "Modernizing pharmaceutical R&D with unified LIMS architectures, automated sample tracking, and regulatory-grade continuous data provenance."
+        },
+        {
+          "id": "designing-around-people",
+          "filterCategory": "design",
+          "image": "/assets/image/product-exp.png",
+          "imageAlt": "Team discussing product design",
+          "badge": "DESIGN & UX",
+          "category": "PRODUCT EXPERIENCE",
+          "readTime": "5 min read",
+          "title": "Designing Digital Experiences Around People",
+          "description": "Why executive platforms must trade decorative novelty for cognitive clarity, reducing administrative friction through intentional editorial architecture."
+        },
+        {
+          "id": "modernizing-legacy",
+          "filterCategory": "digital",
+          "image": "/assets/image/enterprise-cloude.png",
+          "imageAlt": "Enterprise network modernization",
+          "badge": "MODERNIZATION",
+          "category": "ENTERPRISE CLOUD",
+          "readTime": "8 min read",
+          "title": "Modernizing Legacy Systems for What's Next",
+          "description": "Strategic decoupling of thirty-year-old mainframe databases into event-driven cloud fabrics without interrupting mission-critical institutional operations."
+        },
+        {
+          "id": "autonomous-agents",
+          "filterCategory": "ai",
+          "image": "/assets/image/financial-agent.png",
+          "imageAlt": "Financial analytics dashboard",
+          "badge": "AI & GOVERNANCE",
+          "category": "FINANCIAL AGENTS",
+          "readTime": "10 min read",
+          "title": "Autonomous Agents in Capital Governance",
+          "description": "Synthesizing multi-modal risk signals: How sovereign funds and commercial banks deploy localized LLMs to audit exposure across geopolitical shifts."
+        },
+        {
+          "id": "generative-chemistry",
+          "filterCategory": "life",
+          "image": "/assets/image/bioinfo.png",
+          "imageAlt": "Molecular structure visualization",
+          "badge": "GENERATIVE BIO",
+          "category": "BIOINFORMATICS",
+          "readTime": "6 min read",
+          "title": "Generative Chemistry & High-Throughput Screening",
+          "description": "Accelerating hit-to-lead timelines from 18 months to 90 days using distributed quantum-compatible simulation pipelines."
+        }
+      ]
+    },
+    "cta": {
+      "headingLine1": "Let's Build Something",
+      "headingHighlight": " Better",
+      "eyebrow": "READY TO START?",
+      "headline": "Join thousands of businesses powering their future with Calpine.",
+      "buttonLabel": "Let’s connect",
+      "buttonHref": "/contact"
+    }
+  },
+  "topics": {
+    "ai-innovation": {
+      "slug": "ai-innovation",
+      "metaTitle": "AI & Innovation | Calpine Insights",
+      "hero": {
+        "eyebrow": "AI & INNOVATION",
+        "heading": {
+          "before": "Intelligence That Moves ",
+          "highlight": "Business Forward."
+        },
+        "description": "Artificial intelligence is transforming how businesses operate, innovate and compete. We explore Generative AI, large language models, intelligent agents and emerging technologies to understand their practical applications and the opportunities they create."
+      },
+      "perspectives": {
+        "heading": {
+          "before": "Explore the Evolving World ",
+          "highlight": "of Artificial Intelligence."
+        },
+        "subtitle": "We bring together emerging technologies, practical applications and industry perspectives to understand how intelligent systems can create meaningful business impact.",
+        "cards": [
+          {
+            "cardClass": "perspective-card perspective-1",
+            "icon": "/assets/image/insight-box-1.png",
+            "title": "Generative AI",
+            "description": "Exploring generative models, real-world applications and new possibilities for content, knowledge and business processes."
+          },
+          {
+            "cardClass": "perspective-card perspective-2",
+            "icon": "/assets/image/insight-box-2.png",
+            "title": "LLMs & RAG",
+            "description": "Understanding large language models, retrieval-augmented generation and domain-specific AI applications."
+          },
+          {
+            "cardClass": "perspective-card perspective-3",
+            "icon": "/assets/image/insight-box-3.png",
+            "title": "Agentic AI",
+            "description": "Exploring autonomous AI agents that can reason, plan, interact with tools and execute complex workflows."
+          },
+          {
+            "cardClass": "perspective-card perspective-4",
+            "icon": "/assets/image/insight-box-4.png",
+            "title": "Intelligent Automation",
+            "description": "Combining AI and automation to streamline operations, improve efficiency and enable smarter workflows."
+          }
+        ]
+      },
+      "business": {
+        "heading": {
+          "before": "From AI Possibilities ",
+          "highlight": "to Business Outcomes."
+        },
+        "subtitle": "AI is more than an emerging technology. Its real value lies in solving business problems, improving decisions and creating new opportunities.",
+        "image": "/assets/image/ai-computing.png",
+        "imageAlt": "Artificial intelligence powering business outcomes",
+        "items": [
+          {
+            "number": "01",
+            "title": "Practical AI Applications",
+            "description": "Discovering how organizations use AI for customer engagement, knowledge management, analytics and operational efficiency."
+          },
+          {
+            "number": "02",
+            "title": "AI Architecture & Engineering",
+            "description": "Exploring LLM integration, vector databases, RAG pipelines, model orchestration and scalable AI architectures."
+          },
+          {
+            "number": "03",
+            "title": "Responsible AI",
+            "description": "Understanding AI governance, data privacy, security, transparency and responsible deployment practices."
+          },
+          {
+            "number": "04",
+            "title": "AI Adoption & Strategy",
+            "description": "Examining how businesses can identify AI opportunities, evaluate readiness and develop sustainable adoption roadmaps."
+          }
+        ]
+      },
+      "ideas": {
+        "heading": {
+          "before": "Explore What's ",
+          "highlight": "Next in AI."
+        },
+        "subtitle": "Discover perspectives on the technologies and ideas redefining intelligent business applications.",
+        "cards": [
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "The Rise of Agentic AI in Enterprise Applications",
+            "badge": "AGENTIC AI",
+            "category": "ENTERPRISE AI",
+            "readTime": "5 min read",
+            "title": "The Rise of Agentic AI in Enterprise Applications",
+            "description": "Discover how autonomous AI agents are transforming enterprise applications through intelligent reasoning, planning, decision-making and workflow execution."
+          },
+          {
+            "image": "/assets/image/financial-agent.png",
+            "imageAlt": "Beyond Chatbots: Building Intelligent AI Assistants",
+            "badge": "AI ASSISTANTS",
+            "category": "GENERATIVE AI",
+            "readTime": "6 min read",
+            "title": "Beyond Chatbots: Building Intelligent AI Assistants",
+            "description": "Explore how intelligent AI assistants go beyond traditional chatbots to support business knowledge, improve interactions and streamline everyday tasks."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "RAG Architecture: Connecting LLMs with Business Knowledge",
+            "badge": "LLMs & RAG",
+            "category": "AI ARCHITECTURE",
+            "readTime": "7 min read",
+            "title": "RAG Architecture: Connecting LLMs with Business Knowledge",
+            "description": "Understand how retrieval-augmented generation connects large language models with enterprise data to deliver relevant and contextual responses."
+          },
+          {
+            "image": "/assets/image/product-exp.png",
+            "imageAlt": "From AI Experimentation to Enterprise Adoption",
+            "badge": "AI STRATEGY",
+            "category": "BUSINESS INNOVATION",
+            "readTime": "8 min read",
+            "title": "From AI Experimentation to Enterprise Adoption",
+            "description": "Discover how businesses can move beyond AI experimentation, identify meaningful opportunities and build sustainable AI adoption strategies."
+          },
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "Building Responsible and Secure AI Applications",
+            "badge": "RESPONSIBLE AI",
+            "category": "AI GOVERNANCE",
+            "readTime": "9 min read",
+            "title": "Building Responsible and Secure AI Applications",
+            "description": "Explore the importance of AI governance, data privacy, security and transparency in building reliable and responsible AI applications."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Stay Ahead in ",
+          "highlight": "the Age of AI."
+        },
+        "eyebrow": "EXPLORE WHAT'S NEXT",
+        "headline": "Explore emerging technologies, practical applications and ideas that can help shape your intelligent future.",
+        "buttonLabel": "Explore More Insights",
+        "buttonHref": "/insights"
+      }
+    },
+    "technology-trends": {
+      "slug": "technology-trends",
+      "metaTitle": "Technology Trends | Calpine Insights",
+      "hero": {
+        "eyebrow": "Technology Trends",
+        "heading": {
+          "before": "Understanding What's ",
+          "highlight": "Next in Technology"
+        },
+        "description": "Technology continues to reshape industries, business models and customer expectations. We explore emerging technologies, evolving digital ecosystems and the innovations influencing how organizations build, operate and grow."
+      },
+      "perspectives": {
+        "heading": {
+          "before": "Discover the Technologies ",
+          "highlight": "Shaping Tomorrow"
+        },
+        "subtitle": "We examine important technology developments and explore how they are influencing businesses across industries.",
+        "cards": [
+          {
+            "cardClass": "perspective-card perspective-1",
+            "icon": "/assets/image/insight-box-1.png",
+            "title": "Emerging Technologies",
+            "description": "Exploring breakthrough technologies, new computing paradigms and innovations creating future opportunities."
+          },
+          {
+            "cardClass": "perspective-card perspective-2",
+            "icon": "/assets/image/insight-box-2.png",
+            "title": "Enterprise Technology",
+            "description": "Understanding modern enterprise platforms, connected systems and technologies transforming business operations."
+          },
+          {
+            "cardClass": "perspective-card perspective-3",
+            "icon": "/assets/image/insight-box-3.png",
+            "title": "Future of Computing",
+            "description": "Exploring edge computing, distributed systems, quantum computing and the next generation of digital infrastructure."
+          },
+          {
+            "cardClass": "perspective-card perspective-4",
+            "icon": "/assets/image/insight-box-4.png",
+            "title": "Connected Ecosystems",
+            "description": "Understanding IoT, connected devices, intelligent networks and the technologies enabling seamless digital experiences."
+          }
+        ]
+      },
+      "business": {
+        "heading": {
+          "before": "Beyond Trends. Understanding",
+          "highlight": "Real-World Impact."
+        },
+        "subtitle": "Technology trends matter when they create meaningful opportunities. We look beyond the hype to examine their practical applications and long-term implications.",
+        "image": "/assets/image/enterprise-cloude.png",
+        "imageAlt": "Connected enterprise technology ecosystem",
+        "items": [
+          {
+            "number": "01",
+            "title": "The Changing Digital Landscape",
+            "description": "Examining how emerging technologies are changing industries, business models and competitive environments."
+          },
+          {
+            "number": "02",
+            "title": "Next-Generation Platforms",
+            "description": "Exploring modern platforms, APIs, distributed architectures and technologies enabling connected digital ecosystems."
+          },
+          {
+            "number": "03",
+            "title": "Data & Intelligent Systems",
+            "description": "Understanding the convergence of data engineering, analytics, machine learning and intelligent applications."
+          },
+          {
+            "number": "04",
+            "title": "Technology Adoption",
+            "description": "Evaluating the opportunities, challenges and considerations involved in adopting emerging technologies."
+          }
+        ]
+      },
+      "ideas": {
+        "heading": {
+          "before": "Explore the Technologies ",
+          "highlight": "Transforming Industries"
+        },
+        "subtitle": "Discover perspectives on the innovations influencing the next generation of digital business.",
+        "cards": [
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "Technology Trends Every Business Should Watch",
+            "badge": "TECHNOLOGY TRENDS",
+            "category": "BUSINESS INNOVATION",
+            "readTime": "5 min read",
+            "title": "Technology Trends Every Business Should Watch",
+            "description": "A closer look at the technology developments creating new opportunities and changing how businesses compete."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "The Future of Enterprise Technology",
+            "badge": "ENTERPRISE TECHNOLOGY",
+            "category": "DIGITAL ECOSYSTEMS",
+            "readTime": "6 min read",
+            "title": "The Future of Enterprise Technology",
+            "description": "Explore the platforms, systems and digital foundations shaping the next generation of enterprise operations."
+          },
+          {
+            "image": "/assets/image/financial-agent.png",
+            "imageAlt": "Edge Computing and the Connected World",
+            "badge": "EDGE COMPUTING",
+            "category": "CONNECTED SYSTEMS",
+            "readTime": "7 min read",
+            "title": "Edge Computing and the Connected World",
+            "description": "Understand how edge computing and connected devices are enabling faster, smarter digital experiences."
+          },
+          {
+            "image": "/assets/image/product-exp.png",
+            "imageAlt": "How Emerging Technologies Are Reshaping Industries",
+            "badge": "EMERGING TECHNOLOGY",
+            "category": "INDUSTRY INNOVATION",
+            "readTime": "8 min read",
+            "title": "How Emerging Technologies Are Reshaping Industries",
+            "description": "Discover how emerging technologies are influencing industry models, services and customer expectations."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "The Evolution of Digital Infrastructure",
+            "badge": "DIGITAL INFRASTRUCTURE",
+            "category": "FUTURE OF COMPUTING",
+            "readTime": "9 min read",
+            "title": "The Evolution of Digital Infrastructure",
+            "description": "Explore the infrastructure trends supporting scalable, resilient and connected digital environments."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Stay Curious. Think Beyond Today.",
+          "highlight": ""
+        },
+        "eyebrow": "EXPLORE WHAT'S NEXT",
+        "headline": "Explore the ideas, technologies and developments shaping the next chapter of digital innovation.",
+        "buttonLabel": "Explore More Insights",
+        "buttonHref": "/insights"
+      }
+    },
+    "engineering-excellence": {
+      "slug": "engineering-excellence",
+      "metaTitle": "Engineering Excellence | Calpine Insights",
+      "hero": {
+        "eyebrow": "Engineering Excellence",
+        "heading": {
+          "before": "Engineering Better Digital ",
+          "highlight": "Foundations."
+        },
+        "description": "Great software is built through thoughtful architecture, disciplined engineering and continuous improvement. We explore modern development practices, scalable architectures and engineering principles that help organizations build reliable, maintainable and high-performing digital solutions."
+      },
+      "perspectives": {
+        "heading": {
+          "before": "Explore the Art and Science ",
+          "highlight": "of Software Engineering."
+        },
+        "subtitle": "We share practical perspectives on the technologies, methodologies and engineering practices behind successful software products.",
+        "cards": [
+          {
+            "cardClass": "perspective-card perspective-1",
+            "icon": "/assets/image/insight-box-1.png",
+            "title": "Software Architecture",
+            "description": "Exploring scalable system design, architectural patterns, microservices and distributed applications."
+          },
+          {
+            "cardClass": "perspective-card perspective-2",
+            "icon": "/assets/image/insight-box-2.png",
+            "title": "Modern Development",
+            "description": "Understanding modern programming frameworks, development methodologies and full-stack engineering practices."
+          },
+          {
+            "cardClass": "perspective-card perspective-3",
+            "icon": "/assets/image/insight-box-3.png",
+            "title": "Quality Engineering",
+            "description": "Exploring software testing, automation, performance optimization and engineering quality standards."
+          },
+          {
+            "cardClass": "perspective-card perspective-4",
+            "icon": "/assets/image/insight-box-4.png",
+            "title": "Engineering Productivity",
+            "description": "Discovering how AI-assisted development, developer tools and automation improve engineering workflows."
+          }
+        ]
+      },
+      "business": {
+        "heading": {
+          "before": "Building Software ",
+          "highlight": "That Performs at Scale."
+        },
+        "subtitle": "Successful engineering requires balancing functionality, performance, security and maintainability throughout the software lifecycle.",
+        "image": "/assets/image/enterprise-cloude.png",
+        "imageAlt": "Modern software engineering and scalable architecture",
+        "items": [
+          {
+            "number": "01",
+            "title": "Scalable System Design",
+            "description": "Understanding modular architecture, distributed systems, database design and application scalability."
+          },
+          {
+            "number": "02",
+            "title": "API & Integration Engineering",
+            "description": "Exploring API-first development, system interoperability, event-driven architecture and enterprise integrations."
+          },
+          {
+            "number": "03",
+            "title": "Secure Software Development",
+            "description": "Examining secure coding practices, application security, vulnerability management and DevSecOps."
+          },
+          {
+            "number": "04",
+            "title": "Continuous Engineering",
+            "description": "Understanding CI/CD, automated testing, observability and continuous delivery practices."
+          }
+        ]
+      },
+      "ideas": {
+        "heading": {
+          "before": "Ideas That Improve ",
+          "highlight": "How We Build Software."
+        },
+        "subtitle": "Explore engineering perspectives, practical approaches and technical insights from the evolving software development landscape.",
+        "cards": [
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "Designing Scalable Software Architecture",
+            "badge": "SOFTWARE ARCHITECTURE",
+            "category": "SCALABLE SYSTEMS",
+            "readTime": "5 min read",
+            "title": "Designing Scalable Software Architecture",
+            "description": "Explore architectural principles that help software systems grow while remaining reliable and maintainable."
+          },
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "Monolith vs Microservices: Making the Right Choice",
+            "badge": "SOFTWARE DESIGN",
+            "category": "MICROSERVICES",
+            "readTime": "6 min read",
+            "title": "Monolith vs Microservices: Making the Right Choice",
+            "description": "Understand the trade-offs between architectural approaches and how to choose the right fit for your product."
+          },
+          {
+            "image": "/assets/image/product-exp.png",
+            "imageAlt": "Engineering Practices for High-Performance Applications",
+            "badge": "ENGINEERING",
+            "category": "PERFORMANCE",
+            "readTime": "7 min read",
+            "title": "Engineering Practices for High-Performance Applications",
+            "description": "Discover development and optimization practices that support responsive, dependable applications."
+          },
+          {
+            "image": "/assets/image/financial-agent.png",
+            "imageAlt": "How AI Is Changing Software Development",
+            "badge": "AI ENGINEERING",
+            "category": "DEVELOPER TOOLS",
+            "readTime": "8 min read",
+            "title": "How AI Is Changing Software Development",
+            "description": "Explore how AI-assisted tools are changing developer workflows, testing and software delivery."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "Building Secure Applications Through DevSecOps",
+            "badge": "DEVSECOPS",
+            "category": "APPLICATION SECURITY",
+            "readTime": "9 min read",
+            "title": "Building Secure Applications Through DevSecOps",
+            "description": "Learn how security practices can be integrated throughout the software development lifecycle."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Build Better. ",
+          "highlight": "Engineer Smarter."
+        },
+        "eyebrow": "EXPLORE WHAT'S NEXT",
+        "headline": "Discover modern engineering approaches that help create dependable software and sustainable digital platforms.",
+        "buttonLabel": "Explore More Insights",
+        "buttonHref": "/insights"
+      }
+    },
+    "product-design": {
+      "slug": "product-design",
+      "metaTitle": "Product & Design | Calpine Insights",
+      "hero": {
+        "eyebrow": "Product & Design",
+        "heading": {
+          "before": "Creating Experiences That ",
+          "highlight": "Make a Difference."
+        },
+        "description": "Successful digital products combine purposeful strategy, thoughtful design and reliable engineering. We explore product innovation, user experience and design practices that help organizations create meaningful digital experiences and products people love to use."
+      },
+      "perspectives": {
+        "heading": {
+          "before": "Where Ideas Become ",
+          "highlight": "Meaningful Experiences."
+        },
+        "subtitle": "We explore the principles and practices behind building useful, intuitive and successful digital products.",
+        "cards": [
+          {
+            "cardClass": "perspective-card perspective-1",
+            "icon": "/assets/image/insight-box-1.png",
+            "title": "Product Strategy",
+            "description": "Understanding product vision, market opportunities, user needs and strategic product planning."
+          },
+          {
+            "cardClass": "perspective-card perspective-2",
+            "icon": "/assets/image/insight-box-2.png",
+            "title": "User Experience Design",
+            "description": "Exploring user research, journey mapping, interaction design and intuitive digital experiences."
+          },
+          {
+            "cardClass": "perspective-card perspective-3",
+            "icon": "/assets/image/insight-box-3.png",
+            "title": "Interface & Visual Design",
+            "description": "Understanding modern UI design, design systems, accessibility and visual consistency."
+          },
+          {
+            "cardClass": "perspective-card perspective-4",
+            "icon": "/assets/image/insight-box-4.png",
+            "title": "Product Innovation",
+            "description": "Discovering new product opportunities, emerging design approaches and ways to turn ideas into solutions."
+          }
+        ]
+      },
+      "business": {
+        "heading": {
+          "before": "Designing Products ",
+          "highlight": "Around People and Purpose."
+        },
+        "subtitle": "Great product experiences begin with understanding users, validating ideas and continuously improving how products work.",
+        "image": "/assets/image/product-exp.png",
+        "imageAlt": "Digital product and user experience design",
+        "items": [
+          {
+            "number": "01",
+            "title": "User Research & Discovery",
+            "description": "Understanding customer expectations, user behaviour and real-world problems through research and analysis."
+          },
+          {
+            "number": "02",
+            "title": "Experience Architecture",
+            "description": "Structuring product information, navigation and workflows to create seamless user journeys."
+          },
+          {
+            "number": "03",
+            "title": "Prototyping & Validation",
+            "description": "Exploring rapid prototyping, usability testing and iterative design to validate product concepts."
+          },
+          {
+            "number": "04",
+            "title": "Design Systems & Scalability",
+            "description": "Building reusable components, consistent design languages and scalable interface foundations."
+          }
+        ]
+      },
+      "ideas": {
+        "heading": {
+          "before": "Ideas That Shape ",
+          "highlight": "Better Digital Products."
+        },
+        "subtitle": "Explore perspectives on product thinking, user experience and the evolving relationship between design and technology.",
+        "cards": [
+          {
+            "image": "/assets/image/product-exp.png",
+            "imageAlt": "Building Digital Products Around User Needs",
+            "badge": "PRODUCT STRATEGY",
+            "category": "USER-CENTRED DESIGN",
+            "readTime": "5 min read",
+            "title": "Building Digital Products Around User Needs",
+            "description": "Discover how user understanding and product strategy shape useful, relevant digital experiences."
+          },
+          {
+            "image": "/assets/image/financial-agent.png",
+            "imageAlt": "Why UX Matters in Enterprise Applications",
+            "badge": "USER EXPERIENCE",
+            "category": "ENTERPRISE UX",
+            "readTime": "6 min read",
+            "title": "Why UX Matters in Enterprise Applications",
+            "description": "Explore how intuitive workflows and thoughtful interactions improve complex enterprise products."
+          },
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "From Idea to Prototype: A Practical Product Journey",
+            "badge": "PROTOTYPING",
+            "category": "PRODUCT DISCOVERY",
+            "readTime": "7 min read",
+            "title": "From Idea to Prototype: A Practical Product Journey",
+            "description": "Follow the process of turning early concepts into testable product experiences."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "The Role of Design Systems in Scalable Products",
+            "badge": "DESIGN SYSTEMS",
+            "category": "SCALABLE DESIGN",
+            "readTime": "8 min read",
+            "title": "The Role of Design Systems in Scalable Products",
+            "description": "Understand how reusable components and shared design foundations support consistency at scale."
+          },
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "How AI Is Transforming Product Design",
+            "badge": "AI & DESIGN",
+            "category": "PRODUCT INNOVATION",
+            "readTime": "9 min read",
+            "title": "How AI Is Transforming Product Design",
+            "description": "Explore how AI is influencing research, ideation, prototyping and digital product experiences."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Design Better Experiences. ",
+          "highlight": "Build Better Products."
+        },
+        "eyebrow": "EXPLORE WHAT'S NEXT",
+        "headline": "Explore ideas, approaches and technologies that turn meaningful problems into exceptional digital experiences.",
+        "buttonLabel": "Explore More Insights",
+        "buttonHref": "/insights"
+      }
+    }
+  }
+}

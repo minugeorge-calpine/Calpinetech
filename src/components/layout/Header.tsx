@@ -39,12 +39,12 @@ const MENU_PANELS: {
       "How we bring strategy, AI, engineering and design together to solve real-world challenges.",
     col1: [
       { title: "Discover", desc: "Research, business analysis and strategic vision.", href: "/our-process" },
+      { title: "Strategize with AI", desc: "AI roadmaps, intelligent solutions and automation strategies.", href: "/our-process" },
       { title: "Design & Prototype", desc: "User-centric design, rapid prototyping and validation.", href: "/our-process" },
-      { title: "Test & Validate", desc: "Quality assurance, performance testing and continuous improvement.", href: "/our-process" },
     ],
     col2: [
-      { title: "Strategize with AI", desc: "AI roadmaps, intelligent solutions and automation strategies.", href: "/our-process" },
       { title: "Build with AI", desc: "AI-powered applications, agentic systems and scalable solutions.", href: "/our-process" },
+      { title: "Test & Validate", desc: "Quality assurance, performance testing and continuous improvement.", href: "/our-process" },
     ],
   },
   {
@@ -70,12 +70,12 @@ const MENU_PANELS: {
     description:
       "Perspectives, ideas and innovations shaping the future of technology and business.",
     col1: [
-      { title: "AI & Innovation", desc: "Exploring AI, GenAI and emerging intelligent technologies.", href: "/insights" },
-      { title: "Engineering Excellence", desc: "Modern approaches to building scalable software.", href: "/insights" },
-      { title: "Product & Design", desc: "Creating meaningful digital products and experiences.", href: "/insights" },
+      { title: "AI & Innovation", desc: "Exploring AI, GenAI and emerging intelligent technologies.", href: "/insights/ai-innovation" },
+      { title: "Engineering Excellence", desc: "Modern approaches to building scalable software.", href: "/insights/engineering-excellence" },
+      { title: "Product & Design", desc: "Creating meaningful digital products and experiences.", href: "/insights/product-design" },
     ],
     col2: [
-      { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights" },
+      { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights/technology-trends" },
       { title: "Digital Transformation", desc: "Strategies for evolving businesses through technology.", href: "/insights" },
     ],
     cta: {

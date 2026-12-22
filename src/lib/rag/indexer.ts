@@ -1,6 +1,7 @@
 import {
   getAllPageContents,
   getApprovedDocuments,
+  getInsightsContent,
 } from "@/lib/content-loader";
 import type { KnowledgeChunk } from "@/types/rag";
 
@@ -672,6 +673,115 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
         default:
           break;
       }
+    }
+  }
+
+  // Index Insights hub & topic pages from content/insights.json
+  const insights = getInsightsContent();
+  if (insights) {
+    const { hub, topics } = insights;
+
+    const hubOverviewText = [
+      `${hub.hero.eyebrow}: ${hub.hero.heading.before}${hub.hero.heading.highlight}`,
+      hub.hero.description,
+      `${hub.featured.titleLine1} ${hub.featured.titleHighlight}${hub.featured.titleSuffix}: ${hub.featured.description}`,
+    ]
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    chunks.push({
+      id: "insights-hub-overview",
+      title: "Calpine Insights & Perspectives Overview",
+      sourceLabel: "Insights · Overview",
+      sourceUrl: "/insights",
+      category: "Insights",
+      content: hubOverviewText,
+      keywords: extractKeywords(hubOverviewText),
+    });
+
+    const hubPerspectivesText = `${hub.perspectives.heading.before}${hub.perspectives.heading.highlight} ${hub.perspectives.subtitle} ${hub.perspectives.cards
+      .map((c) => `${c.title}: ${c.description}`)
+      .join(" ")}`.trim();
+
+    chunks.push({
+      id: "insights-hub-perspectives",
+      title: "Insights: Perspectives For A Changing World",
+      sourceLabel: "Insights · Perspectives",
+      sourceUrl: "/insights",
+      category: "Insights",
+      content: hubPerspectivesText,
+      keywords: extractKeywords(hubPerspectivesText),
+    });
+
+    for (const article of hub.ideas.articles) {
+      const articleText = `${article.title} (${article.badge} · ${article.category}): ${article.description}`;
+      chunks.push({
+        id: `insights-hub-article-${article.id || extractKeywords(article.title).slice(0, 3).join("-")}`,
+        title: `Insight: ${article.title}`,
+        sourceLabel: `Insights · ${article.badge}`,
+        sourceUrl: "/insights#ideas-exploring",
+        category: "Insights",
+        content: articleText,
+        keywords: extractKeywords(articleText),
+      });
+    }
+
+    for (const topic of Object.values(topics)) {
+      const topicUrl = `/insights/${topic.slug}`;
+      const topicTitle = topic.hero.eyebrow;
+
+      const heroText = [
+        `${topicTitle} — ${topic.hero.heading.before}${topic.hero.heading.highlight}`,
+        topic.hero.description,
+        `${topic.perspectives.heading.before}${topic.perspectives.heading.highlight} ${topic.perspectives.subtitle}`,
+        ...topic.perspectives.cards.map((c) => `${c.title}: ${c.description}`),
+      ]
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      chunks.push({
+        id: `insights-${topic.slug}-overview`,
+        title: `Insights · ${topicTitle}`,
+        sourceLabel: `Insights · ${topicTitle}`,
+        sourceUrl: topicUrl,
+        category: "Insights",
+        content: heroText,
+        keywords: extractKeywords(heroText),
+      });
+
+      const businessText = [
+        `${topic.business.heading.before} ${topic.business.heading.highlight}`,
+        topic.business.subtitle,
+        ...topic.business.items.map((item) => `${item.title}: ${item.description}`),
+      ]
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      chunks.push({
+        id: `insights-${topic.slug}-outcomes`,
+        title: `${topicTitle}: ${topic.business.heading.before.trim()} ${topic.business.heading.highlight}`.trim(),
+        sourceLabel: `Insights · ${topicTitle}`,
+        sourceUrl: topicUrl,
+        category: "Insights",
+        content: businessText,
+        keywords: extractKeywords(businessText),
+      });
+
+      topic.ideas.cards.forEach((card, idx) => {
+        const cardText = `${card.title} (${card.badge} · ${card.category}): ${card.description}`;
+        chunks.push({
+          id: `insights-${topic.slug}-article-${idx + 1}`,
+          title: `${topicTitle}: ${card.title}`,
+          sourceLabel: `Insights · ${topicTitle}`,
+          sourceUrl: `${topicUrl}#ideas`,
+          category: "Insights",
+          content: cardText,
+          keywords: extractKeywords(cardText),
+        });
+      });
     }
   }
 

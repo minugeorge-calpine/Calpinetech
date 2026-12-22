@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { ApprovedDocument, NavigationConfig, PageContent } from "@/types/content";
+import type { InsightsContent } from "@/types/insights";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const DOCUMENTS_DIR = path.join(CONTENT_DIR, "documents");
@@ -106,7 +107,7 @@ export function getAllPageContents(): PageContent[] {
     if (fs.existsSync(CONTENT_DIR)) {
       const discovered = fs
         .readdirSync(CONTENT_DIR)
-        .filter((f) => f.endsWith(".json") && f !== "navigation.json")
+        .filter((f) => f.endsWith(".json") && f !== "navigation.json" && f !== "insights.json")
         .sort()
         .map((f) => f.replace(/\.json$/i, ""));
       if (discovered.length > 0) {
@@ -204,4 +205,8 @@ export function getApprovedDocuments(): ApprovedDocument[] {
     console.error("[content-loader] Failed to read approved documents:", error);
     return [];
   }
+}
+
+export function getInsightsContent(): InsightsContent | null {
+  return safeReadJson<InsightsContent>(path.join(CONTENT_DIR, "insights.json"));
 }
