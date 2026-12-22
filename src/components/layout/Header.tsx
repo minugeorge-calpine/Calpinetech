@@ -70,12 +70,12 @@ const MENU_PANELS: {
     description:
       "Perspectives, ideas and innovations shaping the future of technology and business.",
     col1: [
-      { title: "AI & Innovation", desc: "Exploring AI, GenAI and emerging intelligent technologies.", href: "/insights" },
-      { title: "Engineering Excellence", desc: "Modern approaches to building scalable software.", href: "/insights" },
-      { title: "Product & Design", desc: "Creating meaningful digital products and experiences.", href: "/insights" },
+      { title: "AI & Innovation", desc: "Exploring AI, GenAI and emerging intelligent technologies.", href: "/insights/ai-innovation" },
+      { title: "Engineering Excellence", desc: "Modern approaches to building scalable software.", href: "/insights/engineering-excellence" },
+      { title: "Product & Design", desc: "Creating meaningful digital products and experiences.", href: "/insights/product-design" },
     ],
     col2: [
-      { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights" },
+      { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights/technology-trends" },
       { title: "Digital Transformation", desc: "Strategies for evolving businesses through technology.", href: "/insights" },
     ],
     cta: {
