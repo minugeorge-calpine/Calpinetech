@@ -154,27 +154,7 @@ export default function InsightsPage() {
               landscapes.
             </p>
 
-            <div className="ai-feature-tags">
-              <span>21 CFR Part 11</span>
-              <span>Multi-Agent Orchestration</span>
-              <span>Enterprise LLM</span>
-            </div>
-
-            <blockquote className="ai-feature-quote">
-              &ldquo;The competitive frontier is no longer deploying algorithms,
-              but building systemic institutional trust in their outputs.&rdquo;
-            </blockquote>
-
             <div className="ai-feature-footer">
-              <div className="ai-feature-author">
-                <div className="ai-feature-avatar">MC</div>
-
-                <div className="ai-feature-author-details">
-                  <h3>Dr. Marcus Chen</h3>
-                  <p>Senior Partner, Cognitive Computing</p>
-                </div>
-              </div>
-
               <a href="#ideas-exploring" className="btn-primary">
                 <span>View insight</span>
                 <span className="ai-feature-arrow" aria-hidden="true">

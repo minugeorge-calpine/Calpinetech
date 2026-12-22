@@ -8,6 +8,19 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 import { DynamicIcon } from "@/components/ui/Icon";
 
 type MenuItem = { title: string; desc: string; href?: string };
+type MenuCta = {
+  title: string;
+  description: string;
+  buttonLabel: string;
+  href: string;
+};
+
+const DEFAULT_MENU_CTA: MenuCta = {
+  title: "Your next innovation starts here.",
+  description: "Let's turn your ideas into impactful digital solutions.",
+  buttonLabel: "Talk to Our Team",
+  href: "/contact",
+};
 
 const MENU_PANELS: {
   id: string;
@@ -16,21 +29,22 @@ const MENU_PANELS: {
   description: string;
   col1: MenuItem[];
   col2: MenuItem[];
+  cta?: MenuCta;
 }[] = [
   {
     id: "process",
     label: "Process",
     title: "Process",
     description:
-      "How we bring consulting, AI, engineering and design together to solve real problems.",
+      "How we bring strategy, AI, engineering and design together to solve real-world challenges.",
     col1: [
-      { title: "Discover", desc: "Research, systems audit & strategic vision.", href: "/our-process" },
-      { title: "Design & Prototype", desc: "Rapid iteration & functional architectures.", href: "/our-process" },
-      { title: "Test & Validate", desc: "Real-world benchmarking & QA loops.", href: "/our-process" },
+      { title: "Discover", desc: "Research, business analysis and strategic vision.", href: "/our-process" },
+      { title: "Design & Prototype", desc: "User-centric design, rapid prototyping and validation.", href: "/our-process" },
+      { title: "Test & Validate", desc: "Quality assurance, performance testing and continuous improvement.", href: "/our-process" },
     ],
     col2: [
-      { title: "Strategize with AI", desc: "LLM roadmaps & automated workflows." },
-      { title: "Build with AI", desc: "Agentic systems & production pipelines." },
+      { title: "Strategize with AI", desc: "AI roadmaps, intelligent solutions and automation strategies.", href: "/our-process" },
+      { title: "Build with AI", desc: "AI-powered applications, agentic systems and scalable solutions.", href: "/our-process" },
     ],
   },
   {
@@ -54,17 +68,22 @@ const MENU_PANELS: {
     label: "Insights",
     title: "Insights",
     description:
-      "Perspectives on AI, engineering, technology, and design that turn emerging ideas into real-world impact.",
+      "Perspectives, ideas and innovations shaping the future of technology and business.",
     col1: [
-      { title: "Articles", desc: "Ideas, perspectives, and practical approaches to solving complex business challenges.", href: "/insights" },
-      { title: "Life Sciences", desc: "Discover how technology and engineering enable innovation across life sciences.", href: "/insights" },
-      { title: "Research & Trends", desc: "Understand emerging trends and the technologies shaping tomorrow.", href: "/insights" },
+      { title: "AI & Innovation", desc: "Exploring AI, GenAI and emerging intelligent technologies.", href: "/insights" },
+      { title: "Engineering Excellence", desc: "Modern approaches to building scalable software.", href: "/insights" },
+      { title: "Product & Design", desc: "Creating meaningful digital products and experiences.", href: "/insights" },
     ],
     col2: [
-      { title: "AI & Technology", desc: "Explore AI innovations, intelligent systems, automation, and emerging technologies.", href: "/insights" },
-      { title: "Design & Innovation", desc: "Explore human-centred design, product thinking, and digital experiences.", href: "/insights" },
-      { title: "Case Studies", desc: "See how ideas become measurable outcomes through real-world projects.", href: "/insights" },
+      { title: "Technology Trends", desc: "Insights into technologies transforming industries.", href: "/insights" },
+      { title: "Digital Transformation", desc: "Strategies for evolving businesses through technology.", href: "/insights" },
     ],
+    cta: {
+      title: "Stay ahead of what's next.",
+      description: "Discover fresh perspectives and ideas that inspire innovation.",
+      buttonLabel: "Explore Our Insights",
+      href: "/insights",
+    },
   },
   {
     id: "about",
@@ -329,17 +348,14 @@ export function Header({ config }: { config: NavigationConfig }) {
               <section className="menu-bottom-cta">
                 <div className="menu-bottom-cta-content">
                   <div className="menu-bottom-cta-text">
-                    <h3>Your next innovation starts here.</h3>
-                    <p>
-                      Start a conversation with Calpine Labs and bring your
-                      vision to life.
-                    </p>
+                    <h3>{(currentPanel.cta ?? DEFAULT_MENU_CTA).title}</h3>
+                    <p>{(currentPanel.cta ?? DEFAULT_MENU_CTA).description}</p>
                     <Link
-                      href="/contact"
+                      href={(currentPanel.cta ?? DEFAULT_MENU_CTA).href}
                       className="btn-primary"
                       onClick={() => setMenuOpen(false)}
                     >
-                      Talk to Our Team
+                      {(currentPanel.cta ?? DEFAULT_MENU_CTA).buttonLabel}
                     </Link>
                   </div>
                   <div className="menu-bottom-cta-visual">
