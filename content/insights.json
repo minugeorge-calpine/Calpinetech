@@ -705,6 +705,146 @@
         "buttonLabel": "Explore More Insights",
         "buttonHref": "/insights"
       }
+    },
+    "digital-transformation": {
+      "slug": "digital-transformation",
+      "metaTitle": "Digital Transformation | Calpine Insights",
+      "hero": {
+        "eyebrow": "Digital Transformation",
+        "heading": {
+          "before": "Turning Business Challenges Into ",
+          "highlight": "Digital Opportunities."
+        },
+        "description": "Digital transformation is about more than adopting new technologies. It is about rethinking processes, modernizing operations and creating better ways to deliver business value. We explore strategies and technologies that help organizations adapt, innovate and evolve."
+      },
+      "perspectives": {
+        "heading": {
+          "before": "Rethinking How ",
+          "highlight": "Businesses Work."
+        },
+        "subtitle": "We examine how organizations can use technology to improve operations, strengthen decision-making and create new business opportunities.",
+        "cards": [
+          {
+            "cardClass": "perspective-card perspective-1",
+            "icon": "/assets/image/insight-box-1.png",
+            "title": "Business Modernization",
+            "description": "Exploring strategies for modernizing legacy applications, business systems and operational platforms."
+          },
+          {
+            "cardClass": "perspective-card perspective-2",
+            "icon": "/assets/image/insight-box-2.png",
+            "title": "Process Automation",
+            "description": "Understanding how workflow automation, intelligent systems and digital processes improve operational efficiency."
+          },
+          {
+            "cardClass": "perspective-card perspective-3",
+            "icon": "/assets/image/insight-box-3.png",
+            "title": "Data-Driven Decisions",
+            "description": "Exploring how business intelligence, analytics and data platforms support informed decision-making."
+          },
+          {
+            "cardClass": "perspective-card perspective-4",
+            "icon": "/assets/image/insight-box-4.png",
+            "title": "Enterprise Integration",
+            "description": "Understanding how connected applications, APIs and integrated platforms create unified business ecosystems."
+          }
+        ]
+      },
+      "business": {
+        "heading": {
+          "before": "From Digital Initiatives ",
+          "highlight": "to Business Impact."
+        },
+        "subtitle": "Successful transformation requires a clear understanding of business objectives, technology capabilities and organizational readiness.",
+        "image": "/assets/image/financial-agent.png",
+        "imageAlt": "Digital transformation and connected business operations",
+        "items": [
+          {
+            "number": "01",
+            "title": "Modernizing Legacy Systems",
+            "description": "Exploring approaches to application modernization, system migration and technology upgrades."
+          },
+          {
+            "number": "02",
+            "title": "Intelligent Business Operations",
+            "description": "Understanding how AI, automation and connected platforms can simplify complex business processes."
+          },
+          {
+            "number": "03",
+            "title": "Data & Business Intelligence",
+            "description": "Examining data strategies, analytics platforms and information systems that support business growth."
+          },
+          {
+            "number": "04",
+            "title": "Transformation Strategy",
+            "description": "Discovering how organizations can plan, prioritize and measure digital transformation initiatives."
+          }
+        ]
+      },
+      "ideas": {
+        "heading": {
+          "before": "Perspectives on the ",
+          "highlight": "Future of Business."
+        },
+        "subtitle": "Explore ideas and strategies that help organizations navigate digital change and build more adaptable businesses.",
+        "cards": [
+          {
+            "image": "/assets/image/financial-agent.png",
+            "imageAlt": "Beyond Digital Adoption: Rethinking Business Transformation",
+            "badge": "DIGITAL TRANSFORMATION",
+            "category": "BUSINESS STRATEGY",
+            "readTime": "5 min read",
+            "title": "Beyond Digital Adoption: Rethinking Business Transformation",
+            "description": "Explore why transformation calls for changes in processes, operating models and business priorities."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "Modernizing Legacy Systems for the Digital Future",
+            "badge": "LEGACY MODERNIZATION",
+            "category": "ENTERPRISE SYSTEMS",
+            "readTime": "6 min read",
+            "title": "Modernizing Legacy Systems for the Digital Future",
+            "description": "Discover approaches to updating legacy platforms while supporting continuity and future growth."
+          },
+          {
+            "image": "/assets/image/ai-computing.png",
+            "imageAlt": "The Role of AI in Business Process Transformation",
+            "badge": "AI & AUTOMATION",
+            "category": "BUSINESS OPERATIONS",
+            "readTime": "7 min read",
+            "title": "The Role of AI in Business Process Transformation",
+            "description": "Understand how intelligent automation can simplify workflows and improve operational outcomes."
+          },
+          {
+            "image": "/assets/image/product-exp.png",
+            "imageAlt": "Building a Data-Driven Organization",
+            "badge": "DATA & ANALYTICS",
+            "category": "DECISION MAKING",
+            "readTime": "8 min read",
+            "title": "Building a Data-Driven Organization",
+            "description": "Explore the data capabilities and practices that support informed decisions across an organization."
+          },
+          {
+            "image": "/assets/image/enterprise-cloude.png",
+            "imageAlt": "Connecting Enterprise Systems Through Modern Integration",
+            "badge": "ENTERPRISE INTEGRATION",
+            "category": "CONNECTED PLATFORMS",
+            "readTime": "9 min read",
+            "title": "Connecting Enterprise Systems Through Modern Integration",
+            "description": "Learn how APIs and integrated platforms help create connected enterprise ecosystems."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Transform the Way ",
+          "highlight": "You Do Business."
+        },
+        "eyebrow": "EXPLORE WHAT'S NEXT",
+        "headline": "Discover new possibilities, rethink traditional approaches and explore how technology can move your business forward.",
+        "buttonLabel": "Explore More Insights",
+        "buttonHref": "/insights"
+      }
     }
   }
 }
