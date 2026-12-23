@@ -16,9 +16,10 @@ body {
     overflow-x: clip;
     background: #F7FCF1;
 }
-body p{
-    color:#4B5563 !important;
+body p, li{
+    color:#5F5E5E !important;
 }
+
 *,
 *::before,
 *::after {
@@ -3896,7 +3897,7 @@ font-size: 14px;
 
     color: #181b19;
 
-    font-size: 52px;
+    font-size: 50px;
 
     font-weight: 400;
 
@@ -8884,6 +8885,7 @@ span {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+     font: 400 clamp(34px, 4vw, 52px) / 1.12 "Hedvig Letters Serif", serif !important;
 }
 
 .about-calpine-content > p {
@@ -22708,37 +22710,349 @@ border:0;
     }
 
 }
-
-/* =========================================================
-   PRODUCTS DASHBOARD KEY HIGHLIGHTS (Overview tab)
-========================================================= */
-
-.dashboard-highlights {
-    margin-top: 14px;
+.process-page p{
+    font-size: 16px !important;
+    line-height: 1.8;
+}
+.process-page span{
+     font-size: 14px !important;
 }
 
-.dashboard-highlights h5 {
-    margin: 0 0 8px;
-    font-family: "Hanken Grotesk", sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: #46513F;
-}
+/* Strategy card icons - colour only */
 
-.dashboard-highlights ul {
-    margin: 0;
-    padding-left: 20px;
-    list-style-type: disc;
+.process-page .strategy-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-bottom: 18px;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent !important;
+    border-radius: 0;
+    flex-shrink: 0;
 }
 
-.dashboard-highlights li {
-    font-size: 14px;
-    line-height: 1.5;
-    color: #7A8476;
+.process-page .strategy-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
+
+/* Icon colours only */
+
+.process-page .strategy-icon.icon-green {
+    color: #45a88b;
+    background: transparent !important;
+}
+
+.process-page .strategy-icon.icon-orange {
+    color: #e77c3e;
+    background: transparent !important;
+}
+
+.process-page .strategy-icon.icon-blue {
+    color: #4778d1;
+    background: transparent !important;
+}
+/* =========================
+   OUR PROCESS PAGE
+========================= */
+.process-page {
+
+    overflow: hidden;
+}
+.process-page  
+.process-page .about-calpine-content h1 span{
+   
+}
+.process-page .build-section{
+    background: transparent !important;
+}
+
+.process-page .about-calpine-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+.process-page .about-calpine-eyebrow {
+    display: block;
+    color: #679d78;
+    font: 500 12px "Hanken Grotesk", sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.process-page .about-calpine-content h1 {
+    font: 400 clamp(34px, 4vw, 52px)/1.12 "Hedvig Letters Serif", serif;
+    margin: 0 0 12px;
+    letter-spacing: -1.5px;
+}
+
+.process-page .about-calpine-content p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #5d655f;
+    font: 400 14px/1.6 "Hanken Grotesk", sans-serif;
+}
+.process-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px auto 0;
+    position: relative;
+    z-index: 2;
+}
+.process-page h2 span{
+    font-size: inherit !important;
+}
+.process-tabs a {
+    color: #3e4942;
+    text-decoration: none;
+    font: 500 12px "Hanken Grotesk", sans-serif;
+    background: #fff;
+    border: 1px solid #e7ece5;
+    border-radius: 30px;
+    padding: 8px 17px;
+}
+.process-tabs a:first-child {
+    color: #fff;
+    background: #83bd70;
+    border-color: #83bd70;
+}
+.process-content {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 34px 28px 65px;
+}
+.process-section-heading h2 {
+    font: 400 clamp(27px, 3vw, 38px)/1.18 "Hedvig Letters Serif", serif;
+    letter-spacing: -.8px;
+    margin: 0 0 12px;
+}
+.process-section-heading p {
+    color: #626a64;
+    font: 400 14px/1.65 "Hanken Grotesk", sans-serif;
+    max-width: 720px;
+    margin: 0;
+}
+.discovery-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .88fr;
+    gap: 55px;
+    align-items: center;
+}
+.discovery-copy > p {
+    color: #606962;
+    font: 400 14px/1.7 "Hanken Grotesk", sans-serif;
+    margin: 15px 0 28px;
+    max-width: 660px;
+}
+.discovery-check li{
+    font-size: 14px;
+}
+.discovery-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 30px;
+    padding-top: 16px;
+}
+.discovery-check h3 {
+    font: 600 15px "Hanken Grotesk", sans-serif;
+    margin: 0 0 9px;
+}
+.discovery-check ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.discovery-check li {
+    position: relative;
+    padding-left: 14px;
+    margin: 5px 0;
+    color: #606962;
+    font: 400 14px/1.45 "Hanken Grotesk", sans-serif;
+}
+.discovery-check li:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #7bb76e;
+    border-radius: 50%;
+}
+.discovery-visual {
+    border-radius: 13px;
+    overflow: hidden;
+    background: #e9ebee;
+    min-height: 390px;
+}
+.discovery-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+.business-before-section {
+    padding-top: 95px;
+}
+.business-audit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 25px;
+}
+.business-audit-card {
+    border-radius: 9px;
+    padding: 21px 19px;
+    min-height: 150px;
+    border: 1px solid rgba(35,50,40,.04);
+}
+.business-audit-card:nth-child(1) { background: #e4edff; }
+.business-audit-card:nth-child(2) { background: #ffede1; }
+.business-audit-card:nth-child(3) { background: #eee4ff; }
+.business-audit-card:nth-child(4) { background: #e3f6f8; }
+.business-audit-card h3 {
+    font: 600 16px/1.3 "Hanken Grotesk", sans-serif;
+    margin: 0 0 9px;
+}
+.business-audit-card p {
+    color: #58615b;
+    font: 400 12px/1.55 "Hanken Grotesk", sans-serif;
+    margin: 0;
+}
+.deliverables {
+    background: #fff;
+    border: 1px solid #e9eee7;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 18px;
+}
+.deliverables h3 {
+    font: 600 11px "Hanken Grotesk", sans-serif;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+.deliverable-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.deliverable-tags span {
+    color: #4e5b52;
+    background: #f0f7f0;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font: 400 11px "Hanken Grotesk", sans-serif;
+}
+.deliverable-tags span:before {
+    content: "✓";
+    color: #66a978;
+    margin-right: 6px;
+}
+.strategy-section {
+    padding-top: 85px;
+}
+.strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+.strategy-card {
+    background: #fff;
+    border: 1px solid #e8eee7;
+    border-radius: 10px;
+    padding: 25px 22px;
+    min-height: 155px;
+}
+.strategy-icon {
+    width: 42px;
+    height: 38px;
+    margin-bottom: 13px;
+    color: #45a88b;
+}
+.strategy-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.strategy-card:nth-child(2) .strategy-icon { color: #e77c3e; }
+.strategy-card:nth-child(3) .strategy-icon { color: #4778d1; }
+.strategy-card h3 {
+    font: 600 16px "Hanken Grotesk", sans-serif;
+    margin: 0 0 7px;
+}
+.strategy-card p {
+    color: #606962;
+    font: 400 12px/1.55 "Hanken Grotesk", sans-serif;
+    margin: 0;
+}
+.process-outcome {
+    border-left: 3px solid #83bd70;
+    background: #edf5eb;
+    padding: 15px 19px;
+    margin-top: 20px;
+    border-radius: 0 8px 8px 0;
+    color: #48554b;
+    font: 400 13px/1.6 "Hanken Grotesk", sans-serif;
+}
+.process-outcome strong {
+    color: #26372c;
+    margin-right: 5px;
+}
+@media (max-width: 900px) {
+    .discovery-layout { grid-template-columns: 1fr  .8fr; gap: 28px; }
+    .business-audit-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+    .process-page .about-calpine-hero { min-height: 350px; padding: 100px 20px 30px; }
+    .process-content { padding: 30px 20px 50px; }
+    .discovery-layout { grid-template-columns: 1fr; gap: 28px; }
+    .discovery-visual, .discovery-visual img { min-height: 280px; max-height: 360px; }
+    .discovery-check-grid { gap: 20px 16px; }
+    .business-before-section { padding-top: 65px; }
+    .business-audit-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .business-audit-card { padding: 16px 14px; min-height: 160px; }
+    .strategy-section { padding-top: 65px; }
+    .strategy-grid { grid-template-columns: 1fr; gap: 12px; }
+    .strategy-card { min-height: auto; }
+}
+@media (max-width: 420px) {
+    .discovery-check-grid, .business-audit-grid { grid-template-columns: 1fr; }
+    .business-audit-card { min-height: auto; }
+}
+.process-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:26px auto 0; }
+.process-tab { appearance:none; cursor:pointer; color:#3e4942; background:#fff; border:1px solid #e7ece5; border-radius:30px; padding:9px 17px; font:500 12px "Hanken Grotesk",sans-serif; transition:background .2s,color .2s,border-color .2s; }
+.process-tab:hover, .process-tab:focus-visible { border-color:#83bd70; outline:none; }
+.process-tab.active { color:#fff; background:#83bd70; border-color:#83bd70; }
+.process-tab-panel[hidden] { display:none !important; }
+.process-tab-panel { animation:processFade .28s ease; }
+@keyframes processFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.process-subheading { margin-top:28px; }
+.process-subheading p { margin-top:8px; }
+.strategy-grid, .process-tab-panel .business-audit-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:25px; }
+.process-tab-panel .strategy-card { min-height:150px; }
+.tab-cta { margin-top:55px; padding:36px; border-radius:14px; background:linear-gradient(120deg,#e8f5e8,#f4f8f1); }
+.tab-cta > div { max-width:760px; }
+.tab-cta span { color:#679d78; font:600 11px "Hanken Grotesk",sans-serif; letter-spacing:1px; }
+.tab-cta h2 { margin:10px 0; font:400 clamp(26px,3vw,36px)/1.2 "Hedvig Letters Serif",serif; }
+.tab-cta p { color:#5d655f; font:400 14px/1.65 "Hanken Grotesk",sans-serif; margin:0 0 20px; }
+.tab-cta .btn-primary { display:inline-flex; text-decoration:none; }
+@media(max-width:900px) { .strategy-grid,.process-tab-panel .business-audit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:680px) { .process-tabs { gap:7px; } .process-tab { padding:8px 12px; font-size:11px; } .strategy-grid,.process-tab-panel .business-audit-grid { grid-template-columns:1fr 1fr; } .tab-cta { padding:25px 20px; margin-top:40px; } }
+@media(max-width:420px) { .strategy-grid,.process-tab-panel .business-audit-grid { grid-template-columns:1fr; } }
 
 /* Keep active hero RAG chatbox unclipped */
 .hero.hero-new.home-bg.hero-chat-open {
@@ -23086,4 +23400,3 @@ border:0;
         padding-left: 0;
     }
 }
-

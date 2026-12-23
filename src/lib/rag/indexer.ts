@@ -2,6 +2,7 @@ import {
   getAllPageContents,
   getApprovedDocuments,
   getInsightsContent,
+  getOurProcessContent,
 } from "@/lib/content-loader";
 import type { KnowledgeChunk } from "@/types/rag";
 
@@ -781,6 +782,66 @@ export function buildKnowledgeChunks(): KnowledgeChunk[] {
           content: cardText,
           keywords: extractKeywords(cardText),
         });
+      });
+    }
+  }
+
+  // Index Our Process 5-phase methodology from content/our-process.json
+  const processData = getOurProcessContent();
+  if (processData) {
+    const heroText = `${processData.hero.eyebrow}: ${processData.hero.heading.before} ${processData.hero.heading.highlight}. ${processData.hero.description}`.replace(/\s+/g, " ").trim();
+    chunks.push({
+      id: "our-process-overview",
+      title: "Calpine Our Process Overview",
+      sourceLabel: "Our Process · Overview",
+      sourceUrl: "/our-process",
+      category: "Capabilities",
+      content: heroText,
+      keywords: extractKeywords(heroText),
+    });
+
+    for (const tab of processData.tabs) {
+      const tabUrl = `/our-process?tab=${tab.id}`;
+      const discoveryText = [
+        `Our Process — ${tab.label}: ${tab.discovery.heading.before} ${tab.discovery.heading.highlight}`,
+        tab.discovery.intro,
+        `${tab.discovery.subheading} ${tab.discovery.subdescription}`,
+        ...tab.discovery.checks.map((c) => `${c.title}: ${c.items.join(", ")}`),
+      ]
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      chunks.push({
+        id: `our-process-${tab.id}-discovery`,
+        title: `Our Process · ${tab.label}`,
+        sourceLabel: `Our Process · ${tab.label}`,
+        sourceUrl: tabUrl,
+        category: "Capabilities",
+        content: discoveryText,
+        keywords: extractKeywords(discoveryText),
+      });
+
+      const auditText = [
+        `${tab.label} — ${tab.audit.heading.before} ${tab.audit.heading.highlight}`,
+        tab.audit.subtitle,
+        ...tab.audit.cards.map((c) => `${c.title}: ${c.description}`),
+        `${tab.audit.deliverablesTitle}: ${tab.audit.deliverables.join(", ")}`,
+        `${tab.strategy.heading.before} ${tab.strategy.heading.highlight} ${tab.strategy.subtitle}`,
+        ...tab.strategy.cards.map((c) => `${c.title}: ${c.description}`),
+      ]
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      chunks.push({
+        id: `our-process-${tab.id}-deliverables`,
+        title: `Our Process · ${tab.label} Deliverables & Strategy`,
+        sourceLabel: `Our Process · ${tab.label}`,
+        sourceUrl: tabUrl,
+        category: "Capabilities",
+        content: auditText,
+        keywords: extractKeywords(auditText),
       });
     }
   }
