@@ -38,13 +38,13 @@ const MENU_PANELS: {
     description:
       "How we bring strategy, AI, engineering and design together to solve real-world challenges.",
     col1: [
-      { title: "Discover", desc: "Research, business analysis and strategic vision.", href: "/our-process" },
-      { title: "Strategize with AI", desc: "AI roadmaps, intelligent solutions and automation strategies.", href: "/our-process" },
-      { title: "Design & Prototype", desc: "User-centric design, rapid prototyping and validation.", href: "/our-process" },
+      { title: "Discover", desc: "Research, business analysis and strategic vision.", href: "/our-process?tab=discover" },
+      { title: "Strategize with AI", desc: "AI roadmaps, intelligent solutions and automation strategies.", href: "/our-process?tab=strategize" },
+      { title: "Design & Prototype", desc: "User-centric design, rapid prototyping and validation.", href: "/our-process?tab=design" },
     ],
     col2: [
-      { title: "Build with AI", desc: "AI-powered applications, agentic systems and scalable solutions.", href: "/our-process" },
-      { title: "Test & Validate", desc: "Quality assurance, performance testing and continuous improvement.", href: "/our-process" },
+      { title: "Build with AI", desc: "AI-powered applications, agentic systems and scalable solutions.", href: "/our-process?tab=build" },
+      { title: "Test & Validate", desc: "Quality assurance, performance testing and continuous improvement.", href: "/our-process?tab=validate" },
     ],
   },
   {

@@ -1,0 +1,709 @@
+{
+  "metaTitle": "Our Process · From the First Question to Lasting Impact | Calpine Tech",
+  "metaDescription": "Consulting, thoughtful design, and reliable engineering — turning strategic enterprise requirements into scalable, dependable digital products.",
+  "hero": {
+    "eyebrow": "Our Process",
+    "heading": {
+      "before": "From The First Question To",
+      "highlight": "Lasting Impact.",
+      "after": "",
+      "breakBeforeHighlight": true
+    },
+    "description": "Consulting, thoughtful design, and reliable engineering — turning strategic enterprise requirements into scalable, dependable digital products."
+  },
+  "tabs": [
+    {
+      "id": "discover",
+      "label": "Discover",
+      "discovery": {
+        "heading": {
+          "before": "Understand the Problem Before",
+          "highlight": "Defining the Solution.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "intro": "Every successful technology initiative starts with understanding the business challenge. We explore your existing systems, workflows, user needs and technology landscape to uncover opportunities, identify risks and establish a clear direction for meaningful transformation.",
+        "subheading": "We Turn Business Challenges Into Clear Opportunities.",
+        "subdescription": "Our discovery process combines business consulting, technical investigation and data-driven analysis to understand what needs to change and why.",
+        "checks": [
+          {
+            "title": "01. Business Understanding",
+            "items": [
+              "Stakeholder interviews and business requirement analysis",
+              "Business objectives and strategic alignment",
+              "Process and workflow assessment",
+              "Opportunity identification"
+            ]
+          },
+          {
+            "title": "02. Technology Assessment",
+            "items": [
+              "Existing system and architecture evaluation",
+              "Application and infrastructure assessment",
+              "Technical debt and dependency analysis",
+              "Security and performance assessment"
+            ]
+          },
+          {
+            "title": "03. User & Process Research",
+            "items": [
+              "User behaviour and experience analysis",
+              "Workflow and operational bottleneck identification",
+              "Customer journey assessment",
+              "Functional gap analysis"
+            ]
+          },
+          {
+            "title": "04. Strategic Assessment",
+            "items": [
+              "Feasibility and impact assessment",
+              "Technology opportunity mapping",
+              "Risk and dependency identification",
+              "Transformation roadmap planning"
+            ]
+          }
+        ],
+        "image": "/assets/image/process-section.png",
+        "imageAlt": "Technology and business innovation"
+      },
+      "audit": {
+        "heading": {
+          "before": "Understand the Business Before",
+          "highlight": "Evaluating the Technology.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "Technology decisions should be driven by business needs, not assumptions. We investigate the operational, technical and organizational factors that influence the success of a solution.",
+        "cards": [
+          {
+            "title": "Stakeholder Discovery",
+            "description": "Understanding business expectations, organizational priorities and challenges through structured discussions."
+          },
+          {
+            "title": "System & Architecture Audit",
+            "description": "Evaluating existing applications, infrastructure, integrations and architectural limitations."
+          },
+          {
+            "title": "Process & Workflow Analysis",
+            "description": "Identifying inefficiencies, manual processes and opportunities for improvement."
+          },
+          {
+            "title": "Opportunity & Risk Mapping",
+            "description": "Establishing technology opportunities, potential risks and priorities based on business impact."
+          }
+        ],
+        "deliverablesTitle": "Discovery Deliverables",
+        "deliverables": [
+          "Business Requirements Document",
+          "Current-State Architecture Map",
+          "Technical Assessment Report",
+          "Opportunity & Risk Register",
+          "Strategic Recommendations"
+        ]
+      },
+      "strategy": {
+        "sectionId": "discover-strategies",
+        "heading": {
+          "before": "Turn Insights Into",
+          "highlight": "Actionable Strategies.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "Our findings provide a reliable foundation for making informed decisions, prioritizing investments and defining the next steps.",
+        "cards": [
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>\r\n                    <circle cx=\"24\" cy=\"24\" r=\"9\"/>\r\n                    <circle cx=\"24\" cy=\"24\" r=\"2\"/>\r\n                    <path d=\"M24 3v5M24 40v5M3 24h5M40 24h5\"/>",
+            "title": "Business Alignment",
+            "description": "Business Alignment Connecting technology initiatives with measurable business objectives."
+          },
+          {
+            "iconVariant": "icon-orange",
+            "svgInner": "<path d=\"M8 38L19 27L27 32L41 12\"/>\r\n                    <path d=\"M31 12h10v10\"/>\r\n                    <circle cx=\"8\" cy=\"38\" r=\"3\"/>\r\n                    <circle cx=\"19\" cy=\"27\" r=\"3\"/>\r\n                    <circle cx=\"27\" cy=\"32\" r=\"3\"/>",
+            "title": "Technical Feasibility",
+            "description": "Technical Feasibility Assessing the practicality, complexity and viability of proposed solutions."
+          },
+          {
+            "iconVariant": "icon-blue",
+            "svgInner": "<path d=\"M8 39V9M8 39h33\"/>\r\n                    <path d=\"M13 32l9-9 7 5 11-15\"/>\r\n                    <path d=\"M32 13h8v8\"/>",
+            "title": "Prioritized Roadmap",
+            "description": "Prioritized Roadmap Defining implementation priorities, dependencies and expected outcomes."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Let's Discover",
+          "highlight": "What's Possible",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "eyebrow": "READY TO START?",
+        "headline": "Let's Discover What's Possible.",
+        "description": "Every great solution begins with the right questions. Let's explore your challenges and identify the opportunities ahead.",
+        "buttonLabel": "Start a Conversation",
+        "buttonHref": "/contact"
+      }
+    },
+    {
+      "id": "strategize",
+      "label": "Strategize with AI",
+      "discovery": {
+        "heading": {
+          "before": "Turn Artificial Intelligence Into",
+          "highlight": "Business Advantage.",
+          "after": "",
+          "breakBeforeHighlight": false
+        },
+        "intro": "AI creates opportunities to rethink business operations, improve decision-making and unlock new possibilities. We help organizations identify where AI delivers real value and build practical strategies to integrate intelligent technologies into their business.",
+        "subheading": "From AI Possibilities to Practical Business Strategies.",
+        "subdescription": "We connect business objectives with emerging AI capabilities to define realistic, scalable and outcome-driven AI initiatives.",
+        "checks": [
+          {
+            "title": "01. AI Opportunity Discovery",
+            "items": [
+              "Identify AI-ready business processes",
+              "Evaluate automation opportunities",
+              "Analyze operational challenges",
+              "Assess potential business impact"
+            ]
+          },
+          {
+            "title": "02. AI Readiness Assessment",
+            "items": [
+              "Data availability and quality assessment",
+              "Existing technology and infrastructure evaluation",
+              "AI capability and maturity analysis",
+              "Security and governance considerations"
+            ]
+          },
+          {
+            "title": "03. Solution Strategy & Architecture",
+            "items": [
+              "LLM and GenAI solution planning",
+              "AI agent and automation architecture",
+              "Model and platform selection",
+              "Integration strategy"
+            ]
+          },
+          {
+            "title": "04. Roadmap & Implementation Planning",
+            "items": [
+              "AI adoption roadmap",
+              "Proof-of-concept planning",
+              "Investment and feasibility assessment",
+              "Success metrics and performance indicators"
+            ]
+          }
+        ],
+        "image": "/assets/image/process-section.png",
+        "imageAlt": "Technology and business innovation"
+      },
+      "audit": {
+        "heading": {
+          "before": "Identify Where Intelligence",
+          "highlight": "Creates Real Value.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "Not every business problem needs AI. We focus on identifying the right opportunities where intelligent systems can create measurable improvements.",
+        "cards": [
+          {
+            "title": "Intelligent Process Automation",
+            "description": "Discover repetitive and complex workflows that can benefit from AI-powered automation."
+          },
+          {
+            "title": "AI-Powered Decision Making",
+            "description": "Explore how intelligent systems can turn business data into actionable insights."
+          },
+          {
+            "title": "Generative AI Applications",
+            "description": "Identify opportunities to leverage LLMs for content, knowledge management and business operations."
+          },
+          {
+            "title": "Agentic AI Opportunities",
+            "description": "Evaluate autonomous AI agents capable of coordinating tasks, interacting with systems and executing workflows."
+          }
+        ],
+        "deliverablesTitle": "AI Strategy Deliverables",
+        "deliverables": [
+          "AI Opportunity Assessment",
+          "AI Readiness Report",
+          "AI Solution Architecture",
+          "LLM & Agentic AI Roadmap",
+          "Proof-of-Concept Plan",
+          "AI Governance Recommendations"
+        ]
+      },
+      "strategy": {
+        "sectionId": "ai-strategy",
+        "heading": {
+          "before": "Build an AI Strategy That",
+          "highlight": "Works in the Real World.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "Successful AI adoption requires more than selecting a model. It requires the right data, architecture, governance and integration strategy.",
+        "cards": [
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>\r\n                    <path d=\"M24 14v10l7 5\"/>\r\n                    <path d=\"M17 4h14\"/>",
+            "title": "AI Architecture Planning",
+            "description": "AI Architecture Planning Define the technical foundation for AI-powered applications and intelligent workflows."
+          },
+          {
+            "iconVariant": "icon-orange",
+            "svgInner": "<ellipse cx=\"24\" cy=\"12\" rx=\"15\" ry=\"6\"/>\r\n                    <path d=\"M9 12v23c0 4 7 7 15 7s15-3 15-7V12\"/>\r\n                    <path d=\"M9 23c0 4 7 7 15 7s15-3 15-7\"/>",
+            "title": "Data & Knowledge Strategy",
+            "description": "Data & Knowledge Strategy Evaluate data sources, knowledge repositories and retrieval approaches required for AI solutions."
+          },
+          {
+            "iconVariant": "icon-blue",
+            "svgInner": "<path d=\"M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z\"/>\r\n                    <path d=\"M17 24l5 5 10-11\"/>",
+            "title": "Responsible AI & Governance",
+            "description": "Responsible AI & Governance Consider security, privacy, transparency, human oversight and responsible AI practices."
+          },
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<rect x=\"5\" y=\"8\" width=\"15\" height=\"13\" rx=\"3\"/>\r\n                    <rect x=\"28\" y=\"27\" width=\"15\" height=\"13\" rx=\"3\"/>\r\n                    <path d=\"M20 14h7a6 6 0 0 1 6 6v7\"/>\r\n                    <path d=\"M28 33h-7a6 6 0 0 1-6-6v-6\"/>",
+            "title": "Integration & Adoption Planning",
+            "description": "Integration & Adoption Planning Establish how AI capabilities will integrate with existing systems and business processes."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Make AI Work",
+          "highlight": "For You",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "eyebrow": "READY TO START?",
+        "headline": "Make AI Work for Your Business.",
+        "description": "Move beyond experimentation and build a practical roadmap for intelligent transformation.",
+        "buttonLabel": "Explore AI Opportunities",
+        "buttonHref": "/contact"
+      }
+    },
+    {
+      "id": "design",
+      "label": "Design & Prototype",
+      "discovery": {
+        "heading": {
+          "before": "Shape the Right Experience Around the",
+          "highlight": "Real Problem.",
+          "after": "",
+          "breakBeforeHighlight": false
+        },
+        "intro": "Great digital products are built around people, purpose and performance. We transform business requirements into intuitive experiences and functional prototypes, bringing ideas to life before full-scale development begins.",
+        "subheading": "From Ideas to Experiences That Work.",
+        "subdescription": "Our design approach combines user research, experience design and rapid prototyping to validate concepts and reduce uncertainty.",
+        "checks": [
+          {
+            "title": "01. Experience Discovery",
+            "items": [
+              "User research and requirement analysis",
+              "Customer journey mapping",
+              "User personas and behavioural insights",
+              "Experience gap identification"
+            ]
+          },
+          {
+            "title": "02. UX & Interaction Design",
+            "items": [
+              "Information architecture",
+              "User flows and interaction models",
+              "Wireframes and interface planning",
+              "Responsive experience design"
+            ]
+          },
+          {
+            "title": "03. Prototype & Validate",
+            "items": [
+              "Interactive prototypes",
+              "Functional proof of concepts",
+              "User testing and feedback",
+              "Design iteration and refinement"
+            ]
+          },
+          {
+            "title": "04. Design Systems & Handover",
+            "items": [
+              "Reusable UI components",
+              "Design systems and visual guidelines",
+              "Developer-ready specifications",
+              "Design and engineering alignment"
+            ]
+          }
+        ],
+        "image": "/assets/image/process-section.png",
+        "imageAlt": "Technology and business innovation"
+      },
+      "audit": {
+        "heading": {
+          "before": "Design Experiences Around",
+          "highlight": "Real User Needs.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "We believe effective design starts with understanding how people interact with technology and what they need to accomplish.",
+        "cards": [
+          {
+            "title": "User Journey Mapping",
+            "description": "Visualizing user interactions, business touchpoints and experience gaps across critical workflows."
+          },
+          {
+            "title": "Information Architecture",
+            "description": "Structuring content, navigation and application functionality for clarity and usability."
+          },
+          {
+            "title": "Interaction Design",
+            "description": "Creating intuitive interactions and seamless workflows across digital applications."
+          },
+          {
+            "title": "Accessibility & Usability",
+            "description": "Designing inclusive experiences that support usability, consistency and accessibility standards."
+          }
+        ],
+        "deliverablesTitle": "Design Deliverables",
+        "deliverables": [
+          "User Research & Journey Maps",
+          "UX Wireframes",
+          "Interactive Prototypes",
+          "UI Design System",
+          "Design Specifications",
+          "Usability Assessment"
+        ]
+      },
+      "strategy": {
+        "sectionId": "design-strategies",
+        "heading": {
+          "before": "Validate Ideas Before",
+          "highlight": "Investing in Development.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "Prototyping allows teams to explore possibilities, test assumptions and make better product decisions early.",
+        "cards": [
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"5\"/>\r\n                    <path d=\"M14 17h20M14 24h12M14 31h17\"/>\r\n                    <circle cx=\"34\" cy=\"31\" r=\"3\"/>",
+            "title": "Interactive Prototypes",
+            "description": "Interactive Prototypes Transforming wireframes into realistic, clickable experiences for early validation."
+          },
+          {
+            "iconVariant": "icon-orange",
+            "svgInner": "<path d=\"M24 5l17 10v18L24 43 7 33V15z\"/>\r\n                    <path d=\"M7 15l17 10 17-10M24 25v18\"/>\r\n                    <path d=\"M17 11l17 10\"/>",
+            "title": "Functional Proof of Concepts",
+            "description": "Functional Proof of Concepts Building focused prototypes to validate technical feasibility and critical functionality."
+          },
+          {
+            "iconVariant": "icon-blue",
+            "svgInner": "<rect x=\"6\" y=\"7\" width=\"36\" height=\"34\" rx=\"4\"/>\r\n                    <path d=\"M6 16h36M16 16v25M23 24h12M23 31h12\"/>\r\n                    <circle cx=\"11\" cy=\"11\" r=\"1\"/>\r\n                    <circle cx=\"16\" cy=\"11\" r=\"1\"/>",
+            "title": "Design Systems",
+            "description": "Design Systems Creating reusable components, consistent visual languages and scalable design foundations."
+          },
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<circle cx=\"21\" cy=\"21\" r=\"13\"/>\r\n                    <path d=\"M31 31l10 10\"/>\r\n                    <path d=\"M15 21l4 4 8-9\"/>",
+            "title": "Usability Testing",
+            "description": "Usability Testing Gathering user feedback to identify friction and improve the overall experience."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Design Better",
+          "highlight": "Experiences",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "eyebrow": "READY TO START?",
+        "headline": "Better Experiences Begin With Better Design.",
+        "description": "Let's turn your ideas into intuitive digital experiences that connect user expectations with business goals.",
+        "buttonLabel": "Let's Design Together",
+        "buttonHref": "/contact"
+      }
+    },
+    {
+      "id": "build",
+      "label": "Build with AI",
+      "discovery": {
+        "heading": {
+          "before": "Engineer Intelligent Solutions for the",
+          "highlight": "Real World.",
+          "after": "",
+          "breakBeforeHighlight": false
+        },
+        "intro": "We combine modern software engineering, cloud technologies and artificial intelligence to build intelligent applications that solve complex business problems. From AI-powered products to enterprise platforms, we create solutions designed for performance, scalability and long-term growth.",
+        "subheading": "From Architecture to Intelligent Applications.",
+        "subdescription": "Our engineering approach brings together proven development practices and emerging AI capabilities to deliver reliable, production-ready solutions.",
+        "checks": [
+          {
+            "title": "01. Solution Architecture",
+            "items": [
+              "Application and system architecture",
+              "Cloud-native solution design",
+              "AI and LLM architecture",
+              "Integration and data flow planning"
+            ]
+          },
+          {
+            "title": "02. AI & Software Development",
+            "items": [
+              "Generative AI applications",
+              "LLM-powered solutions",
+              "AI agents and intelligent workflows",
+              "Full-stack application development"
+            ]
+          },
+          {
+            "title": "03. Integration & Engineering",
+            "items": [
+              "API and enterprise system integration",
+              "Data pipeline development",
+              "Third-party service integration",
+              "Workflow and process automation"
+            ]
+          },
+          {
+            "title": "04. Production Readiness",
+            "items": [
+              "Performance and scalability optimization",
+              "Security implementation",
+              "Deployment and CI/CD pipelines",
+              "Monitoring and operational readiness"
+            ]
+          }
+        ],
+        "image": "/assets/image/process-section.png",
+        "imageAlt": "Technology and business innovation"
+      },
+      "audit": {
+        "heading": {
+          "before": "Build Intelligent Systems That Solve",
+          "highlight": "Real Problems.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "We apply the right combination of engineering and AI technologies to create solutions that deliver meaningful business outcomes.",
+        "cards": [
+          {
+            "title": "AI-Powered Applications",
+            "description": "Building applications that leverage LLMs, generative AI and intelligent automation."
+          },
+          {
+            "title": "Agentic AI Systems",
+            "description": "Developing AI agents that can reason through tasks, use tools and coordinate multi-step workflows with appropriate controls."
+          },
+          {
+            "title": "Enterprise Software Engineering",
+            "description": "Engineering secure, maintainable and scalable applications tailored to business requirements."
+          },
+          {
+            "title": "Cloud-Native Solutions",
+            "description": "Leveraging modern cloud architecture, distributed systems and infrastructure automation."
+          }
+        ],
+        "deliverablesTitle": "Engineering Deliverables",
+        "deliverables": [
+          "Solution Architecture",
+          "AI-Powered Applications",
+          "Production-Ready Software",
+          "API & System Integrations",
+          "Cloud Infrastructure",
+          "CI/CD & Deployment Pipelines"
+        ]
+      },
+      "strategy": {
+        "sectionId": "build-strategies",
+        "heading": {
+          "before": "Engineer for Performance,",
+          "highlight": "Reliability and Scale.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "A successful solution must work beyond the development environment. We focus on building systems that are ready for real-world workloads.",
+        "cards": [
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<rect x=\"6\" y=\"7\" width=\"36\" height=\"34\" rx=\"4\"/>\r\n                    <path d=\"M6 17h36M17 17v24M17 28h10M17 34h10M31 24h5\"/>",
+            "title": "Scalable Architecture",
+            "description": "Scalable Architecture Designing modular systems that support evolving business requirements and growing workloads."
+          },
+          {
+            "iconVariant": "icon-orange",
+            "svgInner": "<circle cx=\"9\" cy=\"24\" r=\"4\"/>\r\n                    <circle cx=\"39\" cy=\"12\" r=\"4\"/>\r\n                    <circle cx=\"39\" cy=\"36\" r=\"4\"/>\r\n                    <path d=\"M13 24h8a6 6 0 0 0 6-6v0a6 6 0 0 1 6-6h2\"/>\r\n                    <path d=\"M13 24h8a6 6 0 0 1 6 6v0a6 6 0 0 0 6 6h2\"/>",
+            "title": "Intelligent Integration",
+            "description": "Intelligent Integration Connecting AI capabilities, enterprise applications and business data through reliable interfaces."
+          },
+          {
+            "iconVariant": "icon-blue",
+            "svgInner": "<path d=\"M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z\"/>\r\n                    <path d=\"M18 24l4 4 9-10\"/>",
+            "title": "Secure Engineering",
+            "description": "Secure Engineering Applying security-conscious development practices, access controls and data protection principles."
+          },
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<path d=\"M8 25l10 10L40 12\"/>\r\n                    <path d=\"M40 24v13H8V11h22\"/>",
+            "title": "Automated Delivery",
+            "description": "Automated Delivery Establishing CI/CD pipelines, infrastructure automation and repeatable deployment processes."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Let's Build",
+          "highlight": "What's Next",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "eyebrow": "READY TO START?",
+        "headline": "Build What's Next With Us.",
+        "description": "Bring your business challenges, ambitious ideas and technology vision. We'll engineer the solutions to move them forward.",
+        "buttonLabel": "Let's Build Together",
+        "buttonHref": "/contact"
+      }
+    },
+    {
+      "id": "validate",
+      "label": "Test & Validate",
+      "discovery": {
+        "heading": {
+          "before": "Build Confidence in Every",
+          "highlight": "Digital Experience.",
+          "after": "",
+          "breakBeforeHighlight": false
+        },
+        "intro": "Quality is not an afterthought. We validate applications, AI systems and technology solutions through structured testing and continuous evaluation to ensure they perform reliably, securely and consistently in real-world environments.",
+        "subheading": "Quality That Goes Beyond Basic Testing.",
+        "subdescription": "Our validation approach combines engineering discipline, automation and performance analysis to identify issues early and improve solution quality.",
+        "checks": [
+          {
+            "title": "01. Quality Assessment",
+            "items": [
+              "Functional requirement validation",
+              "Test strategy and planning",
+              "Risk-based testing approach",
+              "Test coverage assessment"
+            ]
+          },
+          {
+            "title": "02. Functional & Integration Testing",
+            "items": [
+              "Application functionality testing",
+              "API and integration testing",
+              "End-to-end workflow validation",
+              "Cross-platform compatibility testing"
+            ]
+          },
+          {
+            "title": "03. Performance & Security Testing",
+            "items": [
+              "Load and stress testing",
+              "Application performance analysis",
+              "Security and vulnerability assessment",
+              "Reliability and resilience testing"
+            ]
+          },
+          {
+            "title": "04. AI & User Validation",
+            "items": [
+              "AI response quality evaluation",
+              "LLM and agent behaviour testing",
+              "User acceptance testing",
+              "Accuracy and consistency assessment"
+            ]
+          }
+        ],
+        "image": "/assets/image/process-section.png",
+        "imageAlt": "Technology and business innovation"
+      },
+      "audit": {
+        "heading": {
+          "before": "Validate Every Layer of the",
+          "highlight": "Solution.",
+          "after": "",
+          "breakBeforeHighlight": false
+        },
+        "subtitle": "We examine applications from multiple perspectives to ensure that functionality, integrations and user expectations work together as intended.",
+        "cards": [
+          {
+            "title": "Functional Testing",
+            "description": "Verifying that application features and business workflows behave according to requirements."
+          },
+          {
+            "title": "API & Integration Testing",
+            "description": "Ensuring reliable communication between applications, services and external systems."
+          },
+          {
+            "title": "Performance Testing",
+            "description": "Evaluating application responsiveness, scalability and stability under varying workloads."
+          },
+          {
+            "title": "Security Testing",
+            "description": "Identifying security weaknesses and validating application security controls."
+          }
+        ],
+        "deliverablesTitle": "Validation Deliverables",
+        "deliverables": [
+          "Test Strategy & Test Plans",
+          "Functional & Integration Test Reports",
+          "Performance Assessment",
+          "Security Assessment",
+          "AI Evaluation Reports",
+          "Quality & Release Readiness Report"
+        ]
+      },
+      "strategy": {
+        "sectionId": "validation-strategies",
+        "heading": {
+          "before": "Put Intelligent Systems",
+          "highlight": "to the Test.",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "subtitle": "AI-powered applications require additional validation beyond traditional software testing. We evaluate their behaviour, reliability and suitability for real-world use.",
+        "cards": [
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<circle cx=\"21\" cy=\"21\" r=\"13\"/>\r\n                    <path d=\"M31 31l10 10\"/>\r\n                    <path d=\"M15 21l4 4 8-9\"/>",
+            "title": "LLM Evaluation",
+            "description": "LLM Evaluation Assessing response quality, relevance, consistency and factual reliability."
+          },
+          {
+            "iconVariant": "icon-orange",
+            "svgInner": "<path d=\"M24 5l4 5 7-1 1 7 6 4-4 6 1 7-7 1-4 6-6-4-7 1-1-7-6-4 4-6-1-7 7-1z\"/>\r\n                    <circle cx=\"24\" cy=\"23\" r=\"6\"/>\r\n                    <path d=\"M24 17v12M18 23h12\"/>",
+            "title": "AI Agent Testing",
+            "description": "AI Agent Testing Validating tool usage, workflow execution, task completion and failure handling."
+          },
+          {
+            "iconVariant": "icon-blue",
+            "svgInner": "<path d=\"M8 10h32v28H8z\"/>\r\n                    <path d=\"M8 18h32M17 18v20\"/>\r\n                    <path d=\"M23 26h11M23 32h7\"/>\r\n                    <path d=\"M12 14h1M16 14h1\"/>",
+            "title": "Data & Output Validation",
+            "description": "Data & Output Validation Checking data quality, output consistency and expected system behaviour."
+          },
+          {
+            "iconVariant": "icon-green",
+            "svgInner": "<circle cx=\"18\" cy=\"15\" r=\"6\"/>\r\n                    <path d=\"M7 39c0-7 4-12 11-12s11 5 11 12\"/>\r\n                    <path d=\"M29 22l5 5 8-10\"/>",
+            "title": "Human-in-the-Loop Validation",
+            "description": "Human-in-the-Loop Validation Incorporating human review and feedback into critical AI workflows."
+          }
+        ]
+      },
+      "cta": {
+        "heading": {
+          "before": "Quality You Can",
+          "highlight": "Count On",
+          "after": "",
+          "breakBeforeHighlight": true
+        },
+        "eyebrow": "READY TO START?",
+        "headline": "Quality Is a Continuous Commitment.",
+        "description": "We help you move forward with confidence through measurable quality, continuous feedback and reliable engineering practices.",
+        "buttonLabel": "Build With Confidence",
+        "buttonHref": "/contact"
+      }
+    }
+  ]
+}
